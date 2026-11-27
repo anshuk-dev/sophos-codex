@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T13:20:00Z",
+  "title": "Design System: Sophos Codex — Philosophy Mastery Studio",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Cobalt Rubric",
+        "canonical": "#204B8D",
+        "tonalRamp": [
+          "oklch(18% 0.08 258)",
+          "oklch(26% 0.11 258)",
+          "oklch(34% 0.13 258)",
+          "oklch(40% 0.13 258)",
+          "oklch(52% 0.11 258)",
+          "oklch(68% 0.08 258)",
+          "oklch(84% 0.04 258)",
+          "oklch(95% 0.02 258)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Cobalt Rubric Deep",
+        "canonical": "#17396D",
+        "tonalRamp": [
+          "oklch(16% 0.08 258)",
+          "oklch(24% 0.10 258)",
+          "oklch(32% 0.12 258)",
+          "oklch(38% 0.12 258)",
+          "oklch(50% 0.10 258)",
+          "oklch(66% 0.07 258)",
+          "oklch(82% 0.04 258)",
+          "oklch(94% 0.02 258)"
+        ]
+      },
+      "primary-soft": {
+        "role": "primary",
+        "displayName": "Cobalt Soft Wash",
+        "canonical": "#E9EFF8",
+        "tonalRamp": [
+          "oklch(22% 0.04 258)",
+          "oklch(34% 0.04 258)",
+          "oklch(48% 0.04 258)",
+          "oklch(62% 0.03 258)",
+          "oklch(75% 0.03 258)",
+          "oklch(86% 0.02 258)",
+          "oklch(94% 0.015 258)",
+          "oklch(97% 0.01 258)"
+        ]
+      },
+      "primary-border": {
+        "role": "primary",
+        "displayName": "Cobalt Border",
+        "canonical": "#B5C8E4",
+        "tonalRamp": [
+          "oklch(20% 0.05 255)",
+          "oklch(32% 0.05 255)",
+          "oklch(46% 0.05 255)",
+          "oklch(60% 0.05 255)",
+          "oklch(72% 0.05 255)",
+          "oklch(82% 0.04 255)",
+          "oklch(90% 0.03 255)",
+          "oklch(96% 0.015 255)"
+        ]
+      },
+      "valid": {
+        "role": "semantic-valid",
+        "displayName": "Moss Valid",
+        "canonical": "#236B48",
+        "tonalRamp": [
+          "oklch(18% 0.06 156)",
+          "oklch(28% 0.08 156)",
+          "oklch(38% 0.09 156)",
+          "oklch(46% 0.10 156)",
+          "oklch(58% 0.09 156)",
+          "oklch(72% 0.06 156)",
+          "oklch(86% 0.04 156)",
+          "oklch(95% 0.02 156)"
+        ]
+      },
+      "valid-soft": {
+        "role": "semantic-valid",
+        "displayName": "Moss Soft Wash",
+        "canonical": "#E8F4EE",
+        "tonalRamp": [
+          "oklch(20% 0.03 156)",
+          "oklch(34% 0.03 156)",
+          "oklch(48% 0.03 156)",
+          "oklch(62% 0.03 156)",
+          "oklch(75% 0.025 156)",
+          "oklch(86% 0.02 156)",
+          "oklch(94% 0.015 156)",
+          "oklch(97% 0.01 156)"
+        ]
+      },
+      "valid-border": {
+        "role": "semantic-valid",
+        "displayName": "Moss Border",
+        "canonical": "#ABD4BE",
+        "tonalRamp": [
+          "oklch(20% 0.04 156)",
+          "oklch(32% 0.05 156)",
+          "oklch(46% 0.05 156)",
+          "oklch(60% 0.05 156)",
+          "oklch(73% 0.05 156)",
+          "oklch(84% 0.04 156)",
+          "oklch(91% 0.03 156)",
+          "oklch(96% 0.015 156)"
+        ]
+      },
+      "danger": {
+        "role": "semantic-danger",
+        "displayName": "Crimson Distractor",
+        "canonical": "#A62B38",
+        "tonalRamp": [
+          "oklch(18% 0.09 14)",
+          "oklch(28% 0.12 14)",
+          "oklch(38% 0.14 14)",
+          "oklch(46% 0.15 14)",
+          "oklch(58% 0.13 14)",
+          "oklch(72% 0.09 14)",
+          "oklch(86% 0.05 14)",
+          "oklch(95% 0.02 14)"
+        ]
+      },
+      "danger-soft": {
+        "role": "semantic-danger",
+        "displayName": "Crimson Soft Wash",
+        "canonical": "#FAECEE",
+        "tonalRamp": [
+          "oklch(20% 0.03 14)",
+          "oklch(34% 0.03 14)",
+          "oklch(48% 0.03 14)",
+          "oklch(62% 0.03 14)",
+          "oklch(75% 0.025 14)",
+          "oklch(86% 0.02 14)",
+          "oklch(94% 0.015 14)",
+          "oklch(97% 0.01 14)"
+        ]
+      },
+      "danger-border": {
+        "role": "semantic-danger",
+        "displayName": "Crimson Border",
+        "canonical": "#E5B4BA",
+        "tonalRamp": [
+          "oklch(20% 0.05 14)",
+          "oklch(32% 0.06 14)",
+          "oklch(46% 0.06 14)",
+          "oklch(60% 0.06 14)",
+          "oklch(72% 0.06 14)",
+          "oklch(82% 0.05 14)",
+          "oklch(90% 0.03 14)",
+          "oklch(96% 0.015 14)"
+        ]
+      },
+      "warn": {
+        "role": "semantic-warn",
+        "displayName": "Amber Caution",
+        "canonical": "#855213",
+        "tonalRamp": [
+          "oklch(18% 0.06 66)",
+          "oklch(28% 0.09 66)",
+          "oklch(38% 0.10 66)",
+          "oklch(48% 0.11 66)",
+          "oklch(60% 0.10 66)",
+          "oklch(74% 0.07 66)",
+          "oklch(87% 0.04 66)",
+          "oklch(96% 0.02 66)"
+        ]
+      },
+      "warn-soft": {
+        "role": "semantic-warn",
+        "displayName": "Amber Soft Wash",
+        "canonical": "#F9F2E6",
+        "tonalRamp": [
+          "oklch(20% 0.03 75)",
+          "oklch(34% 0.03 75)",
+          "oklch(48% 0.03 75)",
+          "oklch(62% 0.03 75)",
+          "oklch(76% 0.025 75)",
+          "oklch(87% 0.02 75)",
+          "oklch(95% 0.015 75)",
+          "oklch(98% 0.01 75)"
+        ]
+      },
+      "warn-border": {
+        "role": "semantic-warn",
+        "displayName": "Amber Border",
+        "canonical": "#DFC79F",
+        "tonalRamp": [
+          "oklch(20% 0.04 75)",
+          "oklch(32% 0.05 75)",
+          "oklch(46% 0.05 75)",
+          "oklch(60% 0.05 75)",
+          "oklch(72% 0.05 75)",
+          "oklch(82% 0.05 75)",
+          "oklch(90% 0.03 75)",
+          "oklch(96% 0.015 75)"
+        ]
+      },
+      "rag-paper": {
+        "role": "neutral",
+        "displayName": "Rag Paper Ground",
+        "canonical": "#F7F6F9",
+        "tonalRamp": [
+          "oklch(16% 0.01 300)",
+          "oklch(28% 0.01 300)",
+          "oklch(42% 0.01 300)",
+          "oklch(56% 0.01 300)",
+          "oklch(70% 0.01 300)",
+          "oklch(84% 0.008 300)",
+          "oklch(93% 0.006 300)",
+          "oklch(97% 0.004 300)"
+        ]
+      },
+      "rag-surface": {
+        "role": "neutral",
+        "displayName": "Pure Rag Surface",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(27% 0 0)",
+          "oklch(41% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(69% 0 0)",
+          "oklch(83% 0 0)",
+          "oklch(93% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "rag-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Rag",
+        "canonical": "#EFEBF3",
+        "tonalRamp": [
+          "oklch(16% 0.015 305)",
+          "oklch(28% 0.015 305)",
+          "oklch(42% 0.015 305)",
+          "oklch(56% 0.015 305)",
+          "oklch(70% 0.015 305)",
+          "oklch(84% 0.012 305)",
+          "oklch(92% 0.01 305)",
+          "oklch(96% 0.006 305)"
+        ]
+      },
+      "rag-tint": {
+        "role": "neutral",
+        "displayName": "Recessed Scholia Tint",
+        "canonical": "#F1EFF5",
+        "tonalRamp": [
+          "oklch(16% 0.012 295)",
+          "oklch(28% 0.012 295)",
+          "oklch(42% 0.012 295)",
+          "oklch(56% 0.012 295)",
+          "oklch(70% 0.012 295)",
+          "oklch(84% 0.01 295)",
+          "oklch(93% 0.008 295)",
+          "oklch(97% 0.005 295)"
+        ]
+      },
+      "rag-hover": {
+        "role": "neutral",
+        "displayName": "Hover Rag",
+        "canonical": "#EAE4F0",
+        "tonalRamp": [
+          "oklch(16% 0.02 305)",
+          "oklch(28% 0.02 305)",
+          "oklch(42% 0.02 305)",
+          "oklch(56% 0.02 305)",
+          "oklch(70% 0.02 305)",
+          "oklch(83% 0.015 305)",
+          "oklch(91% 0.012 305)",
+          "oklch(96% 0.008 305)"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Primary Ink",
+        "canonical": "#1D141E",
+        "tonalRamp": [
+          "oklch(16% 0.02 330)",
+          "oklch(24% 0.02 330)",
+          "oklch(36% 0.02 330)",
+          "oklch(50% 0.02 330)",
+          "oklch(64% 0.015 330)",
+          "oklch(78% 0.012 330)",
+          "oklch(89% 0.008 330)",
+          "oklch(96% 0.004 330)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#48384A",
+        "tonalRamp": [
+          "oklch(18% 0.025 328)",
+          "oklch(28% 0.028 328)",
+          "oklch(37% 0.03 328)",
+          "oklch(50% 0.025 328)",
+          "oklch(64% 0.02 328)",
+          "oklch(78% 0.015 328)",
+          "oklch(89% 0.01 328)",
+          "oklch(96% 0.005 328)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#625064",
+        "tonalRamp": [
+          "oklch(18% 0.025 328)",
+          "oklch(30% 0.028 328)",
+          "oklch(45% 0.03 328)",
+          "oklch(56% 0.025 328)",
+          "oklch(68% 0.02 328)",
+          "oklch(80% 0.015 328)",
+          "oklch(90% 0.01 328)",
+          "oklch(96% 0.005 328)"
+        ]
+      },
+      "border-hairline": {
+        "role": "neutral",
+        "displayName": "Hairline Border",
+        "canonical": "#DCD5E3",
+        "tonalRamp": [
+          "oklch(20% 0.02 305)",
+          "oklch(32% 0.02 305)",
+          "oklch(46% 0.02 305)",
+          "oklch(60% 0.02 305)",
+          "oklch(74% 0.02 305)",
+          "oklch(87% 0.018 305)",
+          "oklch(92% 0.012 305)",
+          "oklch(97% 0.006 305)"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Strong Border",
+        "canonical": "#C4B8CF",
+        "tonalRamp": [
+          "oklch(18% 0.03 305)",
+          "oklch(30% 0.03 305)",
+          "oklch(44% 0.03 305)",
+          "oklch(58% 0.03 305)",
+          "oklch(72% 0.03 305)",
+          "oklch(80% 0.028 305)",
+          "oklch(90% 0.018 305)",
+          "oklch(96% 0.008 305)"
+        ]
+      },
+      "plum-buckram": {
+        "role": "rail",
+        "displayName": "Plum Buckram Cloth",
+        "canonical": "#3A1829",
+        "tonalRamp": [
+          "oklch(16% 0.05 348)",
+          "oklch(24% 0.065 348)",
+          "oklch(34% 0.065 348)",
+          "oklch(46% 0.06 348)",
+          "oklch(60% 0.05 348)",
+          "oklch(74% 0.04 348)",
+          "oklch(87% 0.025 348)",
+          "oklch(96% 0.01 348)"
+        ]
+      },
+      "clarendon-rail-bg": {
+        "role": "theme-clarendon",
+        "displayName": "Clarendon Prussian Buckram",
+        "canonical": "#10233F",
+        "tonalRamp": [
+          "oklch(16% 0.05 256)",
+          "oklch(25% 0.065 256)",
+          "oklch(36% 0.07 256)",
+          "oklch(48% 0.065 256)",
+          "oklch(62% 0.05 256)",
+          "oklch(75% 0.04 256)",
+          "oklch(88% 0.025 256)",
+          "oklch(96% 0.01 256)"
+        ]
+      },
+      "clarendon-primary": {
+        "role": "theme-clarendon",
+        "displayName": "Clarendon Prussian Cobalt",
+        "canonical": "#1B4B8C",
+        "tonalRamp": [
+          "oklch(18% 0.08 258)",
+          "oklch(28% 0.11 258)",
+          "oklch(39% 0.13 258)",
+          "oklch(48% 0.12 258)",
+          "oklch(60% 0.10 258)",
+          "oklch(74% 0.07 258)",
+          "oklch(86% 0.04 258)",
+          "oklch(95% 0.02 258)"
+        ]
+      },
+      "clarendon-danger": {
+        "role": "theme-clarendon",
+        "displayName": "Clarendon Vermilion",
+        "canonical": "#B83B2A",
+        "tonalRamp": [
+          "oklch(20% 0.10 29)",
+          "oklch(30% 0.13 29)",
+          "oklch(42% 0.15 29)",
+          "oklch(51% 0.16 29)",
+          "oklch(63% 0.13 29)",
+          "oklch(75% 0.09 29)",
+          "oklch(87% 0.05 29)",
+          "oklch(95% 0.02 29)"
+        ]
+      },
+      "lexicon-ground": {
+        "role": "theme-lexicon",
+        "displayName": "Lexicon Uncoated Cream",
+        "canonical": "#F5F0E6",
+        "tonalRamp": [
+          "oklch(18% 0.02 82)",
+          "oklch(30% 0.02 82)",
+          "oklch(44% 0.02 82)",
+          "oklch(58% 0.02 82)",
+          "oklch(72% 0.02 82)",
+          "oklch(84% 0.018 82)",
+          "oklch(92% 0.015 82)",
+          "oklch(96% 0.012 82)"
+        ]
+      },
+      "lexicon-rail-bg": {
+        "role": "theme-lexicon",
+        "displayName": "Lexicon Archival Stone",
+        "canonical": "#2A2520",
+        "tonalRamp": [
+          "oklch(16% 0.015 68)",
+          "oklch(27% 0.015 68)",
+          "oklch(39% 0.015 68)",
+          "oklch(52% 0.015 68)",
+          "oklch(66% 0.012 68)",
+          "oklch(79% 0.01 68)",
+          "oklch(89% 0.008 68)",
+          "oklch(96% 0.005 68)"
+        ]
+      },
+      "lexicon-primary": {
+        "role": "theme-lexicon",
+        "displayName": "Lexicon Cobalt",
+        "canonical": "#1F4F82",
+        "tonalRamp": [
+          "oklch(18% 0.07 252)",
+          "oklch(28% 0.10 252)",
+          "oklch(40% 0.11 252)",
+          "oklch(50% 0.10 252)",
+          "oklch(62% 0.08 252)",
+          "oklch(75% 0.06 252)",
+          "oklch(87% 0.03 252)",
+          "oklch(96% 0.015 252)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Suite header titles (<h1>) at top of the central workbench."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Workbench section titles (<h2>) for ladders, concepts, chains, patterns, and exam headers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Concept card titles, argument titles, worked cases, and the Sophos Codex wordmark."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Definitions, mechanisms, option text, and workbench UI copy constrained to 65ch-68ch."
+      },
+      "label": {
+        "displayName": "Label / Tabular Mono",
+        "purpose": "Uppercase field labels, suite codes (01-23), mastery ratios (0/50), timer digits, and matrix cells."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-card",
+        "value": "0 2px 8px rgba(38, 17, 29, 0.05)",
+        "purpose": "Minimal single-layer ambient card token (Bodleian; shifts to rgba(16,35,63,0.05) in Clarendon and rgba(42,37,32,0.05) in Lexicon)."
+      },
+      {
+        "name": "shadow-drawer",
+        "value": "0 12px 32px rgba(28, 12, 22, 0.22)",
+        "purpose": "Off-canvas drawer elevation for mobile/tablet suite and scholia rails."
+      },
+      {
+        "name": "q-cell-current-ring",
+        "value": "0 0 0 1px var(--accent-primary)",
+        "purpose": "Zero-offset current-question highlight ring inside the 50-cell exam matrix."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-fast",
+        "value": "120ms ease",
+        "purpose": "50-cell split-flap question matrix cell hover and state flips."
+      },
+      {
+        "name": "transition-option",
+        "value": "130ms ease",
+        "purpose": "Exam multiple-choice option hover and selection borders."
+      },
+      {
+        "name": "transition-ui",
+        "value": "140ms ease",
+        "purpose": "Buttons, filter pills, rail items, mood switcher, and topbar tab underline."
+      },
+      {
+        "name": "drawer-slide",
+        "value": "200ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Responsive off-canvas slide for suite and scholia rails."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Global transition/animation duration override under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      { "name": "desktop-tabs", "value": "min-width: 1024px" },
+      { "name": "scholia-drawer", "value": "max-width: 1279px" },
+      { "name": "suite-drawer", "value": "max-width: 1023px" },
+      { "name": "ladder-stack", "value": "max-width: 899px" },
+      { "name": "topbar-fade", "value": "max-width: 640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary call-to-action button for opening or submitting the 50-question mastery exam.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-primary\"><span>Open 50-Q Mastery Exam</span><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-hairline, #DCD5E3); font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: 0.8125rem; font-weight: 600; cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease; } .ds-btn-primary { background-color: var(--accent-primary, #204B8D); border-color: var(--accent-primary, #204B8D); color: #FFFFFF; } .ds-btn-primary:hover:not(:disabled) { background-color: var(--accent-primary-hover, #17396D); border-color: var(--accent-primary-hover, #17396D); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus-ring, #204B8D); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Neutral rag-surface button for drilling tiers, stepping exam items, and resetting attempts.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-secondary\"><span>Drill Expert</span><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border-hairline, #DCD5E3); background-color: var(--bg-surface, #FFFFFF); color: var(--ink-primary, #1D141E); font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease; } .ds-btn-secondary:hover:not(:disabled) { background-color: var(--bg-subtle, #EFEBF3); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--focus-ring, #204B8D); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive confirmation control for resetting exam progress.",
+      "html": "<button type=\"button\" class=\"ds-btn-danger\">Confirm Reset</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--accent-danger-border, #E5B4BA); background-color: var(--accent-danger-soft, #FAECEE); color: var(--accent-danger, #A62B38); font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: background-color 140ms ease, color 140ms ease; } .ds-btn-danger:hover:not(:disabled) { background-color: var(--accent-danger, #A62B38); color: #FFFFFF; } .ds-btn-danger:focus-visible { outline: 2px solid var(--focus-ring, #204B8D); outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Pill",
+      "kind": "chip",
+      "refersTo": "filter-pill",
+      "description": "Pill toggle used for difficulty tier, exam status, and layout filtering.",
+      "html": "<div style=\"display:flex;gap:6px;\"><button type=\"button\" class=\"ds-filter-pill is-active\">All (12)</button><button type=\"button\" class=\"ds-filter-pill\">Expert (3)</button></div>",
+      "css": ".ds-filter-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-hairline, #DCD5E3); background-color: var(--bg-surface, #FFFFFF); color: var(--ink-secondary, #48384A); font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; } .ds-filter-pill:hover { background-color: var(--bg-subtle, #EFEBF3); color: var(--ink-primary, #1D141E); } .ds-filter-pill.is-active { background-color: var(--accent-primary, #204B8D); border-color: var(--accent-primary, #204B8D); color: #FFFFFF; } .ds-filter-pill:focus-visible { outline: 2px solid var(--focus-ring, #204B8D); outline-offset: 2px; }"
+    },
+    {
+      "name": "Suite Directory Search Input",
+      "kind": "input",
+      "refersTo": "input-rail",
+      "description": "Dark buckram rail search input filtering the 23 philosophical suites.",
+      "html": "<div class=\"ds-rail-wrap\"><svg class=\"ds-rail-icon\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" class=\"ds-rail-input\" placeholder=\"Filter 23 suites...\" aria-label=\"Filter suites\" /></div>",
+      "css": ".ds-rail-wrap { position: relative; display: flex; align-items: center; background-color: var(--rail-bg, #3A1829); padding: 10px; border-radius: 10px; } .ds-rail-icon { position: absolute; left: 20px; color: var(--rail-ink-muted, #CBB1C0); pointer-events: none; } .ds-rail-input { width: 100%; background-color: var(--rail-surface, #482034); color: var(--rail-ink, #F8F3F6); border: 1px solid var(--rail-border, #592C43); border-radius: 8px; padding: 7px 30px 7px 32px; font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: 0.8125rem; line-height: 1.4; } .ds-rail-input::placeholder { color: var(--rail-ink-muted, #CBB1C0); } .ds-rail-input:focus-visible { outline: 2px solid var(--rail-ink, #F8F3F6); outline-offset: 1px; }"
+    },
+    {
+      "name": "Top Mode Navigation Bar",
+      "kind": "nav",
+      "refersTo": "topbar-tab",
+      "description": "Sticky 56px workbench mode switcher paired with the active suite guide-word badge.",
+      "html": "<nav class=\"ds-topbar\" aria-label=\"Workbench sections\"><div class=\"ds-topbar-tabs\"><button type=\"button\" class=\"ds-topbar-tab is-active\">Concepts &amp; Ladder</button><button type=\"button\" class=\"ds-topbar-tab\">Chains &amp; Arguments</button><button type=\"button\" class=\"ds-topbar-tab\">50-Q Mastery Exam <span class=\"ds-mono-count\">0/50</span></button></div><span class=\"ds-guide-badge\">01 · BEING · GROUND</span></nav>",
+      "css": ".ds-topbar { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; background-color: var(--bg-surface, #FFFFFF); border-bottom: 1px solid var(--border-hairline, #DCD5E3); font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); } .ds-topbar-tabs { display: flex; align-items: stretch; align-self: stretch; gap: 4px; } .ds-topbar-tab { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-secondary, #48384A); font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: color 140ms ease, border-color 140ms ease; } .ds-topbar-tab:hover { color: var(--ink-primary, #1D141E); } .ds-topbar-tab.is-active { color: var(--accent-primary, #204B8D); font-weight: 600; border-bottom-color: var(--accent-primary, #204B8D); } .ds-mono-count { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-size: 0.68rem; opacity: 0.85; } .ds-guide-badge { padding: 2px 7px; border-radius: 999px; background-color: var(--bg-subtle, #EFEBF3); border: 1px solid var(--border-hairline, #DCD5E3); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.63rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-secondary, #48384A); }"
+    },
+    {
+      "name": "Surface Panel & Concept Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Flat 12px-radius paper surface divided internally by 1px hairlines with no nested cards.",
+      "html": "<article class=\"ds-surface-panel\"><div class=\"ds-concept-head\"><h3 class=\"ds-concept-title\">Substance (Ousia)</h3><span class=\"ds-ledger-pill\">Basic</span></div><p class=\"ds-concept-def\">Primary individual bearer of predicates that persists through accidental alteration.</p><div class=\"ds-concept-meta\"><div class=\"ds-field-label\">Primary Source</div><div class=\"ds-field-value\">Aristotle, Categories 5 (2a11–4b19)</div></div></article>",
+      "css": ".ds-surface-panel { background-color: var(--bg-surface, #FFFFFF); border: 1px solid var(--border-hairline, #DCD5E3); border-radius: 12px; padding: 20px 22px; font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); } .ds-concept-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; } .ds-concept-title { margin: 0; font-family: var(--font-serif, 'Newsreader', serif); font-size: 1.18rem; font-weight: 600; color: var(--ink-primary, #1D141E); } .ds-ledger-pill { padding: 4px 10px; border-radius: 999px; background-color: var(--accent-valid-soft, #E8F4EE); border: 1px solid var(--accent-valid-border, #ABD4BE); color: var(--accent-valid, #236B48); font-size: 0.75rem; font-weight: 500; } .ds-concept-def { margin: 0 0 14px; font-size: 0.9375rem; line-height: 1.6; color: var(--ink-primary, #1D141E); max-width: 66ch; } .ds-concept-meta { padding-top: 12px; border-top: 1px solid var(--border-hairline, #DCD5E3); } .ds-field-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted, #625064); margin-bottom: 2px; } .ds-field-value { font-size: 0.875rem; color: var(--accent-primary, #204B8D); font-weight: 500; }"
+    },
+    {
+      "name": "50-Cell Split-Flap Question Matrix",
+      "kind": "custom",
+      "refersTo": "q-cell",
+      "description": "Tabular monospace navigator matrix tracking resting, current, answered, valid, and missed items.",
+      "html": "<div class=\"ds-matrix\"><button type=\"button\" class=\"ds-q-cell is-correct\">1</button><button type=\"button\" class=\"ds-q-cell is-wrong\">2</button><button type=\"button\" class=\"ds-q-cell is-answered\">3</button><button type=\"button\" class=\"ds-q-cell is-current\">4</button><button type=\"button\" class=\"ds-q-cell\">5</button></div>",
+      "css": ".ds-matrix { display: grid; grid-template-columns: repeat(5, 34px); gap: 4px; padding: 12px 14px; background-color: var(--bg-surface, #FFFFFF); border: 1px solid var(--border-hairline, #DCD5E3); border-radius: 12px; width: fit-content; } .ds-q-cell { height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid var(--border-hairline, #DCD5E3); background-color: var(--bg-ground, #F7F6F9); color: var(--ink-secondary, #48384A); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.72rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 120ms ease, border-color 120ms ease; } .ds-q-cell:hover { background-color: var(--bg-hover, #EAE4F0); color: var(--ink-primary, #1D141E); } .ds-q-cell.is-current { border-color: var(--accent-primary, #204B8D); box-shadow: 0 0 0 1px var(--accent-primary, #204B8D); color: var(--accent-primary, #204B8D); } .ds-q-cell.is-answered { background-color: var(--accent-primary-soft, #E9EFF8); border-color: var(--accent-primary-border, #B5C8E4); color: var(--accent-primary, #204B8D); } .ds-q-cell.is-correct { background-color: var(--accent-valid-soft, #E8F4EE); border-color: var(--accent-valid-border, #ABD4BE); color: var(--accent-valid, #236B48); } .ds-q-cell.is-wrong { background-color: var(--accent-danger-soft, #FAECEE); border-color: var(--accent-danger-border, #E5B4BA); color: var(--accent-danger, #A62B38); }"
+    },
+    {
+      "name": "Exam Option Row",
+      "kind": "custom",
+      "refersTo": "option-btn",
+      "description": "Multiple-choice option row with tabular letter badge and graded correct/wrong states.",
+      "html": "<div style=\"display:flex;flex-direction:column;gap:8px;\"><button type=\"button\" class=\"ds-option-btn is-correct\"><span class=\"ds-option-letter\">A</span><span>Distinct predicates belong to numerically identical primary substances.</span></button><button type=\"button\" class=\"ds-option-btn is-wrong\"><span class=\"ds-option-letter\">B</span><span>Universals subsist independently of any concrete instantiation.</span></button></div>",
+      "css": ".ds-option-btn { width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border-hairline, #DCD5E3); background-color: var(--bg-ground, #F7F6F9); color: var(--ink-primary, #1D141E); text-align: left; font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: 0.9125rem; line-height: 1.5; cursor: pointer; transition: background-color 130ms ease, border-color 130ms ease; } .ds-option-btn:hover:not(:disabled) { background-color: var(--bg-hover, #EAE4F0); border-color: var(--border-strong, #C4B8CF); } .ds-option-btn.is-correct { background-color: var(--accent-valid-soft, #E8F4EE); border-color: var(--accent-valid, #236B48); } .ds-option-btn.is-wrong { background-color: var(--accent-danger-soft, #FAECEE); border-color: var(--accent-danger, #A62B38); } .ds-option-letter { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border-strong, #C4B8CF); background-color: var(--bg-surface, #FFFFFF); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.75rem; font-weight: 600; color: var(--ink-secondary, #48384A); } .ds-option-btn.is-correct .ds-option-letter { background-color: var(--accent-valid, #236B48); border-color: var(--accent-valid, #236B48); color: #FFFFFF; } .ds-option-btn.is-wrong .ds-option-letter { background-color: var(--accent-danger, #A62B38); border-color: var(--accent-danger, #A62B38); color: #FFFFFF; }"
+    },
+    {
+      "name": "Distractor Trap Callout",
+      "kind": "custom",
+      "refersTo": "trap-callout",
+      "description": "Scholia-rail marginalia callout diagnosing named conceptual traps.",
+      "html": "<div class=\"ds-trap-box\"><div class=\"ds-trap-head\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/></svg><span>Category-Collapse Trap</span></div><div class=\"ds-trap-pair\">Predication vs. Spatial Containment</div><p class=\"ds-trap-distinction\">Being present in a subject is non-separable dependence, not spatial enclosure.</p></div>",
+      "css": ".ds-trap-box { padding: 9px 11px; border-radius: 8px; background-color: var(--accent-danger-soft, #FAECEE); border: 1px solid var(--accent-danger-border, #E5B4BA); font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); } .ds-trap-head { display: flex; align-items: center; gap: 5px; font-size: 0.77rem; font-weight: 700; color: var(--accent-danger, #A62B38); margin-bottom: 2px; } .ds-trap-pair { font-size: 0.73rem; font-weight: 600; color: var(--ink-primary, #1D141E); margin-bottom: 3px; } .ds-trap-distinction { margin: 0; font-size: 0.75rem; line-height: 1.42; color: var(--ink-secondary, #48384A); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Bodleian Marginalia Ledger",
+    "overview": "Sophos Codex is a scholarly reading and diagnostic examination workbench built to resemble a bound Oxford reference codex laid open beside live marginalia. A dark cloth-bound directory rail anchors 23 philosophical suites on the left, a bright rag-paper editorial column carries argument reconstructions and 50-question exams at the center, and a recessed-tint scholia rail keeps primary citations, etymologies, and distractor traps continuously visible on the right.\n\nDensity is calibrated for sustained study rather than marketing display: text stays constrained to a 65ch–68ch reading measure, tabular numerals align mastery ratios and 50-cell exam matrices without layout shift, and semantic color serves strictly as an analytical rubric (cobalt for selection and primary action, moss or verdigris for valid proofs, crimson or vermilion for distractor traps, amber for advanced caution). The system supports three persistent light-ground reading moods—Bodleian Evening (default), Clarendon Analytic, and Lexicon Daylight—switching surface, ink, rail cloth, and accent registers via `data-theme` without altering spatial geometry.",
+    "keyCharacteristics": [
+      "Tri-pane ledger architecture: sticky buckram navigation rail (272px), bounded rag-paper workbench (max-width 960px), and sticky recessed scholia rail (320px).",
+      "Three switchable scholarly mood themes (`bodleian`, `clarendon`, `lexicon`) persisted in local storage via `data-theme` on the document root.",
+      "Editorial serif authority (`Newsreader`) paired with clean UI sans (`Plus Jakarta Sans`) and tabular monospace (`JetBrains Mono`).",
+      "Flat hairline-divided surfaces (1px borders, 12px outer panel radius) that strictly avoid nested card boxes or thick decorative left borders.",
+      "Diagnostic semantic rubrics separating neutral rag paper from cobalt interaction, moss verification, crimson distractor warnings, and amber advanced tags."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Rubric Rule",
+        "body": "Reserve `--accent-valid`, `--accent-danger`, and `--accent-warn` strictly for logical validity, distractor traps, edge-case failures, and difficulty tiers—never for decorative highlights.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cloth-and-Paper Contrast Rule",
+        "body": "Keep the left navigation rail dark buckram (`#3A1829` / `#10233F` / `#2A2520`) and the reading workbench high-key paper (`#F7F6F9` / `#F7F8FA` / `#F5F0E6`), flipping active rail items cleanly onto `--rail-active-bg`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Every live counter, score ratio, suite code, timer (`MM:SS`), and matrix index applies `font-variant-numeric: tabular-nums` in `JetBrains Mono` so updating counts never shifts adjacent labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Reading Measure Rule",
+        "body": "Constrain long-form definitions, exam stems, and feedback explanations to `65ch`–`68ch` (`66ch` on exam stems and field values, `68ch` on prose measure and suite summaries).",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Content cards, option rows, and navigation bars rely on `1px solid` borders and tonal paper contrast rather than elevated drop shadows; reserve heavy elevation (`--shadow-drawer`) strictly for responsive off-canvas drawers.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Nested-Card Rule",
+        "body": "Never nest bordered surface panels inside other panels or apply thick left-edge accent bars (`> 1px`); separate internal fields with `1px solid var(--border-hairline)` horizontal rules or recessed `--bg-ground` / `--bg-tint` regions.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do route all colors through the CSS custom properties in `src/styles/themes.css` so `bodleian`, `clarendon`, and `lexicon` mood switches remain seamless and high-contrast.",
+      "Do apply tabular numerals (`font-variant-numeric: tabular-nums`) and `JetBrains Mono` to all suite codes, mastery ratios, exam timers, and 50-cell matrix indices.",
+      "Do constrain reading stems, concept definitions, and scholia prose to `65ch`–`68ch` for sustained study legibility.",
+      "Do separate adjacent concepts, progression stages, and distractor analyses using `1px solid var(--border-hairline)` dividers rather than stacked card shadows.",
+      "Do preserve keyboard accessibility (`ArrowLeft`/`ArrowRight` on topbar tabs, `1`–`4` and `ArrowLeft`/`ArrowRight` in Single Focus exam mode, `Escape` to dismiss responsive drawers) and visible `2px solid var(--focus-ring)` outlines."
+    ],
+    "donts": [
+      "Don't nest bordered surface panels inside other panels or introduce `border-left` accent stripes wider than `1px`.",
+      "Don't invent new accent hues outside the four semantic rubrics (`primary`, `valid`, `danger`, `warn`) or use semantic danger/valid colors for neutral branding.",
+      "Don't drop reading ground contrast into dark-mode cards inside the central workbench; only the left buckram directory rail is dark-ground.",
+      "Don't omit `prefers-reduced-motion` support (`0.01ms` transition/animation override) when introducing drawer or button state transitions."
+    ]
+  }
+}

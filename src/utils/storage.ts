@@ -1,0 +1,221 @@
+import type { DifficultyTier, ExamQuestion, SuiteGroup } from '../types/philosophy';
+
+export type ThemeId = 'bodleian' | 'clarendon' | 'lexicon';
+
+export type WorkspaceTab =
+  | 'concepts'
+  | 'chains'
+  | 'operational'
+  | 'patterns'
+  | 'exam';
+
+export type ExamMode = 'study' | 'exam';
+
+export interface SuiteProgress {
+  answers: Record<string, number>;
+  checkedIds: Record<string, boolean>;
+  examMode: ExamMode;
+  examSubmitted: boolean;
+  elapsedSeconds: number;
+  cachedCorrectCount?: number;
+  cachedGradedCount?: number;
+}
+
+export type ProgressMap = Record<string, SuiteProgress>;
+
+const THEME_STORAGE_KEY = 'sophos-codex-theme';
+const PROGRESS_STORAGE_KEY = 'sophos-codex-progress-v1';
+const ACTIVE_SUITE_KEY = 'sophos-codex-active-suite';
+
+export const SUITE_GROUPS: SuiteGroup[] = [
+  'Core Foundations',
+  'Traditions & Schools',
+  'Mind, Brain & Phenomenology',
+  'Science, Tech & AI',
+  'Society, Applied & Emerging',
+];
+
+export const TIERS: DifficultyTier[] = [
+  'Basic',
+  'Intermediate',
+  'Advanced',
+  'Expert',
+];
+
+export const DEFAULT_SUITE_PROGRESS: SuiteProgress = {
+  answers: {},
+  checkedIds: {},
+  examMode: 'study',
+  examSubmitted: false,
+  elapsedSeconds: 0,
+};
+
+export function loadTheme(): ThemeId {
+  try {
+    const raw = localStorage.getItem(THEME_STORAGE_KEY);
+    if (raw === 'bodleian' || raw === 'clarendon' || raw === 'lexicon') {
+      return raw;
+    }
+  } catch {
+    // ignore storage access issues
+  }
+  return 'bodleian';
+}
+
+export function saveTheme(theme: ThemeId): void {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // ignore
+  }
+}
+
+export function loadProgressMap(): ProgressMap {
+  try {
+    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (parsed && typeof parsed === 'object') {
+      return parsed as ProgressMap;
+    }
+  } catch {
+    // ignore corrupted data
+  }
+  return {};
+}
+
+export function saveProgressMap(map: ProgressMap): void {
+  try {
+    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    // ignore
+  }
+}
+
+export function loadActiveSuiteId(validIds: string[]): string {
+  try {
+    const hash = window.location.hash;
+    const match = hash.match(/suite=([a-z0-9-]+)/i);
+    if (match && validIds.includes(match[1])) {
+      return match[1];
+    }
+    const stored = localStorage.getItem(ACTIVE_SUITE_KEY);
+    if (stored && validIds.includes(stored)) {
+      return stored;
+    }
+  } catch {
+    // ignore
+  }
+  return validIds[0] ?? 'metaphysics';
+}
+
+export function saveActiveSuiteId(id: string): void {
+  try {
+    localStorage.setItem(ACTIVE_SUITE_KEY, id);
+  } catch {
+    // ignore
+  }
+}
+
+export function getSuiteProgress(
+  map: ProgressMap,
+  suiteId: string,
+): SuiteProgress {
+  const existing = map[suiteId];
+  if (!existing) {
+    return {
+      answers: {},
+      checkedIds: {},
+      examMode: 'study',
+      examSubmitted: false,
+      elapsedSeconds: 0,
+    };
+  }
+  return {
+    answers: existing.answers ?? {},
+    checkedIds: existing.checkedIds ?? {},
+    examMode: existing.examMode === 'exam' ? 'exam' : 'study',
+    examSubmitted: Boolean(existing.examSubmitted),
+    elapsedSeconds: typeof existing.elapsedSeconds === 'number' ? existing.elapsedSeconds : 0,
+    cachedCorrectCount:
+      typeof existing.cachedCorrectCount === 'number'
+        ? existing.cachedCorrectCount
+        : undefined,
+    cachedGradedCount:
+      typeof existing.cachedGradedCount === 'number'
+        ? existing.cachedGradedCount
+        : undefined,
+  };
+}
+
+export function computeSuiteSummary(
+  progress: SuiteProgress,
+  questions?: ExamQuestion[],
+): {
+  answeredCount: number;
+  gradedCount: number;
+  correctCount: number;
+  scorePercent: number | null;
+} {
+  const answeredKeys = Object.keys(progress.answers);
+  const answeredCount = answeredKeys.length;
+
+  if (!questions || questions.length === 0) {
+    // When full suite questions are not loaded yet, we still know answeredCount and stored graded keys
+    const gradedKeys = Object.keys(progress.checkedIds).filter(
+      (k) => progress.checkedIds[k] && progress.answers[k] !== undefined,
+    );
+    return {
+      answeredCount,
+      gradedCount: progress.examSubmitted ? answeredCount : gradedKeys.length,
+      correctCount: 0,
+      scorePercent: null,
+    };
+  }
+
+  let gradedCount = 0;
+  let correctCount = 0;
+
+  for (const q of questions) {
+    const selected = progress.answers[q.id];
+    if (selected === undefined) continue;
+    const isGraded =
+      progress.examSubmitted || Boolean(progress.checkedIds[q.id]);
+    if (!isGraded) continue;
+    gradedCount += 1;
+    if (selected === q.correctIndex) {
+      correctCount += 1;
+    }
+  }
+
+  const scorePercent =
+    gradedCount > 0 ? Math.round((correctCount / gradedCount) * 100) : null;
+
+  return {
+    answeredCount,
+    gradedCount,
+    correctCount,
+    scorePercent,
+  };
+}
+
+export function formatElapsed(totalSeconds: number): string {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  const mm = String(mins).padStart(2, '0');
+  const ss = String(secs).padStart(2, '0');
+  return `${mm}:${ss}`;
+}
+
+export function getTierPillClass(tier: DifficultyTier): string {
+  switch (tier) {
+    case 'Basic':
+      return 'ledger-pill is-valid';
+    case 'Intermediate':
+      return 'ledger-pill is-accent';
+    case 'Advanced':
+      return 'ledger-pill is-warn';
+    case 'Expert':
+      return 'ledger-pill is-danger';
+  }
+}

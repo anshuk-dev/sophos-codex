@@ -1,0 +1,250 @@
+import { useMemo, useState } from 'react';
+import { BookOpen, Search, X } from 'lucide-react';
+import type { SuiteMeta } from '../types/philosophy';
+import {
+  SUITE_GROUPS,
+  getSuiteProgress,
+  type ProgressMap,
+  type ThemeId,
+} from '../utils/storage';
+
+interface SuiteRailProps {
+  catalog: SuiteMeta[];
+  activeSuiteId: string;
+  progressMap: ProgressMap;
+  loadedScores: Record<string, { correct: number; graded: number }>;
+  theme: ThemeId;
+  isOpen: boolean;
+  onSelectSuite: (id: string) => void;
+  onSelectTheme: (theme: ThemeId) => void;
+  onClose: () => void;
+}
+
+const THEME_OPTIONS: {
+  id: ThemeId;
+  label: string;
+  shortLabel: string;
+  cloth: string;
+  paper: string;
+  accent: string;
+}[] = [
+  {
+    id: 'bodleian',
+    label: 'Bodleian Evening',
+    shortLabel: 'Bodleian',
+    cloth: '#3A1829',
+    paper: '#F7F6F9',
+    accent: '#204B8D',
+  },
+  {
+    id: 'clarendon',
+    label: 'Clarendon Analytic',
+    shortLabel: 'Clarendon',
+    cloth: '#10233F',
+    paper: '#F7F8FA',
+    accent: '#B83B2A',
+  },
+  {
+    id: 'lexicon',
+    label: 'Lexicon Daylight',
+    shortLabel: 'Lexicon',
+    cloth: '#2A2520',
+    paper: '#F5F0E6',
+    accent: '#1F4F82',
+  },
+];
+
+export function SuiteRail({
+  catalog,
+  activeSuiteId,
+  progressMap,
+  loadedScores,
+  theme,
+  isOpen,
+  onSelectSuite,
+  onSelectTheme,
+  onClose,
+}: SuiteRailProps) {
+  const [query, setQuery] = useState('');
+
+  const filteredCatalog = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return catalog;
+    return catalog.filter(
+      (item) =>
+        item.title.toLowerCase().includes(q) ||
+        item.subtitle.toLowerCase().includes(q) ||
+        item.code.includes(q) ||
+        item.group.toLowerCase().includes(q) ||
+        item.guideWords.toLowerCase().includes(q),
+    );
+  }, [catalog, query]);
+
+  const totalCatalogQuestions = useMemo(
+    () => catalog.reduce((acc, s) => acc + s.questionCount, 0),
+    [catalog],
+  );
+
+  const totalAnswered = useMemo(() => {
+    return catalog.reduce((acc, s) => {
+      const prog = getSuiteProgress(progressMap, s.id);
+      return acc + Object.keys(prog.answers).length;
+    }, 0);
+  }, [catalog, progressMap]);
+
+  return (
+    <aside
+      className={`suite-rail ${isOpen ? 'is-open' : ''}`}
+      aria-label="Philosophy Suites Directory"
+    >
+      <div className="suite-rail-header">
+        <div className="suite-brand">
+          <div className="suite-brand-title">
+            <BookOpen size={18} strokeWidth={1.8} aria-hidden="true" />
+            <span>Sophos Codex</span>
+          </div>
+          <button
+            type="button"
+            className="drawer-close-btn"
+            onClick={onClose}
+            aria-label="Close suites navigation"
+          >
+            <X size={16} strokeWidth={1.8} />
+          </button>
+        </div>
+
+        <div className="suite-search-wrap">
+          <Search
+            size={14}
+            strokeWidth={1.8}
+            className="suite-search-icon"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Filter 23 suites..."
+            aria-label="Filter philosophical suites"
+            className="suite-search-input"
+          />
+          {query && (
+            <button
+              type="button"
+              className="suite-search-clear"
+              onClick={() => setQuery('')}
+              aria-label="Clear suite filter"
+            >
+              <X size={13} strokeWidth={1.8} />
+            </button>
+          )}
+        </div>
+      </div>
+
+      <nav className="suite-rail-list rail-scroll" aria-label="Grouped suites">
+        {SUITE_GROUPS.map((group) => {
+          const items = filteredCatalog.filter((s) => s.group === group);
+          if (items.length === 0) return null;
+          return (
+            <div key={group} className="suite-group">
+              <div className="suite-group-label">{group}</div>
+              {items.map((suite) => {
+                const isActive = suite.id === activeSuiteId;
+                const prog = getSuiteProgress(progressMap, suite.id);
+                const answered = Object.keys(prog.answers).length;
+                const scoreInfo = loadedScores[suite.id];
+                const graded = scoreInfo?.graded ?? prog.cachedGradedCount ?? 0;
+                const correct =
+                  scoreInfo?.correct ?? prog.cachedCorrectCount ?? 0;
+                const pct =
+                  graded > 0 ? Math.round((correct / graded) * 100) : null;
+
+                return (
+                  <button
+                    key={suite.id}
+                    type="button"
+                    className={`suite-item ${isActive ? 'is-active' : ''}`}
+                    onClick={() => {
+                      onSelectSuite(suite.id);
+                      onClose();
+                    }}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    <span className="suite-item-main">
+                      <span className="suite-item-code">{suite.code}</span>
+                      <span className="suite-item-title">{suite.title}</span>
+                    </span>
+                    <span className="suite-item-meta">
+                      {pct !== null && <span>{pct}% ·</span>}
+                      <span>
+                        {answered}/{suite.questionCount}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          );
+        })}
+
+        {filteredCatalog.length === 0 && (
+          <p
+            style={{
+              padding: '16px 10px',
+              fontSize: '0.8125rem',
+              color: 'var(--rail-ink-muted)',
+            }}
+          >
+            No suites match "{query}".
+          </p>
+        )}
+      </nav>
+
+      <div className="suite-rail-footer">
+        <div className="codex-mastery-summary">
+          <span>Codex Progress</span>
+          <span className="font-mono tabular" style={{ fontWeight: 600 }}>
+            {totalAnswered}/{totalCatalogQuestions}
+          </span>
+        </div>
+
+        <span className="theme-switcher-label">Reading Mood</span>
+        <div
+          className="theme-switcher"
+          role="group"
+          aria-label="Color mood theme"
+        >
+          {THEME_OPTIONS.map((opt) => {
+            const active = theme === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                className={`theme-btn ${active ? 'is-active' : ''}`}
+                onClick={() => onSelectTheme(opt.id)}
+                title={opt.label}
+                aria-pressed={active}
+              >
+                <span className="theme-swatch-row" aria-hidden="true">
+                  <span
+                    className="theme-swatch"
+                    style={{ backgroundColor: opt.cloth }}
+                  />
+                  <span
+                    className="theme-swatch"
+                    style={{ backgroundColor: opt.paper }}
+                  />
+                  <span
+                    className="theme-swatch"
+                    style={{ backgroundColor: opt.accent }}
+                  />
+                </span>
+                <span>{opt.shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </aside>
+  );
+}

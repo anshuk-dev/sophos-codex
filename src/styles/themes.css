@@ -1,0 +1,191 @@
+/* Sophos Codex — Three-Mood Scholarly Theme System
+ * Default: Bodleian Evening (Plum Buckram + Rag Paper + Cobalt + Moss + Crimson)
+ * Switchable: Clarendon Analytic (Prussian Navy + Chalk Paper + Vermilion + Verdigris)
+ *             Lexicon Daylight (Archival Stone + Uncoated Cream + Cobalt + Rubric)
+ */
+
+:root,
+[data-theme='bodleian'] {
+  color-scheme: light;
+
+  /* Typography */
+  --font-serif: 'Newsreader', 'EB Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Rag Paper & Ink Surfaces */
+  --bg-ground: #F7F6F9;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEBF3;
+  --bg-tint: #F1EFF5;
+  --bg-hover: #EAE4F0;
+
+  --ink-primary: #1D141E;
+  --ink-secondary: #48384A;
+  --ink-muted: #625064;
+
+  --border-hairline: #DCD5E3;
+  --border-strong: #C4B8CF;
+
+  /* Left Buckram Cloth Rail (Plum Buckram) */
+  --rail-bg: #3A1829;
+  --rail-surface: #482034;
+  --rail-hover: #53263D;
+  --rail-border: #592C43;
+  --rail-ink: #F8F3F6;
+  --rail-ink-secondary: #DEC9D5;
+  --rail-ink-muted: #CBB1C0;
+  --rail-active-bg: #F7F6F9;
+  --rail-active-ink: #2E1120;
+  --rail-active-muted: #5B3C4D;
+
+  /* Semantic Rubric & Diagnostic Accents */
+  --accent-primary: #204B8D;
+  --accent-primary-hover: #17396D;
+  --accent-primary-soft: #E9EFF8;
+  --accent-primary-border: #B5C8E4;
+
+  --accent-valid: #236B48;
+  --accent-valid-soft: #E8F4EE;
+  --accent-valid-border: #ABD4BE;
+
+  --accent-danger: #A62B38;
+  --accent-danger-soft: #FAECEE;
+  --accent-danger-border: #E5B4BA;
+
+  --accent-warn: #855213;
+  --accent-warn-soft: #F9F2E6;
+  --accent-warn-border: #DFC79F;
+
+  /* Elevation (single-layer subtle paper depth) */
+  --shadow-card: 0 2px 8px rgba(38, 17, 29, 0.05);
+  --shadow-drawer: 0 12px 32px rgba(28, 12, 22, 0.22);
+
+  /* Browser Surfaces */
+  --selection-bg: #204B8D;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #204B8D;
+  --scrollbar-track: #EFEBF3;
+  --scrollbar-thumb: #C3B7CF;
+  --scrollbar-thumb-hover: #9F8FB0;
+  --rail-scrollbar-track: #321423;
+  --rail-scrollbar-thumb: #693650;
+}
+
+[data-theme='clarendon'] {
+  color-scheme: light;
+
+  --bg-ground: #F7F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #ECEFF4;
+  --bg-tint: #EEF2F7;
+  --bg-hover: #E3E8F0;
+
+  --ink-primary: #101A28;
+  --ink-secondary: #344459;
+  --ink-muted: #506178;
+
+  --border-hairline: #D5DCE6;
+  --border-strong: #B6C2D4;
+
+  /* Left Buckram Cloth Rail (Prussian Navy) */
+  --rail-bg: #10233F;
+  --rail-surface: #172F52;
+  --rail-hover: #1E3B66;
+  --rail-border: #254575;
+  --rail-ink: #F4F7FB;
+  --rail-ink-secondary: #C5D4E8;
+  --rail-ink-muted: #AEC1DC;
+  --rail-active-bg: #F7F8FA;
+  --rail-active-ink: #10233F;
+  --rail-active-muted: #455B7A;
+
+  /* Semantic Rubric & Diagnostic Accents */
+  --accent-primary: #1B4B8C;
+  --accent-primary-hover: #13386B;
+  --accent-primary-soft: #E8EFF9;
+  --accent-primary-border: #B3C8E6;
+
+  --accent-valid: #1C6B54;
+  --accent-valid-soft: #E6F4EF;
+  --accent-valid-border: #A8D4C6;
+
+  --accent-danger: #B83B2A;
+  --accent-danger-soft: #FBEDE9;
+  --accent-danger-border: #E8B8B1;
+
+  --accent-warn: #8A5712;
+  --accent-warn-soft: #FBF3E5;
+  --accent-warn-border: #E3C99F;
+
+  --shadow-card: 0 2px 8px rgba(16, 35, 63, 0.05);
+  --shadow-drawer: 0 12px 32px rgba(10, 22, 42, 0.24);
+
+  --selection-bg: #1B4B8C;
+  --selection-ink: #FFFFFF;
+  --focus-ring: #1B4B8C;
+  --scrollbar-track: #ECEFF4;
+  --scrollbar-thumb: #BAC5D6;
+  --scrollbar-thumb-hover: #96A5BD;
+  --rail-scrollbar-track: #0C1B31;
+  --rail-scrollbar-thumb: #2D5082;
+}
+
+[data-theme='lexicon'] {
+  color-scheme: light;
+
+  --bg-ground: #F5F0E6;
+  --bg-surface: #FCF9F2;
+  --bg-subtle: #EAE2D3;
+  --bg-tint: #EFE8DA;
+  --bg-hover: #E3DAC7;
+
+  --ink-primary: #211C16;
+  --ink-secondary: #4C4337;
+  --ink-muted: #64594B;
+
+  --border-hairline: #D8CEBC;
+  --border-strong: #BEB19B;
+
+  /* Left Buckram Cloth Rail (Archival Stone) */
+  --rail-bg: #2A2520;
+  --rail-surface: #36302A;
+  --rail-hover: #423B33;
+  --rail-border: #4A4239;
+  --rail-ink: #F5F0E6;
+  --rail-ink-secondary: #D4CBB9;
+  --rail-ink-muted: #BEB3A0;
+  --rail-active-bg: #F5F0E6;
+  --rail-active-ink: #2A2520;
+  --rail-active-muted: #5C5246;
+
+  /* Semantic Rubric & Diagnostic Accents */
+  --accent-primary: #1F4F82;
+  --accent-primary-hover: #163B63;
+  --accent-primary-soft: #E8EFF6;
+  --accent-primary-border: #B2C7DE;
+
+  --accent-valid: #256645;
+  --accent-valid-soft: #E7F3EC;
+  --accent-valid-border: #ACD2BE;
+
+  --accent-danger: #B93A2B;
+  --accent-danger-soft: #FAEDE9;
+  --accent-danger-border: #E8B8B2;
+
+  --accent-warn: #875415;
+  --accent-warn-soft: #F9F0E2;
+  --accent-warn-border: #DFC39A;
+
+  --shadow-card: 0 2px 8px rgba(42, 37, 32, 0.05);
+  --shadow-drawer: 0 12px 32px rgba(28, 24, 20, 0.24);
+
+  --selection-bg: #1F4F82;
+  --selection-ink: #FCF9F2;
+  --focus-ring: #1F4F82;
+  --scrollbar-track: #EAE2D3;
+  --scrollbar-thumb: #C3B7A2;
+  --scrollbar-thumb-hover: #A4967E;
+  --rail-scrollbar-track: #211D19;
+  --rail-scrollbar-thumb: #594F44;
+}
