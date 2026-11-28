@@ -1716,7 +1716,7 @@ export const questionsPart2: ExamQuestion[] = [
     options: [
       'Every comparison instantly collapses into simple Benthamite summation.',
       'Population ethics becomes mathematically impossible unless at least one life is infinite.',
-      'If two options A and B are *incomparable/indeterminate* for a person P, yet B* strictly dominates A for P on some dimension while remaining incomparable with B, Pareto-like aggregation can force surprising *incompleteness* or *non-transitivity* at the social level.',
+      'If two options A and B are *incomparable/indeterminate* for a person P, yet `B*` strictly dominates A for P on some dimension while remaining incomparable with B, Pareto-like aggregation can force surprising *incompleteness* or *non-transitivity* at the social level.',
       'Pareto efficiency guarantees parity can never exist for individuals.',
     ],
     correctIndex: 2,
@@ -2638,18 +2638,18 @@ export const questionsPart2: ExamQuestion[] = [
     subfield: SF.THICK,
     topic: 'Eklund’s Alternative Conceptual Schemes & Normative Indeterminacy',
     sourceAnchor: 'Matti Eklund, Choosing Normative Concepts (2017)',
-    stem: 'In Matti Eklund’s *Choosing Normative Concepts*, what foundational meta-axiological threat does the "Alternative Thick Concepts" puzzle (*good* vs. *good\**, *right* vs. *right\**) pose to straightforward non-naturalist realism?',
+    stem: 'In Matti Eklund’s *Choosing Normative Concepts*, what foundational meta-axiological threat does the "Alternative Thick Concepts" puzzle (*good* vs. `good*`, *right* vs. `right*`) pose to straightforward non-naturalist realism?',
     options: [
       'It proves thick terms only exist in Indo-European languages.',
       'It establishes that non-natural properties have physical mass.',
       'It demonstrates that Hare’s two-component analysis succeeds trivially.',
-      'If another community uses evaluative concepts *good\** and *courageous\** with identical normative *action-guiding* roles to ours yet systematically shifted descriptive extensions, realism faces the problem of *which* community’s concepts track genuine normative reality (*"choosing normative concepts"*).',
+      'If another community uses evaluative concepts `good*` and `courageous*` with identical normative *action-guiding* roles to ours yet systematically shifted descriptive extensions, realism faces the problem of *which* community’s concepts track genuine normative reality (*"choosing normative concepts"*).',
     ],
     correctIndex: 3,
     correctExplanation:
-      'Eklund extends Hare/McDowell/Putnam to *meta-normative metasemantics*: if two linguistic communities share the same *thin normative role* (commending/requiring) attached to diverging descriptive tracks (*good* vs. *good\**), there is no obvious non-arbitrary standard for which concept carves normative reality at its joints—threatening normative pluralism or relativism.',
+      'Eklund extends Hare/McDowell/Putnam to *meta-normative metasemantics*: if two linguistic communities share the same *thin normative role* (commending/requiring) attached to diverging descriptive tracks (*good* vs. `good*`), there is no obvious non-arbitrary standard for which concept carves normative reality at its joints—threatening normative pluralism or relativism.',
     teachingTakeaway:
-      'Eklund’s Metasemantic Challenge: if *good\** plays the exact same normative role with slightly shifted reference, how does realism privilege *our* "good"?',
+      'Eklund’s Metasemantic Challenge: if `good*` plays the exact same normative role with slightly shifted reference, how does realism privilege *our* "good"?',
     distractorAnalysis: {
       0: {
         trapName: 'Philological Narrowing',

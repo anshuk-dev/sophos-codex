@@ -1014,9 +1014,9 @@ export const addedQuestionsPart2: ExamQuestion[] = [
     subfield: SF.MENTAL_CAUSATION,
     topic: 'Kim: Epiphenomenalism vs. Overdetermination in Exclusion',
     sourceAnchor: 'Jaegwon Kim, Mind in a Physical World (1998), Ch. 2',
-    stem: 'Why does Jaegwon Kim reject defending non-reductive mental causation by embracing "benign causal overdetermination" (allowing both M and its supervenience base P to cause P*)?',
+    stem: 'Why does Jaegwon Kim reject defending non-reductive mental causation by embracing "benign causal overdetermination" (allowing both M and its supervenience base P to cause `P*`)?',
     options: [
-      'Because unlike two independent bullets, M *supervenes* on P: if P had not occurred, M wouldn’t automatically cause P* on its own anyway—and claiming P* gets doubly caused every single time you move a finger violates physical causal economy and closure',
+      'Because unlike two independent bullets, M *supervenes* on P: if P had not occurred, M wouldn’t automatically cause `P*` on its own anyway—and claiming `P*` gets doubly caused every single time you move a finger violates physical causal economy and closure',
       'Because overdetermination implies P has zero physical causal power of its own',
       'Because Kim believes supervenience is logically false in every possible world',
       'Because benign overdetermination forces non-reductive physicalists to adopt Rylean behaviorism',
@@ -2874,7 +2874,7 @@ export const addedQuestionsPart2: ExamQuestion[] = [
     sourceAnchor: 'Jaegwon Kim, Mind in a Physical World (1998) & Physicalism, or Something Near Enough (2005)',
     stem: 'Why does Jaegwon Kim contend that Non-Reductive Physicalism offers *no real escape* from the causal dilemma that plagued Cartesian substance dualism?',
     options: [
-      'Because once physical causal closure guarantees physical base P already suffices for physical effect P*, an irreducible supervening mental property M faces the exact same exclusion pressure as a Cartesian soul—forcing M either to reduce to P or become epiphenomenal',
+      'Because once physical causal closure guarantees physical base P already suffices for physical effect `P*`, an irreducible supervening mental property M faces the exact same exclusion pressure as a Cartesian soul—forcing M either to reduce to P or become epiphenomenal',
       'Because non-reductive physicalists deny physical brain events exist inside human skulls',
       'Because non-reductive physicalists embrace Malebranche’s occasionalist divine decrees',
       'Because supervenience makes mental properties identical to C-fibers automatically',

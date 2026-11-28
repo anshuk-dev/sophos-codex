@@ -543,7 +543,7 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'Gary F. Marcus',
     sourceWork: 'The Algebraic Mind (2001); Science (1999)',
     premises: [
-      'Seven-month-old infants and adult speakers effortlessly extrapolate abstract algebraic relations (such as $f(x, y, x)$ ABA syllable grammars or universal identity $f(x)=x$) to entirely novel tokens lying outside training space.',
+      'Seven-month-old infants and adult speakers effortlessly extrapolate abstract algebraic relations (such as `f(x, y, x)` ABA syllable grammars or universal identity `f(x)=x`) to entirely novel tokens lying outside training space.',
       'Standard feed-forward and simple recurrent neural networks distribute weights over specific input feature nodes without explicit variable slots separating roles from particular feature values.',
       'Empirical simulations show that when tested on input vectors orthogonal to or outside the convex hull of training vectors (e.g., odd-vs-even parity on unseen bit positions), standard PDP networks fail systematically.',
     ],
@@ -600,7 +600,7 @@ export const addedArguments: ArgumentReconstruction[] = [
       'Inferring that an external tool constitutes part of cognition merely because brain and tool interact in a tight causal feedback loop commits the coupling-constitution fallacy.',
     ],
     bridgeRule:
-      'Causal Interaction ≠ Mereological Parthood: $X$ causally affecting $Y$ within a feedback loop does not turn $X$ into a proper constitutive part of $Y$’s kind.',
+      'Causal Interaction ≠ Mereological Parthood: `X` causally affecting `Y` within a feedback loop does not turn `X` into a proper constitutive part of `Y`’s kind.',
     conclusion:
       'Therefore, Otto’s notebook merely scaffolds internal cranial cognition causally (embedded cognition) rather than constituting an extended cognitive mind.',
     steelmanVersion:

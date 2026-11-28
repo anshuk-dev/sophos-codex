@@ -56,16 +56,16 @@ export const addedChains: ConceptualChain[] = [
         label: 'Gödelian Anti-Mechanism',
         thinkerOrText: 'J. R. Lucas (1961) & Roger Penrose (1989, 1994)',
         claim:
-          'Human mathematicians recognize the truth of any consistent sound formal machine’s unprovable Gödel sentence $G(F)$, allegedly proving mind transcends Turing computability.',
+          'Human mathematicians recognize the truth of any consistent sound formal machine’s unprovable Gödel sentence `G(F)`, allegedly proving mind transcends Turing computability.',
         transitionWhy:
-          'Forced logicians to inspect the hidden epistemological premise: how does the mathematician know $F$ is consistent and identical to their mind?',
+          'Forced logicians to inspect the hidden epistemological premise: how does the mathematician know `F` is consistent and identical to their mind?',
       },
       {
         stepNumber: 5,
         label: 'The Soundness/Consistency Loophole & Physical CTT',
         thinkerOrText: 'Hilary Putnam (1960); David Chalmers (1995); Gualtiero Piccinini (2015)',
         claim:
-          'By Gödel’s Second Theorem no consistent system proves its own consistency—meaning humans and machines stand epistemically symmetrical on $G(F)$, while physical hypercomputation (Orch-OR) lacks empirical verification.',
+          'By Gödel’s Second Theorem no consistent system proves its own consistency—meaning humans and machines stand epistemically symmetrical on `G(F)`, while physical hypercomputation (Orch-OR) lacks empirical verification.',
         transitionWhy:
           'Redirected AI foundations from Gödelian impossibility proofs toward empirical architectural debates between symbols and neural networks.',
       },
@@ -574,8 +574,8 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'Ned Block',
     sourceWork: '"Psychologism and Behaviorism" (Philosophical Review, 1981)',
     premises: [
-      'For any fixed finite conversation duration $T$ and finite alphabet, there exists a finite (though astronomically huge) tree of all sensible conversational continuations matching Aunt Bertha.',
-      'A computer ("Blockhead") equipped with zero inferential reasoning—executing purely trivial table-lookup matching the user’s string against pre-scripted branches—would pass a Turing Test of duration $T$ with 100% accuracy.',
+      'For any fixed finite conversation duration `T` and finite alphabet, there exists a finite (though astronomically huge) tree of all sensible conversational continuations matching Aunt Bertha.',
+      'A computer ("Blockhead") equipped with zero inferential reasoning—executing purely trivial table-lookup matching the user’s string against pre-scripted branches—would pass a Turing Test of duration `T` with 100% accuracy.',
       'Yet brute table-lookup of pre-written strings exhibits zero cognitive intelligence (it is as unintelligent as a giant jukebox).',
     ],
     bridgeRule:
@@ -600,16 +600,16 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'Emily M. Bender & Alexander Koller',
     sourceWork: '"Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data" (ACL, 2020)',
     premises: [
-      'Linguistic meaning is a relation $M \\subseteq E \\times I$ pairing surface expressions ($E$) with communicative intents ($I$) grounded in a shared physical/social world.',
-      'A purely text-trained Large Language Model observes only distributional co-occurrences inside $E$—analogous to a deep-sea octopus intercepting Morse cables between islanders A and B without ever encountering bears, sticks, or ropes.',
+      'Linguistic meaning is a relation `M ⊆ E × I` pairing surface expressions (`E`) with communicative intents (`I`) grounded in a shared physical/social world.',
+      'A purely text-trained Large Language Model observes only distributional co-occurrences inside `E`—analogous to a deep-sea octopus intercepting Morse cables between islanders A and B without ever encountering bears, sticks, or ropes.',
       'When islander A sends a novel survival challenge requiring physical referent knowledge ("A bear is chasing me—can I tie this coconut branch to a driftwood pole?"), the octopus’s form-only prediction lacks causal grounding in physical affordances and shared intent.',
     ],
     bridgeRule:
-      'No-Information-Creation Principle: training strictly on form $E$ never supplies missing referential linkage to extralinguistic reality $I$ unless external grounding enters.',
+      'No-Information-Creation Principle: training strictly on form `E` never supplies missing referential linkage to extralinguistic reality `I` unless external grounding enters.',
     conclusion:
       'Therefore, a system trained exclusively on linguistic form cannot in principle acquire genuine linguistic understanding or semantic meaning.',
     steelmanVersion:
-      'Bender & Koller explicitly allow that adding visual, robotic, or grounded interactive feedback breaks out of the pure-$E$ cage—their target is specifically the "unimodal form-alone suffices for meaning" dogma.',
+      'Bender & Koller explicitly allow that adding visual, robotic, or grounded interactive feedback breaks out of the pure-`E` cage—their target is specifically the "unimodal form-alone suffices for meaning" dogma.',
     classicObjection:
       'Christopher Potts, Steven Piantadosi & Felix Hill (2022), and Raphaël Millière counter via *Conceptual Role Semantics* and *structural isomorphism*: rich relational structures inside high-dimensional vector spaces mirror world relations closely enough to recover nontrivial semantic structure.',
     counterReply:
@@ -626,12 +626,12 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'Hilary Putnam (Critique) & David J. Chalmers (Defense)',
     sourceWork: 'Putnam, Representation and Reality (1988, Appendix); Chalmers, "Does a Rock Implement Every Finite-State Automaton?" (1996)',
     premises: [
-      'Putnam’s Challenge: By the Principle of Noncyclical Behavior, an ordinary rock passes through distinct physical microstates $s_1, s_2, \\dots, s_n$ across time, allowing an interpreter to group arbitrary disjunctions of microstates so the rock maps 1-to-1 onto any finite-state automaton trace.',
+      'Putnam’s Challenge: By the Principle of Noncyclical Behavior, an ordinary rock passes through distinct physical microstates `s₁, s₂, …, sₙ` across time, allowing an interpreter to group arbitrary disjunctions of microstates so the rock maps 1-to-1 onto any finite-state automaton trace.',
       'If trivial state-mapping defined computation, computational functionalism would imply ordinary rocks implement conscious human minds.',
       'Chalmers’s Rescue: Genuine implementation requires a *Combinatorial State Automaton (CSA)* whose states decompose into physical sub-state components transitioning reliably under *counterfactual* input variations.',
     ],
     bridgeRule:
-      'Counterfactual Causal Constraint: a physical transition counts as implementing a computational transition $S_i \\to S_j$ only if reliable physical causation would carry *counterfactual* counterfactual states across the machine’s entire transition table.',
+      'Counterfactual Causal Constraint: a physical transition counts as implementing a computational transition `Sᵢ → Sⱼ` only if reliable physical causation would carry *counterfactual* counterfactual states across the machine’s entire transition table.',
     conclusion:
       'Therefore, naive FSA mapping fails via Putnam’s rock reductio, whereas counterfactual CSA implementation blocks rocks and rescues non-trivial computationalism.',
     steelmanVersion:
@@ -724,9 +724,9 @@ export const addedProtocols: OperationalProtocol[] = [
       {
         phase: '3. Gödelian Soundness & Consistency Probe',
         operation:
-          'When Gödel’s Incompleteness Theorem is invoked, ask: "How does the human mathematician *prove* their own consistency and identify which exact formal system $F$ equals their mind?"',
+          'When Gödel’s Incompleteness Theorem is invoked, ask: "How does the human mathematician *prove* their own consistency and identify which exact formal system `F` equals their mind?"',
         edgeCaseFailure:
-          'Granting $G(F)$ as unconditionally known while ignoring Gödel’s Second Theorem barrier on proving $F$ consistent.',
+          'Granting `G(F)` as unconditionally known while ignoring Gödel’s Second Theorem barrier on proving `F` consistent.',
       },
       {
         phase: '4. Noise & Precision Stress-Test',
@@ -762,7 +762,7 @@ export const addedProtocols: OperationalProtocol[] = [
       {
         phase: '1. Systematicity & Variable-Binding Probe',
         operation:
-          'Test whether the system generalizes *zero-shot* on structural constituent swaps ($R(a,b) \\to R(b,a)$) and out-of-distribution variable lengths.',
+          'Test whether the system generalizes *zero-shot* on structural constituent swaps (`R(a,b) → R(b,a)`) and out-of-distribution variable lengths.',
         edgeCaseFailure:
           'Using in-distribution test accuracy as false proof of Fodorian systematic compositionality.',
       },
@@ -821,7 +821,7 @@ export const addedProtocols: OperationalProtocol[] = [
       {
         phase: '2. Form vs. Extralinguistic Referent Audit',
         operation:
-          'Apply Bender & Koller’s Octopus Test: test whether task success requires linking linguistic form ($E$) to physical/causal world referents ($I$) absent from text statistics.',
+          'Apply Bender & Koller’s Octopus Test: test whether task success requires linking linguistic form (`E`) to physical/causal world referents (`I`) absent from text statistics.',
         edgeCaseFailure:
           'Conflating accurate distributional word-association with real-world physical truth-tracking.',
       },
@@ -995,10 +995,10 @@ export const teachingScripts: TeachingScript[] = [
     noviceExplanation:
       'Think of Gödel’s theorem as proving that no consistent rulebook can certify every true statement inside its own covers—there is always one sneaky sentence saying "This rulebook cannot prove me." Lucas and Penrose claimed humans instantly see that sentence is true, beating all computers. The catch is that you can only know the sneaky sentence is true *if you already know the rulebook contains zero hidden contradictions*—and neither humans nor computers can rigorously prove their own minds never contradict themselves!',
     expertDefense:
-      'Putnam (1960), Boolos, and Chalmers (1995) pinpoint the soundness-identification dilemma: to detach $G(F)$ non-conditionally, a mathematician must both identify the exact Turing machine $M$ characterizing human competence and establish $M$’s consistency—which Gödel’s Second Incompleteness Theorem forbids any consistent $M$ from proving internally. Furthermore, Turing (1950) preempted the argument by noting Gödel bounds only *infallibly sound* machines, whereas human mathematicians are fallible and capable of modifying axioms across learning.',
+      'Putnam (1960), Boolos, and Chalmers (1995) pinpoint the soundness-identification dilemma: to detach `G(F)` non-conditionally, a mathematician must both identify the exact Turing machine `M` characterizing human competence and establish `M`’s consistency—which Gödel’s Second Incompleteness Theorem forbids any consistent `M` from proving internally. Furthermore, Turing (1950) preempted the argument by noting Gödel bounds only *infallibly sound* machines, whereas human mathematicians are fallible and capable of modifying axioms across learning.',
     socraticSequence: [
-      'Suppose I hand you a massive book of arithmetic axioms $F$ and its Gödel sentence $G(F)$ ("$G(F)$ is not provable in $F$"). Under what condition are you justified in declaring $G(F)$ *true*?',
-      'Right—only if $F$ is actually consistent! Now, what happens to $G(F)$ if $F$ secretly harbors an inconsistency?',
+      'Suppose I hand you a massive book of arithmetic axioms `F` and its Gödel sentence `G(F)` ("`G(F)` is not provable in `F`"). Under what condition are you justified in declaring `G(F)` *true*?',
+      'Right—only if `F` is actually consistent! Now, what happens to `G(F)` if `F` secretly harbors an inconsistency?',
       'And by Gödel’s Second Incompleteness Theorem, can any consistent formal system prove its own consistency—or can you rigorously prove your own human mathematical intuition is 100% immune to contradiction?',
     ],
     memorableAnalogy:
@@ -1049,7 +1049,7 @@ export const teachingScripts: TeachingScript[] = [
     noviceExplanation:
       'Put someone who knows zero Mandarin inside a locked room with a giant English manual explaining how to match incoming Chinese squiggles to outgoing squiggles. To people outside the door, the room writes fluent Chinese stories—yet the clerk inside hasn’t a clue what a single symbol means! Modern critics update this for AI chatbots: a text-only model is like a deep-sea octopus intercepting undersea telegraph banter without ever seeing trees, bears, or physical ropes.',
     expertDefense:
-      'Separating three critiques resolves endless confusion: (1) Blockhead (1981) defeats pure behavioral Turing criteria via pre-computed lookup trees while defending internal cognitive architecture; (2) Harnad (1990) and Bender & Koller (2020) expose ungrounded circular form-to-form mapping ($E \\to E$), solvable functionally via sensorimotor/world-model grounding (and probed via Coelho Mollo & Millière’s Vector Grounding Problem); (3) Searle (1980) goes further, rejecting Systems, Robot, and Brain Simulator replies alike on grounds of biological intrinsic intentionality.',
+      'Separating three critiques resolves endless confusion: (1) Blockhead (1981) defeats pure behavioral Turing criteria via pre-computed lookup trees while defending internal cognitive architecture; (2) Harnad (1990) and Bender & Koller (2020) expose ungrounded circular form-to-form mapping (`E → E`), solvable functionally via sensorimotor/world-model grounding (and probed via Coelho Mollo & Millière’s Vector Grounding Problem); (3) Searle (1980) goes further, rejecting Systems, Robot, and Brain Simulator replies alike on grounds of biological intrinsic intentionality.',
     socraticSequence: [
       'Suppose our room clerk memorizes the entire English squiggle-matching manual and steps outdoors—now there’s no room, just one human body executing rules. Does she suddenly understand Mandarin?',
       'Now compare two thinkers: Stevan Harnad adds cameras and robotic hands to tether "zebra" to visual stripes; does John Searle accept that robotic fix as genuine understanding?',

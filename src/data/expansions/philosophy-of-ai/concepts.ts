@@ -438,15 +438,15 @@ export const addedConcepts: CoreConcept[] = [
     tier: 'Advanced',
     subfield: SF.COMPUTABILITY,
     definition:
-      'J. R. Lucas (1961) and Roger Penrose (1989, 1994) invoked Gödel’s First Incompleteness Theorem to argue human mathematicians outperform all sound Turing machines by "seeing" the truth of any machine’s Gödel sentence $G(F)$.',
+      'J. R. Lucas (1961) and Roger Penrose (1989, 1994) invoked Gödel’s First Incompleteness Theorem to argue human mathematicians outperform all sound Turing machines by "seeing" the truth of any machine’s Gödel sentence `G(F)`.',
     intuitiveAnalogy:
       'Saying "I know this book never tells a single lie, therefore the sentence *This book never proves this sentence* must be true" works only if you actually possess an infallible guarantee that the book contains zero hidden contradictions.',
     mechanism:
-      'Logicians (Putnam 1960, Boolos, Chalmers 1995) diagnose the fatal flaw: proving $G(F)$ is *true* requires establishing that $F$ is *consistent/sound* (Gödel’s Second Theorem), yet humans cannot rigorously prove their own mathematical consistency or identify which exact $F$ models them.',
+      'Logicians (Putnam 1960, Boolos, Chalmers 1995) diagnose the fatal flaw: proving `G(F)` is *true* requires establishing that `F` is *consistent/sound* (Gödel’s Second Theorem), yet humans cannot rigorously prove their own mathematical consistency or identify which exact `F` models them.',
     nuanceAndEdgeCases:
-      'Even Turing (1950) noted that Gödel’s limit applies solely to *infallibly sound* formal systems; a fallible learning system (or human who occasionally makes arithmetic errors) faces no Gödelian ceiling—and a machine can equally assert the conditional $Consistent(F) \\to G(F)$.',
+      'Even Turing (1950) noted that Gödel’s limit applies solely to *infallibly sound* formal systems; a fallible learning system (or human who occasionally makes arithmetic errors) faces no Gödelian ceiling—and a machine can equally assert the conditional `Consistent(F) → G(F)`.',
     argueAndTeachPlaybook:
-      'Disarm Gödelian anti-AI arguments in one move: concede $G(F)$ follows *if* $F$ is consistent, then demand the proof that the human mathematician is provably consistent.',
+      'Disarm Gödelian anti-AI arguments in one move: concede `G(F)` follows *if* `F` is consistent, then demand the proof that the human mathematician is provably consistent.',
     linkedConceptIds: ['ai-con-turing-1936-halting', 'ai-con-church-turing-physical', 'ai-con-hypercomputation'],
     linkedSuiteIds: ['philosophy-of-ai', 'logic', 'epistemology'],
     primarySource: 'J. R. Lucas (1961); Roger Penrose (1989, 1994); Hilary Putnam (1960); David Chalmers (1995)',
@@ -562,7 +562,7 @@ export const addedConcepts: CoreConcept[] = [
     definition:
       'Gary Marcus (2001, 2020) and neuro-symbolic theorists argue pure end-to-end neural networks fail robust out-of-distribution generalization unless combined with explicit variable-binding, algebraic operations, and structured world knowledge.',
     intuitiveAnalogy:
-      'Memorizing ten thousand addition flashcards gets 99% on similar pairs yet fails on a 12-digit number—unless your architecture implements an actual algebraic variable-binding rule $f(x, y) = x + y$.',
+      'Memorizing ten thousand addition flashcards gets 99% on similar pairs yet fails on a 12-digit number—unless your architecture implements an actual algebraic variable-binding rule `f(x, y) = x + y`.',
     mechanism:
       'Marcus targets the *binding problem* and *outside-training-space extrapolation*: without operations over named variables and abstract predicates, statistical interpolators struggle to preserve identity and relational roles across arbitrary novel symbols.',
     nuanceAndEdgeCases:
@@ -784,11 +784,11 @@ export const addedConcepts: CoreConcept[] = [
     tier: 'Advanced',
     subfield: SF.SEMANTICS,
     definition:
-      'Emily Bender and Alexander Koller (2020) formalized linguistic *meaning* $M \\subseteq E \\times I$ as a relation between expressions $E$ and communicative intents $I$, arguing a pure form-only LLM resembles a deep-sea octopus eavesdropping on telegraph cables.',
+      'Emily Bender and Alexander Koller (2020) formalized linguistic *meaning* `M ⊆ E × I` as a relation between expressions `E` and communicative intents `I`, arguing a pure form-only LLM resembles a deep-sea octopus eavesdropping on telegraph cables.',
     intuitiveAnalogy:
       'An eavesdropper memorizing statistical patterns in Morse clicks between two carpenters can simulate routine banter, yet fails completely when asked how to improvise a raft from coconuts and driftwood.',
     mechanism:
-      'Because pure auto-regressive text training exposes a model only to distributional correlations inside $E$ (linguistic form) with zero access to shared physical referents or communicative goals $I$, Bender & Koller argue it cannot *learn* meaning from form alone.',
+      'Because pure auto-regressive text training exposes a model only to distributional correlations inside `E` (linguistic form) with zero access to shared physical referents or communicative goals `I`, Bender & Koller argue it cannot *learn* meaning from form alone.',
     nuanceAndEdgeCases:
       'Philosophers like Piantadosi & Hill (2022) and Millière & Buckner (2024) counter that Conceptual Role Semantics (inferential relationships inside an abstract conceptual geometry) and structural world-models capture genuine semantic structure even before robotic embodiment.',
     argueAndTeachPlaybook:
@@ -830,7 +830,7 @@ export const addedConcepts: CoreConcept[] = [
     intuitiveAnalogy:
       'A supercomputer weather model accurately simulating a Category 5 hurricane doesn’t blow a single umbrella away inside the server room.',
     mechanism:
-      'Searle rejects both Cartesian substance dualism and computational functionalism: mental states are *ontologically subjective* higher-level features of brains (like liquidity is a higher-level feature of $H_2O$ molecules), requiring appropriate causal materials rather than mere abstract syntax.',
+      'Searle rejects both Cartesian substance dualism and computational functionalism: mental states are *ontologically subjective* higher-level features of brains (like liquidity is a higher-level feature of `H₂O` molecules), requiring appropriate causal materials rather than mere abstract syntax.',
     nuanceAndEdgeCases:
       'Searle technically admits *synthetic* non-carbon minds are physically possible in principle *if* an artificial material duplicates the brain’s specific causal powers—what he denies is that *running a formal computer program* constitutes duplicating those causal powers.',
     argueAndTeachPlaybook:
@@ -1012,7 +1012,7 @@ export const addedConcepts: CoreConcept[] = [
     intuitiveAnalogy:
       'Squeezing five distinct conversation lines onto three shared telephone wires works if callers rarely speak simultaneously—and nonlinear filters clean out small cross-talk interference.',
     mechanism:
-      'Because natural concepts occur sparsely in any given input, storing $M \\gg d$ features as nearly orthogonal vectors in a $d$-dimensional residual stream creates sharp phase transitions governed by feature importance and sparsity; sparse autoencoders (dictionary learning) reverse-project activations into wider overcomplete bases to recover monosemantic features.',
+      'Because natural concepts occur sparsely in any given input, storing `M ≫ d` features as nearly orthogonal vectors in a `d`-dimensional residual stream creates sharp phase transitions governed by feature importance and sparsity; sparse autoencoders (dictionary learning) reverse-project activations into wider overcomplete bases to recover monosemantic features.',
     nuanceAndEdgeCases:
       'Superposition undercuts naive localist philosophy ("one neuron = one concept") and explains why inspecting raw neurons fails interpretability—forcing mechanistic scientists to extract distributed linear *directions* rather than single-neuron units.',
     argueAndTeachPlaybook:

@@ -978,9 +978,9 @@ export const addedProtocols: OperationalProtocol[] = [
       {
         phase: '5. Discount Rate & Emissions Duty Audit',
         operation:
-          'Decompose the social discount rate ($r = \\delta + \\eta g$) to ensure pure time preference ($\\delta$) does not devalue distant generations, separating Shue’s subsistence from luxury emissions.',
+          'Decompose the social discount rate (`r = δ + η g`) to ensure pure time preference (`δ`) does not devalue distant generations, separating Shue’s subsistence from luxury emissions.',
         edgeCaseFailure:
-          'Using market interest rates as an unexamined ethical proxy for $\\delta$, treating future lives as worth pennies per century.',
+          'Using market interest rates as an unexamined ethical proxy for `δ`, treating future lives as worth pennies per century.',
       },
     ],
     workedCase: {
@@ -990,7 +990,7 @@ export const addedProtocols: OperationalProtocol[] = [
         'Phase 2 rejects monoculture displacement for destroying Rolston’s systemic biodiversity; Phase 3 flags Guha’s postcolonial critique (displacing poor livelihoods for Northern luxury emissions); Phase 4–5 expose Gardiner’s moral corruption and unjustified time discounting.',
     },
     applyInDebateOrTeaching:
-      'Require climate-policy debaters to unpack any discount rate into its growth component ($\\eta g$) and pure time preference ($\\delta$) before citing cost-benefit numbers.',
+      'Require climate-policy debaters to unpack any discount rate into its growth component (`η g`) and pure time preference (`δ`) before citing cost-benefit numbers.',
   },
   {
     id: 'protocol-legal-validity-authority',
@@ -1167,7 +1167,7 @@ export const addedWisdom: string[] = [
   'Paul Taylor’s biocentric individualism makes every organism a teleological center of life with equal worth, resolved in conflict via basic vs. non-basic priority rules.',
   'Holmes Rolston III places projective *systemic value* in evolutionary ecosystems and historical value in species lineages above individual organism welfare.',
   'Gardiner’s Perfect Moral Storm explains climate paralysis via three reinforcing traps—Global, Intergenerational, and Theoretical—breeding self-serving moral corruption.',
-  'John Broome separates diminishing commodity utility ($\\eta g$) from pure time preference ($\\delta \\approx 0$): mere temporal distance never diminishes a future person’s moral worth.',
+  'John Broome separates diminishing commodity utility (`η g`) from pure time preference (`δ ≈ 0`): mere temporal distance never diminishes a future person’s moral worth.',
   'Ramachandra Guha exposes how exporting human-free wilderness parks displaces Global South poor while obscuring rich-world overconsumption; Bookchin traces ecological domination to social hierarchy.',
   'Joseph Raz’s Service Conception holds authority serves reason via pre-emptive *exclusionary reasons* under the Normal Justification Thesis—requiring his exclusive Sources Thesis.',
   'Kelsen’s Grundnorm is a presupposed transcendental norm unifying the hierarchical Stufenbau, unlike Hart’s observable social Rule of Recognition.',
@@ -1221,7 +1221,7 @@ export const teachingScripts: TeachingScript[] = [
     noviceExplanation:
       'Why save an ancient forest if no human ever visits it? Routley’s Last Man thought experiment shows destroying nature still feels wrong even with zero human witnesses. Yet protecting wilderness shouldn’t mean evicting poor forest communities while rich nations stall on climate change and shrug off distant centuries with steep economic discount rates.',
     expertDefense:
-      'Environmental axiology splits between Taylor’s biocentric individualism (equal inherent worth for every teleological center of life, ordered by proportionality and basic-interest rules) and Rolston’s objective systemic value in evolutionary lineages and ecosystems. Simultaneously, Bookchin and Guha dismantle apolitical wilderness preservation for erasing class power and Global South subsistence, while Gardiner’s Perfect Moral Storm and Broome’s dismantling of pure time preference ($\\delta \\approx 0$) expose intergenerational climate buck-passing as a violation of negative duties of justice.',
+      'Environmental axiology splits between Taylor’s biocentric individualism (equal inherent worth for every teleological center of life, ordered by proportionality and basic-interest rules) and Rolston’s objective systemic value in evolutionary lineages and ecosystems. Simultaneously, Bookchin and Guha dismantle apolitical wilderness preservation for erasing class power and Global South subsistence, while Gardiner’s Perfect Moral Storm and Broome’s dismantling of pure time preference (`δ ≈ 0`) expose intergenerational climate buck-passing as a violation of negative duties of justice.',
     socraticSequence: [
       'Imagine the last human survivor torches the world’s remaining redwood groves five minutes before dying: nobody suffers, nobody misses the view—is that act morally neutral?',
       'When a conservation NGO evicts indigenous villagers to establish a pristine tiger reserve while suburban SUVs double emissions, what blind spot do Guha and Bookchin expose?',
@@ -1230,7 +1230,7 @@ export const teachingScripts: TeachingScript[] = [
     memorableAnalogy:
       'Climate inaction is a relay race where early runners pocket bonuses to sprint slowly while secretly adding fifty pounds of lead to the baton handed to unborn runners who aren’t yet on the track to complain.',
     commonAudienceTrap:
-      'Students confuse discounting future *commodities* (because rich descendants value an extra dollar less) with pure time discounting of *human welfare itself* ($\delta$), and conflate Taylor’s individual organism biocentrism with Leopold’s holistic Land Ethic.',
+      'Students confuse discounting future *commodities* (because rich descendants value an extra dollar less) with pure time discounting of *human welfare itself* (`δ`), and conflate Taylor’s individual organism biocentrism with Leopold’s holistic Land Ethic.',
   },
   {
     id: 'script-legal-authority-positivism',

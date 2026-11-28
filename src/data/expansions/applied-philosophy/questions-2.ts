@@ -3381,7 +3381,7 @@ export const questions2: ExamQuestion[] = [
     options: [
       'They prove rising temperatures double polar agricultural profits exponentially without risk',
       'They insist money and manufactured gadgets substitute seamlessly for collapsed atmospheric oxygen or ocean ecosystems',
-      'They endorse setting pure time preference ($\delta$) to 10% annually so distant centuries carry zero policy weight',
+      'They endorse setting pure time preference (`δ`) to 10% annually so distant centuries carry zero policy weight',
       'Because thick uncertainty tails allow extreme low-probability planetary catastrophe to overwhelm finite expected utility—and irreproducible biological systems (*critical natural capital*) cannot simply be substituted infinitely by manufactured cash or consumer goods',
     ],
     correctIndex: 3,
@@ -3402,7 +3402,7 @@ export const questions2: ExamQuestion[] = [
       },
       2: {
         trapName: 'Discounting Reversal',
-        whyTempting: '10% $\delta$ erases future harm.',
+        whyTempting: '10% `δ` erases future harm.',
         refutation: 'Weitzman and Broome show catastrophic uncertainty *lowers* effective safe discount rates, demanding *urgent* abatement.',
       },
     },

@@ -206,9 +206,9 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'Teleosemantics grounds "aboutness" in *biological or learned selectional function* (like a bee dance meaning nectar location because the hive evolved to use the dance to find nectar). Applied to AI (e.g., Papineau, Shea, Coelho Mollo & Millière), if an artificial agent’s internal vectors are shaped by world-involving reinforcement/selection because tracking $X$ enabled successful action toward $X$, those vectors earn genuine derived/world-anchored content.',
+      'Teleosemantics grounds "aboutness" in *biological or learned selectional function* (like a bee dance meaning nectar location because the hive evolved to use the dance to find nectar). Applied to AI (e.g., Papineau, Shea, Coelho Mollo & Millière), if an artificial agent’s internal vectors are shaped by world-involving reinforcement/selection because tracking `X` enabled successful action toward `X`, those vectors earn genuine derived/world-anchored content.',
     teachingTakeaway:
-      'Teleosemantics shifts attention from "what is the neuron made of?" to "was this internal state selected/trained because tracking world-feature $X$ guided adaptive behavior?"',
+      'Teleosemantics shifts attention from "what is the neuron made of?" to "was this internal state selected/trained because tracking world-feature `X` guided adaptive behavior?"',
     distractorAnalysis: {
       1: {
         trapName: 'Pure Inferentialism / Co-occurrence',
@@ -234,7 +234,7 @@ export const questionsPart2: ExamQuestion[] = [
     subfield: SF.CONSCIOUSNESS,
     topic: 'Piccinini vs. Mapping Accounts',
     sourceAnchor: 'Gualtiero Piccinini, Physical Computation: A Mechanistic Account (OUP, 2015)',
-    stem: 'Why does Gualtiero Piccinini’s mechanistic theory reject *simple mapping accounts* of physical computation ("system $P$ computes function $F$ whenever an isomorphism maps physical states of $P$ to states of $F$")?',
+    stem: 'Why does Gualtiero Piccinini’s mechanistic theory reject *simple mapping accounts* of physical computation ("system `P` computes function `F` whenever an isomorphism maps physical states of `P` to states of `F`")?',
     options: [
       'Because unconstrained mappings make almost *any* complex physical object (hurricanes, digestive tracts, rocks) trivially compute arbitrary formal functions, stripping physical computation of explanatory power',
       'Because simple mapping accounts wrongly restrict computation exclusively to vacuum-tube computers built before 1955',
@@ -495,14 +495,14 @@ export const questionsPart2: ExamQuestion[] = [
     sourceAnchor: 'Trenton Bricken et al. (Anthropic, 2023) & Nelson Elhage et al. (2022)',
     stem: 'How do *Sparse Autoencoders (SAEs)* attempt to resolve polysemantic superposition inside LLM hidden layers?',
     options: [
-      'By projecting dense neuron activations into a *much wider overcomplete hidden basis* under an $L_1$/top-$k$ sparsity penalty, decomposing overlapping polysemantic neuron signals back into cleaner, more *monosemantic* interpretable features',
+      'By projecting dense neuron activations into a *much wider overcomplete hidden basis* under an `L₁`/top-`k` sparsity penalty, decomposing overlapping polysemantic neuron signals back into cleaner, more *monosemantic* interpretable features',
       'By deleting 99% of a transformer’s parameters during training so every remaining neuron learns only one English letter',
       'By replacing transformer attention matrices with symbolic PROLOG trees exported directly from WordNet',
       'By retraining the LLM exclusively on single-word dictionaries to eliminate syntactic ambiguity',
     ],
     correctIndex: 0,
     correctExplanation:
-      'If $N$ neurons pack $M \gg N$ sparse features in superposition, you cannot isolate features by looking at individual neurons. Sparse Autoencoders apply classical sparse dictionary learning: an encoder expands the $N$-dim residual activation into an $M$-dim sparse latent space (encouraging only a few latents to fire per token) and reconstructs the original activation, often uncovering remarkably clean monosemantic concepts (e.g., DNA sequences, Golden Gate Bridge, sycophancy).',
+      'If `N` neurons pack `M ≫ N` sparse features in superposition, you cannot isolate features by looking at individual neurons. Sparse Autoencoders apply classical sparse dictionary learning: an encoder expands the `N`-dim residual activation into an `M`-dim sparse latent space (encouraging only a few latents to fire per token) and reconstructs the original activation, often uncovering remarkably clean monosemantic concepts (e.g., DNA sequences, Golden Gate Bridge, sycophancy).',
     teachingTakeaway:
       'SAEs unpack dense overlapping polysemantic neurons into wider sparse feature dictionaries—though whether recovered latents are the true causal atoms remains under active debate.',
     distractorAnalysis: {
@@ -761,7 +761,7 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'Olsson et al. (2022) traced a sharp phase change early in LLM training when *induction heads* form across two interacting attention layers: head 1 notes "what preceded token $X$", and head 2 looks back for earlier instances of the current token $A$ to copy/transform whatever followed it ($B$). This works even on completely nonsense/random tokens, supplying a crucial building block for general in-context pattern-following.',
+      'Olsson et al. (2022) traced a sharp phase change early in LLM training when *induction heads* form across two interacting attention layers: head 1 notes "what preceded token `X`", and head 2 looks back for earlier instances of the current token `A` to copy/transform whatever followed it (`B`). This works even on completely nonsense/random tokens, supplying a crucial building block for general in-context pattern-following.',
     teachingTakeaway:
       'In-context learning isn’t magic or secret weight updates—it runs on multi-layer attention composition circuits discovered via gradient descent.',
     distractorAnalysis: {
@@ -903,7 +903,7 @@ export const questionsPart2: ExamQuestion[] = [
     stem: 'What empirical test do benchmarks like Lake & Baroni’s SCAN ("jump" vs. "jump twice") use to tell apart *systematic compositional generalization* from shallow pattern memorization in neural networks?',
     options: [
       'Teaching the model a primitive word ("jump") alongside compositional patterns involving other primitives ("walk twice", "run around left"), then testing whether it immediately composes the held-out novel combination ("jump twice") accurately',
-      'Measuring whether the neural network can recite 10,000 digits of $\pi$ faster than a human',
+      'Measuring whether the neural network can recite 10,000 digits of `π` faster than a human',
       'Testing whether an LLM refuses to output copyrighted song lyrics under adversarial jailbreaks',
       'Checking whether the model’s training loss reaches zero on sentences it already saw ten times',
     ],
@@ -983,7 +983,7 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'In Humphreys’s spirit, if an opaque billion-parameter model $M_1$ is "explained" by asking another opaque LLM $M_2$ to summarize neurons or produce saliency heatmaps, human observers may enjoy *felt* transparency (*illusion of understanding*) while the causal fidelity of $M_2$ remains uncertain unless checked via rigorous ablations and causal interventions.',
+      'In Humphreys’s spirit, if an opaque billion-parameter model `M₁` is "explained" by asking another opaque LLM `M₂` to summarize neurons or produce saliency heatmaps, human observers may enjoy *felt* transparency (*illusion of understanding*) while the causal fidelity of `M₂` remains uncertain unless checked via rigorous ablations and causal interventions.',
     teachingTakeaway:
       'Never mistake a fluent explanation *about* a neural network for verified causal knowledge of *how* it computed its output.',
     distractorAnalysis: {
@@ -1020,7 +1020,7 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'In "Intelligent Machinery" (1948), Turing sketched P-type machines with tentative transition tables updated by two global control inputs ("pleasure" fixing tentative choices, "pain" cancelling them). This remarkably anticipates credit-assignment in RL—yet philosophically, just as RL reward scalar $+1/-1$ is not felt agony or joy, Turing’s mechanical "pleasure-pain" wires highlight the gulf between behavioral reinforcement and phenomenal valence.',
+      'In "Intelligent Machinery" (1948), Turing sketched P-type machines with tentative transition tables updated by two global control inputs ("pleasure" fixing tentative choices, "pain" cancelling them). This remarkably anticipates credit-assignment in RL—yet philosophically, just as RL reward scalar `+1/-1` is not felt agony or joy, Turing’s mechanical "pleasure-pain" wires highlight the gulf between behavioral reinforcement and phenomenal valence.',
     teachingTakeaway:
       'Borrowing biological words ("pleasure", "pain", "reward") for optimization signals makes algorithms sound sentient long before phenomenal valence exists.',
     distractorAnalysis: {
@@ -1087,7 +1087,7 @@ export const questionsPart2: ExamQuestion[] = [
     sourceAnchor: 'Victor Lamme (2006) & Patrick Butlin, Robert Long et al. (2023)',
     stem: 'According to *Recurrent Processing Theory (RPT)* indicators used in the Butlin-Long (2023) audit, why does a vanilla single-pass Transformer look weak as a candidate for phenomenal consciousness?',
     options: [
-      'In a standard single-token forward pass, information flows strictly upward from Layer $1$ to Layer $L$ without persistent top-down *recurrent feedback loops* interacting dynamically over integrated representations across time',
+      'In a standard single-token forward pass, information flows strictly upward from Layer $1$ to Layer `L` without persistent top-down *recurrent feedback loops* interacting dynamically over integrated representations across time',
       'Because transformers use floating-point attention weights rather than integer binary perceptrons',
       'Because RPT holds that only organisms with two visual eyes can ever feel conscious',
       'Because transformers already possess massive top-down recurrent loops inside every single MLP neuron',
@@ -1096,7 +1096,7 @@ export const questionsPart2: ExamQuestion[] = [
     correctExplanation:
       'Victor Lamme’s Recurrent Processing Theory links phenomenal consciousness not to one-shot feedforward sweeps (which suffice for rapid unconscious classification in humans), but to local and global *recurrent feedback* stabilizing integrated sensory-cognitive states. In a standard Transformer forward pass for a single token, layers run purely feed-forward ($1 \to 2 \to \dots \to L$); recurrence only happens crudely if you count multi-token text output re-entering the prompt.',
     teachingTakeaway:
-      'Distinguish shallow feed-forward depth ($L$ stacked layers) from genuine dynamical *recurrent feedback* across persistent internal states.',
+      'Distinguish shallow feed-forward depth (`L` stacked layers) from genuine dynamical *recurrent feedback* across persistent internal states.',
     distractorAnalysis: {
       1: {
         trapName: 'Number-Format Irrelevance',
@@ -1316,7 +1316,7 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'Gödel numbered formulas (*Gödel numbering*) to construct a sentence asserting its own unprovability inside system $F$. Five years later, Turing encoded Turing machines as strings on a tape so a Universal Machine could simulate machines running on their own encodings—diagonally refuting any universal halt-decider. Self-reference + negation forms the twin bedrock of mathematical limits to formalization.',
+      'Gödel numbered formulas (*Gödel numbering*) to construct a sentence asserting its own unprovability inside system `F`. Five years later, Turing encoded Turing machines as strings on a tape so a Universal Machine could simulate machines running on their own encodings—diagonally refuting any universal halt-decider. Self-reference + negation forms the twin bedrock of mathematical limits to formalization.',
     teachingTakeaway:
       'Gödelization (programs/proofs as data) + diagonalization creates an unavoidable formal boundary on universal proof and prediction.',
     distractorAnalysis: {
@@ -1464,7 +1464,7 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'In probing methodology (Hewitt & Liang 2019; Belinkov 2022), a probe is a separate classifier trained to extract property $P$ from hidden state $h$. An overly powerful probe may *learn the task itself* from incidental surface echoes in $h$, rather than exposing a clean representation $M$ actually uses. Only *causal interventions* (patching/ablating the probe direction and checking predicted outputs) verify causal role.',
+      'In probing methodology (Hewitt & Liang 2019; Belinkov 2022), a probe is a separate classifier trained to extract property `P` from hidden state `h`. An overly powerful probe may *learn the task itself* from incidental surface echoes in `h`, rather than exposing a clean representation `M` actually uses. Only *causal interventions* (patching/ablating the probe direction and checking predicted outputs) verify causal role.',
     teachingTakeaway:
       'High probe accuracy can reflect *observer-extracted correlation* rather than *model-used causal representation*.',
     distractorAnalysis: {
@@ -1612,7 +1612,7 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'Extending classic `king - man + woman ≈ queen` word2vec geometry deep inside transformer residual streams, the Linear Representation Hypothesis proposes that binary or continuous features map onto clean linear directions $\vec{v}$—which explains why adding or subtracting a "refusal vector" or "honesty vector" during inference can steer complex model behavior.',
+      'Extending classic `king - man + woman ≈ queen` word2vec geometry deep inside transformer residual streams, the Linear Representation Hypothesis proposes that binary or continuous features map onto clean linear directions `v`—which explains why adding or subtracting a "refusal vector" or "honesty vector" during inference can steer complex model behavior.',
     teachingTakeaway:
       'Directions in activation space—rather than isolated single neurons—often serve as the true causal currency inside LLMs.',
     distractorAnalysis: {
@@ -1760,7 +1760,7 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'Recent mechanistic benchmarks (e.g., testing taxi-navigation or chess/Othello transformers on subtle detours, as in Vafa et al.) show models can score 99%+ on standard next-step accuracy using clever patchwork heuristics ("if last 3 turns were $X$, avoid $Y$") while failing basic topological consistency ("shortest detour around one blocked street"). Causal and structural robustness tests separate unified world-state tracking from brittle bags of tricks.',
+      'Recent mechanistic benchmarks (e.g., testing taxi-navigation or chess/Othello transformers on subtle detours, as in Vafa et al.) show models can score 99%+ on standard next-step accuracy using clever patchwork heuristics ("if last 3 turns were `X`, avoid `Y`") while failing basic topological consistency ("shortest detour around one blocked street"). Causal and structural robustness tests separate unified world-state tracking from brittle bags of tricks.',
     teachingTakeaway:
       'High benchmark accuracy can hide a patchwork bag of fragile heuristics; structural detour and intervention tests reveal whether a coherent world model truly lives underneath.',
     distractorAnalysis: {
@@ -1867,14 +1867,14 @@ export const questionsPart2: ExamQuestion[] = [
     sourceAnchor: 'Alonzo Church (1936) & Alan M. Turing (1936)',
     stem: 'What remarkable mathematical convergence justified calling the 1936 equivalence theorem the *Church-Turing* Thesis?',
     options: [
-      'Alonzo Church’s $\lambda$-calculus, Kurt Gödel’s recursive functions, and Alan Turing’s tape machines—three utterly different formalisms—all defined the *exact same class of computable functions*',
-      'Church and Turing proved mathematically that human consciousness uses $\lambda$-calculus inside silicon transistors',
+      'Alonzo Church’s `λ`-calculus, Kurt Gödel’s recursive functions, and Alan Turing’s tape machines—three utterly different formalisms—all defined the *exact same class of computable functions*',
+      'Church and Turing proved mathematically that human consciousness uses `λ`-calculus inside silicon transistors',
       'Church proved Turing’s tape machines were strictly weaker than recursive arithmetic functions',
       'Both mathematicians independently built working electronic silicon supercomputers in 1936',
     ],
     correctIndex: 0,
     correctExplanation:
-      'Independently in 1936, Church formalized computation via function abstraction ($\lambda$-calculus), Gödel & Kleene via general recursive functions, and Turing via idealized mechanical pencil-and-tape workers. Proving all three calculate the *identical* set of number-theoretic functions gave extraordinary robustness to the thesis that "Turing-computable" captures intuitive effective computability.',
+      'Independently in 1936, Church formalized computation via function abstraction (`λ`-calculus), Gödel & Kleene via general recursive functions, and Turing via idealized mechanical pencil-and-tape workers. Proving all three calculate the *identical* set of number-theoretic functions gave extraordinary robustness to the thesis that "Turing-computable" captures intuitive effective computability.',
     teachingTakeaway:
       'Totally independent mathematical blueprints converging on one identical boundary is why computability theory rests on rock-solid foundations.',
     distractorAnalysis: {
@@ -1885,8 +1885,8 @@ export const questionsPart2: ExamQuestion[] = [
       },
       2: {
         trapName: 'Hierarchy Inversion',
-        whyTempting: 'Tape machines look primitive compared to $\lambda$-calculus.',
-        refutation: 'Turing famously proved his simple tape machines compute the *exact same* functions as Church’s $\lambda$-calculus.',
+        whyTempting: 'Tape machines look primitive compared to `λ`-calculus.',
+        refutation: 'Turing famously proved his simple tape machines compute the *exact same* functions as Church’s `λ`-calculus.',
       },
       3: {
         trapName: 'Hardware Anachronism',
@@ -1911,7 +1911,7 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'Even a tiny game like chess has $\sim 10^{120}$ possible game continuations—exceeding the atoms in the observable universe. Brute-force exhaustion dies immediately; intelligence therefore requires *heuristics* (means-ends analysis, alpha-beta pruning, learned value functions) to focus limited compute onto fertile regions of a vast symbol space.',
+      'Even a tiny game like chess has `~ 10¹²⁰` possible game continuations—exceeding the atoms in the observable universe. Brute-force exhaustion dies immediately; intelligence therefore requires *heuristics* (means-ends analysis, alpha-beta pruning, learned value functions) to focus limited compute onto fertile regions of a vast symbol space.',
     teachingTakeaway:
       'Symbols provide *representation*; heuristic search makes *combinatorial problem-solving* computationally tractable.',
     distractorAnalysis: {
@@ -2087,23 +2087,23 @@ export const questionsPart2: ExamQuestion[] = [
     subfield: SF.COMPUTABILITY,
     topic: 'Physical Realizability of Zeno / Accelerating Machines',
     sourceAnchor: 'Hermann Weyl (1927), B. Jack Copeland (2002), & Mark Hogarth (1994)',
-    stem: 'Why would an *accelerating Turing machine* (performing Step $n$ in $2^{-n}$ seconds to decide the Halting Problem within 2 seconds) collapse physically under relativistic and quantum mechanics?',
+    stem: 'Why would an *accelerating Turing machine* (performing Step `n` in $2^{-n}$ seconds to decide the Halting Problem within 2 seconds) collapse physically under relativistic and quantum mechanics?',
     options: [
-      'Arbitrarily fast clock cycles demand switching signals over shrinking distances at superluminal speeds or packing unbounded energy density inside a finite volume—triggering gravitational collapse into a black hole before reaching step $\omega$',
+      'Arbitrarily fast clock cycles demand switching signals over shrinking distances at superluminal speeds or packing unbounded energy density inside a finite volume—triggering gravitational collapse into a black hole before reaching step `ω`',
       'Because accelerating Turing machines violate classical Euclidean geometry after 100 steps',
       'Because Hermann Weyl proved in 1927 that no physical clock can ever tick faster than once per second',
       'Because accelerating machines compute only polynomial-time sorting functions and cannot simulate halting checks',
     ],
     correctIndex: 0,
     correctExplanation:
-      'Mathematically, a supertask performing step $n$ in $2^{-n}$ seconds completes infinitely many steps in $\sum 2^{-n} = 2$ seconds—deciding halting easily! Yet physically (via Bekenstein bounds, Heisenberg energy-time uncertainty, and special relativity), shrinking step time $\Delta t \to 0$ requires signal propagation faster than light unless device size shrinks to zero—driving energy density past the Schwarzschild limit into a black hole (though exotic Malament-Hogarth general-relativistic spacetimes try dodging local acceleration via gravitational time dilation!).',
+      'Mathematically, a supertask performing step `n` in $2^{-n}$ seconds completes infinitely many steps in `∑ 2⁻ⁿ = 2` seconds—deciding halting easily! Yet physically (via Bekenstein bounds, Heisenberg energy-time uncertainty, and special relativity), shrinking step time `Δ t → 0` requires signal propagation faster than light unless device size shrinks to zero—driving energy density past the Schwarzschild limit into a black hole (though exotic Malament-Hogarth general-relativistic spacetimes try dodging local acceleration via gravitational time dilation!).',
     teachingTakeaway:
       'Supertask hypercomputation is logically consistent—its obstacles come straight from relativistic speed limits, quantum uncertainty, and black-hole thermodynamics.',
     distractorAnalysis: {
       1: {
         trapName: 'Geometry Non-Sequitur',
         whyTempting: 'Space/time sound geometric.',
-        refutation: 'Euclidean geometry contains no prohibition against convergent geometric series $\sum 2^{-n} = 2$.',
+        refutation: 'Euclidean geometry contains no prohibition against convergent geometric series `∑ 2⁻ⁿ = 2`.',
       },
       2: {
         trapName: 'Absurd Clock Speed Limit',
@@ -2237,7 +2237,7 @@ export const questionsPart2: ExamQuestion[] = [
     sourceAnchor: 'Paul Smolensky (1988) & Cameron Buckner (2024)',
     stem: 'What everyday robustness advantage did Smolensky highlight for *subsymbolic soft-constraint satisfaction* over brittle GOFAI symbolic logic rules?',
     options: [
-      'When confronted with noisy, contradictory, or incomplete evidence, continuous weighted constraints settle smoothly into the *best overall compromise*, whereas strict symbolic rules either crash outright or explode into contradictions ($P \land \neg P \Rightarrow \text{anything}$)',
+      'When confronted with noisy, contradictory, or incomplete evidence, continuous weighted constraints settle smoothly into the *best overall compromise*, whereas strict symbolic rules either crash outright or explode into contradictions (`P ∧ ¬ P ⇒ anything`)',
       'Subsymbolic networks solve uncomputable Halting queries cleanly whenever an input contains typos',
       'Soft constraints guarantee 100% mathematical deductive soundness on arithmetic theorem proving',
       'Subsymbolic nets never require training examples because weights initialize directly to truth',
@@ -2318,9 +2318,9 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'If $M \subseteq E \times I$ maps linguistic expressions $E$ onto external communicative intents/worlds $I$, training exclusively inside $E$ (even on infinitely many books!) only exposes conditional probabilities $P(e_t \mid e_{<t})$—never pairs $(e, i)$. You can map internal relations among words marvelously, yet grounding to the non-linguistic world remains structurally missing without an external bridge.',
+      'If `M ⊆ E × I` maps linguistic expressions `E` onto external communicative intents/worlds `I`, training exclusively inside `E` (even on infinitely many books!) only exposes conditional probabilities `P(e_t | e_<t)`—never pairs `(e, i)`. You can map internal relations among words marvelously, yet grounding to the non-linguistic world remains structurally missing without an external bridge.',
     teachingTakeaway:
-      'More data of type $E$ cannot by itself teach a mapping from $E$ to $I$ if $I$ never enters the training loop.',
+      'More data of type `E` cannot by itself teach a mapping from `E` to `I` if `I` never enters the training loop.',
     distractorAnalysis: {
       1: {
         trapName: 'Engineering Storage Quibble',
@@ -2570,21 +2570,21 @@ export const questionsPart2: ExamQuestion[] = [
     sourceAnchor: 'Neel Nanda et al. (2023) & Raphaël Millière & Cameron Buckner (2024)',
     stem: 'In mechanistic analyses of neural scaling, what crucial thermodynamic/optimization trade-off favors generalizable internal world-models over brute memorization once datasets outgrow raw parameter storage?',
     options: [
-      'Because compressing vast structured correlations under finite parameter capacity and weight decay ($L_2$ norm pressure) makes storing every pair individually prohibitively expensive—making compact, reusable algorithmic circuits the lower-norm, lower-loss compression optimum',
+      'Because compressing vast structured correlations under finite parameter capacity and weight decay (`L₂` norm pressure) makes storing every pair individually prohibitively expensive—making compact, reusable algorithmic circuits the lower-norm, lower-loss compression optimum',
       'Because gradient descent physically heats up silicon chips proportionally to memorized facts until circuits melt',
       'Because finite neural networks automatically delete training corpora after epoch 1 and forget everything',
       'Because memorization requires zero floating-point weights whereas generalization uses infinite parameters',
     ],
     correctIndex: 0,
     correctExplanation:
-      'Remember Nanda et al.’s grokking discovery: a memorizing lookup table works quickly on small data, yet carries high parameter norm ($L_2$ weight cost) and cannot predict held-out data. As data complexity scales beyond naive lookup capacity—especially under weight decay—extracting shared compositional structure (Fourier circles, spatial maps, induction heads) minimizes total description length and norm.',
+      'Remember Nanda et al.’s grokking discovery: a memorizing lookup table works quickly on small data, yet carries high parameter norm (`L₂` weight cost) and cannot predict held-out data. As data complexity scales beyond naive lookup capacity—especially under weight decay—extracting shared compositional structure (Fourier circles, spatial maps, induction heads) minimizes total description length and norm.',
     teachingTakeaway:
       'Compression under finite capacity turns "lazily memorize everything" into an impossible strategy—pushing SGD toward reusable structure.',
     distractorAnalysis: {
       1: {
         trapName: 'Thermal Meltdown Myth',
         whyTempting: 'Calls it "thermodynamic" loosely.',
-        refutation: 'Information-theoretic compression and $L_2$ weight decay are optimization principles, not melting chips.',
+        refutation: 'Information-theoretic compression and `L₂` weight decay are optimization principles, not melting chips.',
       },
       2: {
         trapName: 'Total Amnesia Falsity',
@@ -2774,7 +2774,7 @@ export const questionsPart2: ExamQuestion[] = [
       2: {
         trapName: 'Halting Non-Sequitur',
         whyTempting: 'Overuses computability.',
-        refutation: 'Counting letters in a finite string is trivially computable in $O(n)$ steps once characters are tokenized individually.',
+        refutation: 'Counting letters in a finite string is trivially computable in `O(n)` steps once characters are tokenized individually.',
       },
       3: {
         trapName: 'Length Fabrication',
@@ -3144,7 +3144,7 @@ export const questionsPart2: ExamQuestion[] = [
       2: {
         trapName: 'Determinism Denial Error',
         whyTempting: 'Reverses Section 4.',
-        refutation: 'Turing noted pseudo-randomness can even be simulated deterministically ("calculating digits of $\pi$"), preserving discrete-state predictability if desired.',
+        refutation: 'Turing noted pseudo-randomness can even be simulated deterministically ("calculating digits of `π`"), preserving discrete-state predictability if desired.',
       },
       3: {
         trapName: 'Gibberish Confusion',
@@ -3280,7 +3280,7 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'Notice the subtle reality check on the Linear Representation Hypothesis: yes, steering along an extracted "Golden Gate Bridge" or "sycophancy" direction often works startlingly well! Yet because $M \gg N$ features pack into *non-orthogonal* quasi-orthogonal geometry (superposition, Elhage et al.), scaling a direction aggressively creates off-target interference ("bridge-obsessed gibberish" or degraded reasoning)—proving features interact subtly rather than acting like modular switches.',
+      'Notice the subtle reality check on the Linear Representation Hypothesis: yes, steering along an extracted "Golden Gate Bridge" or "sycophancy" direction often works startlingly well! Yet because `M ≫ N` features pack into *non-orthogonal* quasi-orthogonal geometry (superposition, Elhage et al.), scaling a direction aggressively creates off-target interference ("bridge-obsessed gibberish" or degraded reasoning)—proving features interact subtly rather than acting like modular switches.',
     teachingTakeaway:
       'Linear concept directions offer real causal leverage, yet non-orthogonal superposition limits naive one-knob surgery.',
     distractorAnalysis: {
@@ -3292,12 +3292,12 @@ export const questionsPart2: ExamQuestion[] = [
       2: {
         trapName: '1D Nonsense',
         whyTempting: 'Confuses "1D feature direction" with "1D total model width."',
-        refutation: 'Models have thousands of residual dimensions ($d_{\text{model}} \sim 4096+$), packing far more directions within that high-dimensional space.',
+        refutation: 'Models have thousands of residual dimensions (`d_model ~ 4096+`), packing far more directions within that high-dimensional space.',
       },
       3: {
         trapName: 'Algebraic Absurdity',
         whyTempting: 'Technical nonsense.',
-        refutation: 'Residual activation spaces are literal $\mathbb{R}^d$ vector spaces obeying standard linear vector addition.',
+        refutation: 'Residual activation spaces are literal `ℝ^d` vector spaces obeying standard linear vector addition.',
       },
     },
   },
@@ -3310,7 +3310,7 @@ export const questionsPart2: ExamQuestion[] = [
     sourceAnchor: 'Alan M. Turing (1936/1950) & Gualtiero Piccinini (2015)',
     stem: 'Strictly speaking mathematically, why is every real-world laptop or GPU cluster a *Finite-State Automaton (FSA)* rather than a literal *Universal Turing Machine*—and why do computer scientists still call Python "Turing-complete"?',
     options: [
-      'A real physical computer has finite memory ($N$ RAM bits $\Rightarrow 2^N$ total states), making it formally a giant FSA; yet its architectural control model is *Turing-complete in principle* once memory storage is treated as modularly expandable without changing its instruction mechanism',
+      'A real physical computer has finite memory (`N` RAM bits `⇒ 2^N` total states), making it formally a giant FSA; yet its architectural control model is *Turing-complete in principle* once memory storage is treated as modularly expandable without changing its instruction mechanism',
       'Because real laptops secretly possess infinite magnetic tape coiled inside solid-state SSD drives',
       'Because Finite-State Automata can solve the uncomputable Halting Problem whereas Universal Turing Machines cannot',
       'Because calling Python "Turing-complete" means every Python program automatically terminates cleanly',
@@ -3493,7 +3493,7 @@ export const questionsPart2: ExamQuestion[] = [
     subfield: SF.LLM_INTERP,
     topic: 'Indirect Object Identification (IOI) Circuits',
     sourceAnchor: 'Kevin Wang et al. (2022) & Raphaël Millière & Cameron Buckner (2024)',
-    stem: 'What did mechanistic circuit discoveries like *Indirect Object Identification (IOI)* in GPT-2 Small ("When Mary and John went to the store, John gave a drink to ___" $\to$ "Mary") demonstrate philosophically about transformer architecture?',
+    stem: 'What did mechanistic circuit discoveries like *Indirect Object Identification (IOI)* in GPT-2 Small ("When Mary and John went to the store, John gave a drink to ___" `→` "Mary") demonstrate philosophically about transformer architecture?',
     options: [
       'Despite zero explicit symbolic grammar rules in training, gradient descent spontaneously carved out *multi-stage cooperating attention head roles* (Name Movers, S-Inhibition heads, Duplicate Token heads) implementing a crisp relational variable-routing algorithm across residual streams',
       'It proved GPT-2 Small secretly stores a hand-coded English dictionary written by Jerry Fodor inside Layer 0',

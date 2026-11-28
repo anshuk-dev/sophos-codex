@@ -1989,7 +1989,7 @@ export const questionsPart2: ExamQuestion[] = [
     subfield: SF.fairness,
     topic: 'Chouldechova Impossibility Identity',
     sourceAnchor: 'Alexandra Chouldechova, "Fair Prediction with Disparate Impact: A Study of Bias in Recidivism Prediction Instruments" (Big Data, 2017)',
-    stem: 'In Alexandra Chouldechova’s algebraic identity relating Positive Predictive Value (PPV), False Positive Rate (FPR), False Negative Rate (FNR), and group prevalence p—namely FPR = [p / (1 - p)] * [(1 - PPV) / PPV] * (1 - FNR)—what exact consequence follows when two groups have unequal prevalence p_A != p_B?',
+    stem: 'In Alexandra Chouldechova’s algebraic identity relating Positive Predictive Value (PPV), False Positive Rate (FPR), False Negative Rate (FNR), and group prevalence p—namely FPR = [p / (1 - p)] × [(1 - PPV) / PPV] × (1 - FNR)—what exact consequence follows when two groups have unequal prevalence p_A != p_B?',
     options: [
       'A binary risk classifier can effortlessly equalize PPV, FPR, and FNR simultaneously by tuning gradient momentum',
       'Imposing equal PPV and equal FPR forces FNR to remain identical across groups automatically',
@@ -2492,7 +2492,7 @@ export const questionsPart2: ExamQuestion[] = [
     tier: 'Expert',
     subfield: SF.opacity,
     topic: 'SMACTR Internal Algorithmic Auditing',
-    sourceAnchor: 'Inioluwa Deborah Raji et al., "Closing the AI Accountability Gap: Defining an End-to-End Framework for Internal Algorithmic Auditing" (FAT*, 2020)',
+    sourceAnchor: 'Inioluwa Deborah Raji et al., "Closing the AI Accountability Gap: Defining an End-to-End Framework for Internal Algorithmic Auditing" (`FAT*`, 2020)',
     stem: 'Why do Raji et al. design the SMACTR framework (Scoping, Mapping, Artifact Collection, Testing, Reflection) as a lifecycle *internal* audit rather than relying solely on post-deployment external black-box API audits?',
     options: [
       'Because external black-box audits can only measure latency, never demographic error rates',

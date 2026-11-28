@@ -131,7 +131,7 @@ export const addedLexicon: LexiconEntry[] = [
     term: 'New Wave Reductionism',
     tradition: 'Philosophy of Neuroscience',
     meaning:
-      'A post-Nagelian model of intertheoretic reduction in which the lower-level theory constructs an equipotent analog image $T_R^*$ of the higher-level theory $T_R$, permitting graded outcomes from smooth retention to replacement.',
+      'A post-Nagelian model of intertheoretic reduction in which the lower-level theory constructs an equipotent analog image `T_R*` of the higher-level theory `T_R`, permitting graded outcomes from smooth retention to replacement.',
     source: 'Clifford Hooker (1981); John Bickle, Psychoneural Reduction (1998)',
     contrastTerm: 'Nagelian Deductive Reduction',
     teachingCue:
@@ -161,7 +161,7 @@ export const addedLexicon: LexiconEntry[] = [
     term: 'Reverse Inference',
     tradition: 'Cognitive Neuroimaging Methodology',
     meaning:
-      'Inferring the presence of a specific cognitive state $M$ solely from observed activation in brain region $R$, which fails deductively whenever $R$ exhibits low selectivity across multiple distinct tasks.',
+      'Inferring the presence of a specific cognitive state `M` solely from observed activation in brain region `R`, which fails deductively whenever `R` exhibits low selectivity across multiple distinct tasks.',
     source: 'Russell A. Poldrack, Trends in Cognitive Sciences (2006)',
     contrastTerm: 'Forward Functional Mapping',
     teachingCue:
@@ -447,7 +447,7 @@ export const addedConcepts: CoreConcept[] = [
     nuanceAndEdgeCases:
       'Even Nagel acknowledged real scientific reductions often involve *approximations* rather than exact logical entailment—an opening Hooker and Bickle later formalized as New Wave Reductionism.',
     argueAndTeachPlaybook:
-      'Draw two boxes ($T_N$ below, $T_P$ above) connected by horizontal dashed bridge equations so students instantly see why blocking those horizontal links breaks classical deduction.',
+      'Draw two boxes (`T_N` below, `T_P` above) connected by horizontal dashed bridge equations so students instantly see why blocking those horizontal links breaks classical deduction.',
     linkedConceptIds: ['neuro-multiple-realizability-fodor', 'neuro-ruthless-reduction', 'neuro-local-reduction-kim'],
     linkedSuiteIds: ['philosophy-of-science', 'philosophy-of-mind', 'logic'],
     primarySource: 'Ernest Nagel, The Structure of Science (1961)',
@@ -463,11 +463,11 @@ export const addedConcepts: CoreConcept[] = [
     intuitiveAnalogy:
       'A "mousetrap" or "monetary exchange" can be built from wood and springs, plastic lasers, gold coins, or crypto hashes—no unified law of metallurgy or physics explains all mousetraps or all inflation.',
     mechanism:
-      'Token physicalism holds that every mental event is identical to *some* physical event, yet type-level bridge laws fail because the disjunction $P_1 \lor P_2 \lor \dots \lor P_n$ of neural, octopus, or silicon realizers lacks causal homogeneity in neurophysics.',
+      'Token physicalism holds that every mental event is identical to *some* physical event, yet type-level bridge laws fail because the disjunction `P₁ ∨ P₂ ∨ … ∨ Pₙ` of neural, octopus, or silicon realizers lacks causal homogeneity in neurophysics.',
     nuanceAndEdgeCases:
       'Bechtel & Mundale (1999) and Shapiro (2000) counter that real comparative neuroscience exploits conserved evolutionary homologies across mammals rather than arbitrary alien realizations, weakening empirically unmotivated multiple-realizability claims.',
     argueAndTeachPlaybook:
-      'Use Fodor’s 1974 diagram showing one psychological law ($S_1 \to S_2$) mapping down to an open-ended messy disjunction of $P_1 \dots P_n$ to distinguish token physicalism from type reduction.',
+      'Use Fodor’s 1974 diagram showing one psychological law (`S₁ → S₂`) mapping down to an open-ended messy disjunction of `P₁ … Pₙ` to distinguish token physicalism from type reduction.',
     linkedConceptIds: ['neuro-nagel-bridge-laws', 'neuro-local-reduction-kim', 'neuro-mechanisms'],
     linkedSuiteIds: ['philosophy-of-mind', 'philosophy-of-science', 'cognitive-science'],
     primarySource: 'Jerry Fodor, "Special Sciences (Or: The Disunity of Science as a Working Hypothesis)" (Synthese, 1974)',
@@ -581,11 +581,11 @@ export const addedConcepts: CoreConcept[] = [
     tier: 'Basic',
     subfield: 'Neural Coding, Representation & Neuroimaging',
     definition:
-      'Russell Poldrack’s formal demonstration that inferring cognitive state $M$ from brain region activation $R$ is deductively invalid unless weighted by region selectivity and base rates via Bayes’ theorem.',
+      'Russell Poldrack’s formal demonstration that inferring cognitive state `M` from brain region activation `R` is deductively invalid unless weighted by region selectivity and base rates via Bayes’ theorem.',
     intuitiveAnalogy:
       'Because heavy rain makes sidewalks wet, seeing a wet sidewalk doesn’t prove it rained if lawn sprinklers and street washers wet the concrete just as often.',
     mechanism:
-      'Forward neuroimaging experiments establish $P(\text{Activation}_R \mid \text{Task}_M)$; reverse inference leaps to $P(\text{Task}_M \mid \text{Activation}_R) \propto P(\text{Activation}_R \mid \text{Task}_M) \cdot P(\text{Task}_M) / P(\text{Activation}_R)$, which collapses toward zero whenever $R$ (e.g., insula, amygdala, ACC) activates promiscuously across unrelated cognitive tasks.',
+      'Forward neuroimaging experiments establish `P(Activation_R | Task_M)`; reverse inference leaps to `P(Task_M | Activation_R) ∝ P(Activation_R | Task_M) · P(Task_M) / P(Activation_R)`, which collapses toward zero whenever `R` (e.g., insula, amygdala, ACC) activates promiscuously across unrelated cognitive tasks.',
     nuanceAndEdgeCases:
       'Reverse inference is not banned altogether: large-scale meta-analytic databases (like NeuroSynth) allow graded *probabilistic* reverse inference when selectivity across thousands of studies is quantitatively high.',
     argueAndTeachPlaybook:

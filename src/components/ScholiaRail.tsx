@@ -14,6 +14,7 @@ import {
   type SuiteProgress,
   type WorkspaceTab,
 } from '../utils/storage';
+import { RichText } from './RichText';
 
 interface ScholiaRailProps {
   suite: PhilosophySuite | null;
@@ -140,13 +141,7 @@ export function ScholiaRail({
 
             {activeTab === 'exam' && activeQuestion ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <div
-                  style={{
-                    fontSize: '0.8rem',
-                    color: 'var(--ink-secondary)',
-                    lineHeight: 1.5,
-                  }}
-                >
+                <div className="scholia-active-meta">
                   <strong className="font-mono tabular">
                     Q{String(activeQuestion.number).padStart(2, '0')}
                   </strong>{' '}
@@ -156,19 +151,10 @@ export function ScholiaRail({
                 </div>
 
                 {activeQuestionGraded ? (
-                  <div
-                    style={{
-                      padding: '10px 12px',
-                      borderRadius: 8,
-                      border: '1px solid var(--border-hairline)',
-                      backgroundColor: 'var(--bg-surface)',
-                      fontSize: '0.79rem',
-                      lineHeight: 1.5,
-                    }}
-                  >
+                  <div className="scholia-active-card">
                     <div className="field-label">Source Anchor</div>
                     <p style={{ color: 'var(--ink-primary)', marginBottom: 8 }}>
-                      {activeQuestion.sourceAnchor}
+                      <RichText text={activeQuestion.sourceAnchor} />
                     </p>
                     {progress.answers[activeQuestion.id] !==
                       activeQuestion.correctIndex && (
@@ -205,16 +191,7 @@ export function ScholiaRail({
                     <div className="field-label">
                       Missed Items ({missedQuestions.length})
                     </div>
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        gap: 4,
-                        marginTop: 6,
-                        maxHeight: 130,
-                        overflowY: 'auto',
-                      }}
-                    >
+                    <div className="scholia-missed-grid">
                       {missedQuestions.map((mq) => (
                         <button
                           key={mq.id}
@@ -238,17 +215,9 @@ export function ScholiaRail({
               <ul className="scholia-list">
                 {suite.operationalAnalysis.steps.slice(0, 4).map((step, i) => (
                   <li key={i} className="scholia-source-item">
-                    <div
-                      style={{
-                        fontWeight: 600,
-                        color: 'var(--ink-primary)',
-                        marginBottom: 2,
-                      }}
-                    >
-                      {step.phase}
-                    </div>
-                    <div style={{ fontSize: '0.76rem', color: 'var(--accent-danger)' }}>
-                      Failure mode: {step.edgeCaseFailure}
+                    <div className="scholia-item-title">{step.phase}</div>
+                    <div className="scholia-item-warn">
+                      Failure mode: <RichText text={step.edgeCaseFailure} />
                     </div>
                   </li>
                 ))}
@@ -293,8 +262,8 @@ export function ScholiaRail({
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
-                      {d.confusedPair}
+                    <div className="scholia-item-pair">
+                      <RichText text={d.confusedPair} />
                     </div>
                   </li>
                 ))}
@@ -305,17 +274,10 @@ export function ScholiaRail({
                   <ul className="scholia-list">
                     {suite.teachingScripts.slice(0, 2).map((script) => (
                       <li key={script.id} className="scholia-source-item">
-                        <div
-                          style={{
-                            fontWeight: 600,
-                            color: 'var(--ink-primary)',
-                            marginBottom: 2,
-                          }}
-                        >
-                          {script.topic}
-                        </div>
-                        <div style={{ fontSize: '0.76rem', color: 'var(--accent-danger)' }}>
-                          Audience trap: {script.commonAudienceTrap}
+                        <div className="scholia-item-title">{script.topic}</div>
+                        <div className="scholia-item-warn">
+                          Audience trap:{' '}
+                          <RichText text={script.commonAudienceTrap} />
                         </div>
                       </li>
                     ))}
@@ -324,7 +286,7 @@ export function ScholiaRail({
                   <ul className="scholia-list">
                     {suite.wisdomOutline.slice(0, 2).map((anchor, idx) => (
                       <li key={idx} className="scholia-source-item">
-                        {anchor}
+                        <RichText text={anchor} />
                       </li>
                     ))}
                   </ul>
@@ -342,10 +304,10 @@ export function ScholiaRail({
                       <span>{featuredTrap.trapName}</span>
                     </div>
                     <div className="scholia-trap-pair">
-                      {featuredTrap.confusedPair}
+                      <RichText text={featuredTrap.confusedPair} />
                     </div>
                     <p className="scholia-trap-distinction">
-                      {featuredTrap.exactDistinction}
+                      <RichText text={featuredTrap.exactDistinction} />
                     </p>
                   </div>
                 )}
@@ -355,7 +317,7 @@ export function ScholiaRail({
                 <ul className="scholia-list">
                   {suite.wisdomOutline.slice(0, 2).map((anchor, idx) => (
                     <li key={idx} className="scholia-source-item">
-                      {anchor}
+                      <RichText text={anchor} />
                     </li>
                   ))}
                 </ul>
@@ -372,10 +334,10 @@ export function ScholiaRail({
                       <span>{featuredTrap.trapName}</span>
                     </div>
                     <div className="scholia-trap-pair">
-                      {featuredTrap.confusedPair}
+                      <RichText text={featuredTrap.confusedPair} />
                     </div>
                     <p className="scholia-trap-distinction">
-                      {featuredTrap.exactDistinction}
+                      <RichText text={featuredTrap.exactDistinction} />
                     </p>
                   </div>
                 )}
@@ -457,15 +419,19 @@ export function ScholiaRail({
                       {entry.transliteration}
                     </div>
                   )}
-                  <div className="lexicon-meaning">{entry.meaning}</div>
+                  <div className="lexicon-meaning">
+                    <RichText text={entry.meaning} />
+                  </div>
                   {entry.contrastTerm && (
                     <div className="lexicon-extra">
-                      <strong>Contrast:</strong> {entry.contrastTerm}
+                      <strong>Contrast:</strong>{' '}
+                      <RichText text={entry.contrastTerm} />
                     </div>
                   )}
                   {entry.teachingCue && (
                     <div className="lexicon-extra is-cue">
-                      <strong>Teaching cue:</strong> {entry.teachingCue}
+                      <strong>Teaching cue:</strong>{' '}
+                      <RichText text={entry.teachingCue} />
                     </div>
                   )}
                   <div className="lexicon-source">{entry.source}</div>

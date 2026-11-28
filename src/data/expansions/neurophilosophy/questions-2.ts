@@ -78,7 +78,7 @@ export const questionsPart2: ExamQuestion[] = [
       'As purely subjective pragmatic conventions unrelated to physical composition',
     ],
     correctIndex: 2,
-    correctExplanation: 'Oppenheim and Putnam proposed a nested part-whole hierarchy of six reductive levels in which objects at level $L_{n+1}$ (such as cells or organisms) are wholes composed of parts from level $L_n$ (molecules, cells), aiming for micro-reduction toward physics.',
+    correctExplanation: 'Oppenheim and Putnam proposed a nested part-whole hierarchy of six reductive levels in which objects at level `Lₙ+1` (such as cells or organisms) are wholes composed of parts from level `Lₙ` (molecules, cells), aiming for micro-reduction toward physics.',
     teachingTakeaway: 'Oppenheim & Putnam\'s layered mereological pyramid set the classical benchmark that both Fodorian anti-reductionists and Craver\'s mechanistic mosaic later critiqued and refined.',
     distractorAnalysis: {
       0: { trapName: 'Disunity Confusion', whyTempting: 'Fodor later championed the "Disunity of Science."', refutation: 'Oppenheim & Putnam explicitly defended *unified* micro-reduction across connected compositional levels.' },
@@ -112,20 +112,20 @@ export const questionsPart2: ExamQuestion[] = [
     subfield: 'Intertheoretic Reduction & Mechanistic Explanation',
     topic: 'Woodward\'s Interventionist Causation',
     sourceAnchor: 'James Woodward, Making Things Happen (2003)',
-    stem: 'Under James Woodward\'s interventionist theory of causation (widely used in neurophilosophy), what makes variable $X$ a genuine cause of variable $Y$?',
+    stem: 'Under James Woodward\'s interventionist theory of causation (widely used in neurophilosophy), what makes variable `X` a genuine cause of variable `Y`?',
     options: [
-      'There exists an ideal surgical intervention on $X$ that changes the value or probability distribution of $Y$ while leaving all other causal paths to $Y$ undisturbed',
-      '$X$ and $Y$ consistently co-occur in observational fMRI correlations without experimental perturbation',
-      '$X$ and $Y$ are linked by a universal exceptionless law of quantum physics',
-      '$X$ precedes $Y$ in time by at least 500 milliseconds',
+      'There exists an ideal surgical intervention on `X` that changes the value or probability distribution of `Y` while leaving all other causal paths to `Y` undisturbed',
+      '`X` and `Y` consistently co-occur in observational fMRI correlations without experimental perturbation',
+      '`X` and `Y` are linked by a universal exceptionless law of quantum physics',
+      '`X` precedes `Y` in time by at least 500 milliseconds',
     ],
     correctIndex: 0,
-    correctExplanation: 'Woodward defines $X$ as a cause of $Y$ if and only if an ideal intervention on $X$ (breaking $X$\'s normal upstream arrows and affecting $Y$ only via $X$) reliably produces a change in $Y$—making manipulation, not passive correlation or exceptionless laws, the hallmark of causation.',
+    correctExplanation: 'Woodward defines `X` as a cause of `Y` if and only if an ideal intervention on `X` (breaking `X`\'s normal upstream arrows and affecting `Y` only via `X`) reliably produces a change in `Y`—making manipulation, not passive correlation or exceptionless laws, the hallmark of causation.',
     teachingTakeaway: 'Interventionism underpins experimental neuroscience (lesions, optogenetics, TMS) and provides the causal backbone for Craver\'s mechanistic philosophy.',
     distractorAnalysis: {
-      1: { trapName: 'Correlation-as-Causation Trap', whyTempting: 'Observational fMRI reveals strong statistical coupling.', refutation: 'Passive correlation can reflect a common cause $Z$; interventionism explicitly requires surgical manipulation to distinguish causation from confounding.' },
+      1: { trapName: 'Correlation-as-Causation Trap', whyTempting: 'Observational fMRI reveals strong statistical coupling.', refutation: 'Passive correlation can reflect a common cause `Z`; interventionism explicitly requires surgical manipulation to distinguish causation from confounding.' },
       2: { trapName: 'Covering-Law Holdover', whyTempting: 'Classical physics emphasized universal laws.', refutation: 'Woodward developed interventionism specifically to accommodate fragile, special-science generalizations in biology and neuroscience without universal laws.' },
-      3: { trapName: 'Mere Temporal Precedence', whyTempting: 'Causes generally precede effects.', refutation: 'Temporal precedence alone (post hoc ergo propter hoc) fails when an earlier common cause drives both $X$ and $Y$.' },
+      3: { trapName: 'Mere Temporal Precedence', whyTempting: 'Causes generally precede effects.', refutation: 'Temporal precedence alone (post hoc ergo propter hoc) fails when an earlier common cause drives both `X` and `Y`.' },
     },
   },
   {
@@ -558,11 +558,11 @@ export const questionsPart2: ExamQuestion[] = [
     options: [
       'To prove that molecular biology can never inform medicine',
       'To replace all experimental biology with pure sociological surveys',
-      'To capture how basic theory $T_B$ typically corrects a higher-level theory $T_R$ into an approximately analogous image $T_R^*$, spanning a continuum from near-perfect reduction to partial replacement',
+      'To capture how basic theory `T_B` typically corrects a higher-level theory `T_R` into an approximately analogous image `T_R*`, spanning a continuum from near-perfect reduction to partial replacement',
       'To argue that Mendelian genetics deduced general relativity',
     ],
     correctIndex: 2,
-    correctExplanation: 'Recognizing that classical theories like Mendelian genetics are rarely deduced *unmodified* from molecular biology, Schaffner\'s GRR model requires $T_B$ to deduce a *corrected* analog $T_R^*$ strongly analogous to the original $T_R$—directly inspiring Hooker and Bickle\'s New Wave Reductionism.',
+    correctExplanation: 'Recognizing that classical theories like Mendelian genetics are rarely deduced *unmodified* from molecular biology, Schaffner\'s GRR model requires `T_B` to deduce a *corrected* analog `T_R*` strongly analogous to the original `T_R`—directly inspiring Hooker and Bickle\'s New Wave Reductionism.',
     teachingTakeaway: 'Schaffner\'s GRR model bridges rigid Nagelian deduction and Kuhn/Feyerabend incommensurability by modeling approximate, corrective cross-level mappings.',
     distractorAnalysis: {
       0: { trapName: 'Anti-Molecular Inversion', whyTempting: 'Critics of Nagel often look anti-reductionist.', refutation: 'Schaffner is a sympathetic defender of biological reduction who modified Nagel to fit real scientific practice.' },
@@ -650,7 +650,7 @@ export const questionsPart2: ExamQuestion[] = [
     teachingTakeaway: 'The Barlow-Levick circuit is a textbook triumph of Marr-to-mechanism alignment: an algorithmic correlation/veto rule mapped onto real retinal microcircuitry.',
     distractorAnalysis: {
       0: { trapName: 'Top-Down Overattribution', whyTempting: 'Prefrontal cortex handles executive gating.', refutation: 'Direction selectivity in rabbit retina operates autonomously within local retinal circuitry even without cortex.' },
-      1: { trapName: 'Long-Term Memory Conflation', whyTempting: 'Motion requires comparing times $t_1$ and $t_2$.', refutation: 'The required delay is on the order of tens of milliseconds via synaptic/dendritic lags, not hippocampal consolidation.' },
+      1: { trapName: 'Long-Term Memory Conflation', whyTempting: 'Motion requires comparing times `t₁` and `t₂`.', refutation: 'The required delay is on the order of tens of milliseconds via synaptic/dendritic lags, not hippocampal consolidation.' },
       2: { trapName: 'Oculomotor Confusion', whyTempting: 'Eye tracking cancels motion on the retina.', refutation: 'Barlow & Levick recorded from stationary isolated retina preparations where eye muscles were absent.' },
     },
   },
@@ -689,7 +689,7 @@ export const questionsPart2: ExamQuestion[] = [
     ],
     correctIndex: 1,
     correctExplanation: 'Morris et al. (1986) infused AP5 (an NMDA glutamate receptor antagonist) into rat ventricles, finding that doses blocking hippocampal LTP also prevented spatial place learning in the water maze while sparing visible-platform sensory/motor performance—a landmark bridge from molecular receptors to behavior.',
-    teachingTakeaway: 'Because NMDA channels open only when presynaptic glutamate binds *and* postsynaptic depolarization expels the $\\text{Mg}^{2+}$ plug, they physically implement Hebb\'s coincidence detector.',
+    teachingTakeaway: 'Because NMDA channels open only when presynaptic glutamate binds *and* postsynaptic depolarization expels the `Mg²⁺` plug, they physically implement Hebb\'s coincidence detector.',
     distractorAnalysis: {
       0: { trapName: 'Sensory Ablation Error', whyTempting: 'Water maze requires spatial cues.', refutation: 'Morris used intact vision and specifically verified that AP5-treated rats swam normally to a *visible* platform.' },
       2: { trapName: 'Enhancement Inversion', whyTempting: 'Drug effects can surprise researchers.', refutation: 'Blocking NMDA/LTP or protein synthesis impairs memory formation rather than improving it.' },
@@ -1593,7 +1593,7 @@ export const questionsPart2: ExamQuestion[] = [
       'By abandoning causal explanation in psychology altogether',
     ],
     correctIndex: 1,
-    correctExplanation: 'Dretske (1988) answers the exclusion challenge cleanly: an intention\'s semantic content $C$ does not push muscles alongside action potentials (which are the *triggering* cause of the movement). Instead, reinforcement learning wired neural state $N$ to motor output $M$ precisely *because* $N$ carried information $C$, making $C$ the *structuring cause* of the causal link $N \\to M$.',
+    correctExplanation: 'Dretske (1988) answers the exclusion challenge cleanly: an intention\'s semantic content `C` does not push muscles alongside action potentials (which are the *triggering* cause of the movement). Instead, reinforcement learning wired neural state `N` to motor output `M` precisely *because* `N` carried information `C`, making `C` the *structuring cause* of the causal link `N → M`.',
     teachingTakeaway: 'Synaptic spikes pull the immediate trigger, while learned representational content explains *why the gun was wired to that trigger* in the first place.',
     distractorAnalysis: {
       0: { trapName: 'Trigger-Role Conflation', whyTempting: 'If beliefs cause actions, they seem like triggers.', refutation: 'Dretske concedes neural micro-events handle immediate triggering, locating semantic content\'s causal relevance in historical *structuring*.' },
@@ -1614,7 +1614,7 @@ export const questionsPart2: ExamQuestion[] = [
       'They assert that biological wholes contain fewer parts than their own molecules',
     ],
     correctIndex: 0,
-    correctExplanation: 'Woodwardian ideal interventions must change $X$ *without* directly nudging $Y$ independently. Baumgartner & Gebharter (2016) prove mathematically that if macro-phenomenon $\\Psi$ is constituted by micro-part $X_1$, no intervention can change $\\Psi$ top-down without *simultaneously* acting as a "fat-handed" intervention touching $\\Psi$\'s micro-realizer base—forcing revisions to how interlevel constitutive tests are formalized.',
+    correctExplanation: 'Woodwardian ideal interventions must change `X` *without* directly nudging `Y` independently. Baumgartner & Gebharter (2016) prove mathematically that if macro-phenomenon `Ψ` is constituted by micro-part `X₁`, no intervention can change `Ψ` top-down without *simultaneously* acting as a "fat-handed" intervention touching `Ψ`\'s micro-realizer base—forcing revisions to how interlevel constitutive tests are formalized.',
     teachingTakeaway: 'Top-down experiments on a whole mechanism always wiggle its physical realizers simultaneously, creating a deep formal puzzle for Woodward-style surgical arrows across levels.',
     distractorAnalysis: {
       1: { trapName: 'Empirical Tech Denial', whyTempting: 'Fat-handedness sounds like coarse instrumentation.', refutation: 'The objection is logical/metaphysical (supervenience makes surgical separation across constitutive levels impossible *in principle*), not a complaint about laser beam width.' },
@@ -1672,12 +1672,12 @@ export const questionsPart2: ExamQuestion[] = [
     stem: 'What methodological error do J. Brendan Ritchie, David M. Kaplan, and Colin Klein (2019) diagnose as the "decoding fallacy" in MVPA neuroimaging and electrophysiology?',
     options: [
       'Assuming classifiers require training data before testing on held-out trials',
-      'Inferring that simply because a machine-learning classifier can decode stimulus feature $F$ above chance from brain region $R$, region $R$\'s downstream neural consumers actually *read out and use* that information to guide behavior',
+      'Inferring that simply because a machine-learning classifier can decode stimulus feature `F` above chance from brain region `R`, region `R`\'s downstream neural consumers actually *read out and use* that information to guide behavior',
       'Using cross-validation to avoid statistical overfitting on BOLD voxels',
       'Claiming univariate voxel averaging loses multivariate pattern structure',
     ],
     correctIndex: 1,
-    correctExplanation: 'Ritchie, Kaplan & Klein (2019) demonstrate that successful out-of-sample MVPA decoding only shows that a clever external algorithm *can extract* statistical correlation with $F$ from $R$—not that downstream brain circuits have the biological readout hardware to use it or that the decoded dimension plays any causal role in behavior (unless linked by behavioral correlation and causal perturbation).',
+    correctExplanation: 'Ritchie, Kaplan & Klein (2019) demonstrate that successful out-of-sample MVPA decoding only shows that a clever external algorithm *can extract* statistical correlation with `F` from `R`—not that downstream brain circuits have the biological readout hardware to use it or that the decoded dimension plays any causal role in behavior (unless linked by behavioral correlation and causal perturbation).',
     teachingTakeaway: 'Decodable information inside a brain region is necessary—never sufficient—to prove the brain itself *represents or uses* that information.',
     distractorAnalysis: {
       0: { trapName: 'Standard ML Procedure Error', whyTempting: 'Training/test splits define decoding.', refutation: 'Training/testing splits are standard proper validation, not a fallacy.' },
@@ -1698,7 +1698,7 @@ export const questionsPart2: ExamQuestion[] = [
       'Sub-millisecond spike jitter permanently destroys all synaptic vesicles',
     ],
     correctIndex: 0,
-    correctExplanation: 'Strong et al. (1998) and Panzeri et al. (2001) showed that while fly H1 and cortical neurons can carry substantial bits per spike in fine temporal precision, estimating Shannon mutual information $I(S;R)$ over fine time bins $dt$ exponentially expands the response word alphabet ($2^{T/dt}$)—creating severe upward finite-sample bias that requires careful Panzeri-Treves or quadratic extrapolation corrections.',
+    correctExplanation: 'Strong et al. (1998) and Panzeri et al. (2001) showed that while fly H1 and cortical neurons can carry substantial bits per spike in fine temporal precision, estimating Shannon mutual information `I(S;R)` over fine time bins `dt` exponentially expands the response word alphabet ($2^{T/dt}$)—creating severe upward finite-sample bias that requires careful Panzeri-Treves or quadratic extrapolation corrections.',
     teachingTakeaway: 'Claiming a fine temporal spike code requires proving genuine excess information survives finite-sample bias corrections against matched rate-modulated baselines.',
     distractorAnalysis: {
       1: { trapName: 'Shannon Domain Error', whyTempting: 'Continuous waveforms complicate entropy.', refutation: 'Discretized binary spike trains (1/0 per bin) are actually one of the cleanest natural fits for Shannon discrete entropy.' },
@@ -1869,7 +1869,7 @@ export const questionsPart2: ExamQuestion[] = [
     correctExplanation: 'Testing predictions of Schurger\'s stochastic accumulator model on single trials, Khalighinejad et al. (2018) found that inter-trial EEG voltage variability progressively *decreases* prior to self-initiated actions (relative to externally cued or non-movement intervals)—reflecting neural trajectories converging onto a common action-triggering boundary.',
     teachingTakeaway: 'Single-trial variance convergence supports threshold-crossing stochastic dynamics over naive views of a rigid unconscious command ramp.',
     distractorAnalysis: {
-      0: { trapName: 'Divergence Reversal', whyTempting: 'Noise is central to Schurger\'s model.', refutation: 'Because all executed trials must cross the *same* threshold at $t=0$, trajectories *converge* (reducing variability) near movement onset.' },
+      0: { trapName: 'Divergence Reversal', whyTempting: 'Noise is central to Schurger\'s model.', refutation: 'Because all executed trials must cross the *same* threshold at `t=0`, trajectories *converge* (reducing variability) near movement onset.' },
       1: { trapName: 'Grand-Average Reification', whyTempting: 'Textbook RPs look like smooth ramps.', refutation: 'Smooth ramps are an artifact of averaging noisy fluctuating trials aligned to movement onset; single trials do not show a rigid square wave.' },
       3: { trapName: 'Passive Movement Swap', whyTempting: 'Externally cued movements serve as controls.', refutation: 'Pre-action variability reduction specifically characterizes internal *self-initiated* threshold convergence.' },
     },

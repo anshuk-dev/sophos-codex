@@ -10,13 +10,16 @@ import {
   PanelRight,
 } from 'lucide-react';
 import type { SuiteMeta } from '../types/philosophy';
-import type { WorkspaceTab } from '../utils/storage';
+import type { TypographySettings, WorkspaceTab } from '../utils/storage';
+import { TypographyPopover } from './TypographyPopover';
 
 interface TopBarProps {
   suiteMeta: SuiteMeta;
   questionTotal: number;
   activeTab: WorkspaceTab;
   answeredCount: number;
+  typography: TypographySettings;
+  onChangeTypography: (next: TypographySettings) => void;
   onSelectTab: (tab: WorkspaceTab) => void;
   onOpenSuiteRail: () => void;
   onOpenScholiaRail: () => void;
@@ -40,6 +43,8 @@ export function TopBar({
   questionTotal,
   activeTab,
   answeredCount,
+  typography,
+  onChangeTypography,
   onSelectTab,
   onOpenSuiteRail,
   onOpenScholiaRail,
@@ -103,6 +108,11 @@ export function TopBar({
         >
           {suiteMeta.code} · {suiteMeta.guideWords}
         </span>
+
+        <TypographyPopover
+          settings={typography}
+          onChange={onChangeTypography}
+        />
 
         <button
           type="button"

@@ -279,16 +279,16 @@ const philosophyOfScienceSuite: PhilosophySuite = {
       proponent: 'Pierre Duhem & W. V. O. Quine',
       sourceWork: 'Duhem, The Aim and Structure of Physical Theory (1906); Quine, "Two Dogmas of Empiricism" (1951)',
       premises: [
-        'A core theoretical hypothesis $H$ implies an observable prediction $O$ only in conjunction with a cluster of auxiliary hypotheses $A_1, A_2, \\dots, A_n$ (instrument calibrations, background physics, initial conditions).',
-        'Suppose empirical observation establishes $\\neg O$. By modus tollens, only the conjunction $\\neg(H \\land A_1 \\land \\dots \\land A_n)$ is deduced.',
-        'Deduction cannot isolate whether $H$ is false or one of the auxiliary hypotheses $A_i$ is false.',
+        'A core theoretical hypothesis `H` implies an observable prediction `O` only in conjunction with a cluster of auxiliary hypotheses `A₁, A₂, …, Aₙ` (instrument calibrations, background physics, initial conditions).',
+        'Suppose empirical observation establishes `¬ O`. By modus tollens, only the conjunction `¬(H ∧ A₁ ∧ … ∧ Aₙ)` is deduced.',
+        'Deduction cannot isolate whether `H` is false or one of the auxiliary hypotheses `Aᵢ` is false.',
       ],
       conclusion:
         'Therefore, no decisive empirical observation can strictly falsify an isolated hypothesis ("no crucial experiments" in physics), and theories remain underdetermined by observable evidence.',
       classicObjection:
         'Karl Popper and Imre Lakatos argue that scientists can adopt methodological rules (background knowledge decisions or progressive-vs-ad-hoc criteria) to avoid degenerating auxiliary rescues—e.g., Uranus’s orbit *discovered* Neptune rather than endlessly patching Newtonian gravity.',
       counterReply:
-        'Holists note that even methodological decisions rely on pragmatic conservatism and simplicity rather than pure deductive logic—confirming that logic alone never forces rejection of $H$ (e.g., Mercury’s perihelion eventually required replacing Newton with Einstein, not inventing Vulcan).',
+        'Holists note that even methodological decisions rely on pragmatic conservatism and simplicity rather than pure deductive logic—confirming that logic alone never forces rejection of `H` (e.g., Mercury’s perihelion eventually required replacing Newton with Einstein, not inventing Vulcan).',
     },
     {
       id: 'pos-arg-pmi',
@@ -313,16 +313,16 @@ const philosophyOfScienceSuite: PhilosophySuite = {
       proponent: 'Nelson Goodman',
       sourceWork: 'Fact, Fiction, and Forecast (1955), Ch. 3',
       premises: [
-        'Define the predicate "grue" as applying to all things examined before future time $t$ just in case they are green, and to other things just in case they are blue.',
-        'Every green emerald observed before time $t$ simultaneously confirms both Hypothesis $H_1$ ("All emeralds are green") and Hypothesis $H_2$ ("All emeralds are grue") under purely syntactic confirmation rules.',
-        'Yet $H_1$ and $H_2$ yield contradictory predictions for emeralds first examined after time $t$ (green vs. blue).',
+        'Define the predicate "grue" as applying to all things examined before future time `t` just in case they are green, and to other things just in case they are blue.',
+        'Every green emerald observed before time `t` simultaneously confirms both Hypothesis `H₁` ("All emeralds are green") and Hypothesis `H₂` ("All emeralds are grue") under purely syntactic confirmation rules.',
+        'Yet `H₁` and `H₂` yield contradictory predictions for emeralds first examined after time `t` (green vs. blue).',
       ],
       conclusion:
         'Therefore, purely formal syntactic logic cannot distinguish lawlike projectible generalizations from non-projectible gerrymandered predicates; confirmation depends on historical predicate entrenchment or natural-kind metaphysics.',
       classicObjection:
-        'Critics object that "grue" implicitly references a specific calendar time $t$, making it positional/non-qualitative unlike "green."',
+        'Critics object that "grue" implicitly references a specific calendar time `t`, making it positional/non-qualitative unlike "green."',
       counterReply:
-        'Goodman shows positional asymmetry is language-relative: if we start with "grue" and "bleen" as primitive predicates, then "green" itself requires an explicit temporal definition ("grue before $t$ and bleen after $t$")—forcing appeal to *entrenchment* in linguistic practice or real causal natural kinds.',
+        'Goodman shows positional asymmetry is language-relative: if we start with "grue" and "bleen" as primitive predicates, then "green" itself requires an explicit temporal definition ("grue before `t` and bleen after `t`")—forcing appeal to *entrenchment* in linguistic practice or real causal natural kinds.',
     },
   ],
   operationalAnalysis: {
@@ -518,16 +518,16 @@ const philosophyOfScienceSuite: PhilosophySuite = {
         'Affirming the consequent',
         'Disjunctive syllogism over unobserved possible worlds',
         'Circular begging of the question',
-        'Modus tollens ($\\forall x (Fx \\to Gx), \\exists x (Fx \\land \\neg Gx) \\vdash \\neg \\forall x (Fx \\to Gx)$)',
+        'Modus tollens (`∀ x (Fx → Gx), ∃ x (Fx ∧ ¬ Gx) ⊢ ¬ ∀ x (Fx → Gx)`)',
       ],
       correctIndex: 3,
       correctExplanation:
-        'Confirming a prediction ($T \\to O$, observing $O$) is the deductive fallacy of affirming the consequent; refuting a prediction ($T \\to O$, observing $\\neg O$) deductively entails $\\neg T$ by valid modus tollens.',
+        'Confirming a prediction (`T → O`, observing `O`) is the deductive fallacy of affirming the consequent; refuting a prediction (`T → O`, observing `¬ O`) deductively entails `¬ T` by valid modus tollens.',
       distractorAnalysis: {
         0: {
           trapName: 'Confirmation Fallacy',
-          whyTempting: 'Testing predictions uses $T \\to O$.',
-          refutation: 'Affirming the consequent is *invalid*—which is precisely why confirmation cannot prove $T$, whereas modus tollens is valid for falsification.',
+          whyTempting: 'Testing predictions uses `T → O`.',
+          refutation: 'Affirming the consequent is *invalid*—which is precisely why confirmation cannot prove `T`, whereas modus tollens is valid for falsification.',
         },
         1: {
           trapName: 'Modal Irrelevance',
@@ -590,7 +590,7 @@ const philosophyOfScienceSuite: PhilosophySuite = {
       ],
       correctIndex: 3,
       correctExplanation:
-        'Hempel’s D-N schema requires that the explanandum sentence be logically deduced from an explanans containing antecedent conditions ($C_1, \\dots, C_k$) and essential general laws ($L_1, \\dots, L_r$) with empirical content.',
+        'Hempel’s D-N schema requires that the explanandum sentence be logically deduced from an explanans containing antecedent conditions (`C₁, …, Cₖ`) and essential general laws (`L₁, …, L_r`) with empirical content.',
       distractorAnalysis: {
         0: {
           trapName: 'Subjectivist Distortion',
@@ -624,7 +624,7 @@ const philosophyOfScienceSuite: PhilosophySuite = {
       ],
       correctIndex: 3,
       correctExplanation:
-        'Combining Nicod’s criterion (instances $Fa \\land Ga$ confirm $\\forall x(Fx \\to Gx)$) with the Equivalence Condition (whatever confirms $H$ confirms any logically equivalent $H’$) makes any non-black non-raven confirm "All ravens are black."',
+        'Combining Nicod’s criterion (instances `Fa ∧ Ga` confirm `∀ x(Fx → Gx)`) with the Equivalence Condition (whatever confirms `H` confirms any logically equivalent `H’`) makes any non-black non-raven confirm "All ravens are black."',
       distractorAnalysis: {
         0: {
           trapName: 'Literal Nonsense',
@@ -639,7 +639,7 @@ const philosophyOfScienceSuite: PhilosophySuite = {
         2: {
           trapName: 'Optics Distractor',
           whyTempting: 'Color names appear in the puzzle.',
-          refutation: 'The puzzle turns on contraposition ($\\forall x(Rx \\to Bx) \\equiv \\forall x(\\neg Bx \\to \\neg Rx)$), not optical spectra.',
+          refutation: 'The puzzle turns on contraposition (`∀ x(Rx → Bx) ≡ ∀ x(¬ Bx → ¬ Rx)`), not optical spectra.',
         },
       },
     },
@@ -853,7 +853,7 @@ const philosophyOfScienceSuite: PhilosophySuite = {
       tier: 'Basic',
       topic: 'Goodman’s "Grue" Predicate',
       sourceAnchor: 'Nelson Goodman, Fact, Fiction, and Forecast (1955)',
-      stem: 'What philosophical problem does Nelson Goodman’s predicate "grue" (green if examined before time $t$, otherwise blue) expose?',
+      stem: 'What philosophical problem does Nelson Goodman’s predicate "grue" (green if examined before time `t`, otherwise blue) expose?',
       options: [
         'Color blindness in laboratory assistants',
         'Deductive modus ponens is invalid',
@@ -862,7 +862,7 @@ const philosophyOfScienceSuite: PhilosophySuite = {
       ],
       correctIndex: 3,
       correctExplanation:
-        'Both "All emeralds are green" and "All emeralds are grue" equally entail all pre-$t$ green emerald observations, proving induction needs a substantive distinction between projectible natural predicates and artificial gerrymandered ones.',
+        'Both "All emeralds are green" and "All emeralds are grue" equally entail all pre-`t` green emerald observations, proving induction needs a substantive distinction between projectible natural predicates and artificial gerrymandered ones.',
       distractorAnalysis: {
         0: {
           trapName: 'Perceptual Psychology Detour',
@@ -876,8 +876,8 @@ const philosophyOfScienceSuite: PhilosophySuite = {
         },
         2: {
           trapName: 'Physical Change Misreading',
-          whyTempting: 'Sounds like a gemstone changes color at $t$.',
-          refutation: 'In "grue," no emerald changes color! Unexamined emeralds after $t$ would simply *be* blue.',
+          whyTempting: 'Sounds like a gemstone changes color at `t`.',
+          refutation: 'In "grue," no emerald changes color! Unexamined emeralds after `t` would simply *be* blue.',
         },
       },
     },
@@ -1231,14 +1231,14 @@ const philosophyOfScienceSuite: PhilosophySuite = {
       sourceAnchor: 'Clark Glymour (1980); Colin Howson & Peter Urbach (1993)',
       stem: 'What is the "Problem of Old Evidence" in Bayesian confirmation theory (raised by Clark Glymour)?',
       options: [
-        'If evidence $E$ (such as Mercury’s anomalous perihelion precession) was already known with probability $P(E) = 1$ before theory $T$ was invented, Bayes’ theorem $P(T|E) = P(T)\\cdot P(E|T)/P(E)$ yields zero confirmation boost ($P(T|E)=P(T)$)',
+        'If evidence `E` (such as Mercury’s anomalous perihelion precession) was already known with probability `P(E) = 1` before theory `T` was invented, Bayes’ theorem `P(T|E) = P(T)· P(E|T)/P(E)` yields zero confirmation boost (`P(T|E)=P(T)`)',
         'Fossils older than 10,000 years decay beyond measurement',
         'Bayesians refuse to update beliefs on new experiments',
         'Prior probabilities must always sum to zero',
       ],
       correctIndex: 0,
       correctExplanation:
-        'When $P(E)=1$ already, $P(E|T)$ is also $1$, so $P(T|E) = P(T)\\cdot 1/1 = P(T)$—paradoxically implying General Relativity received no Bayesian confirmation from explaining the already-known anomaly of Mercury’s orbit.',
+        'When `P(E)=1` already, `P(E|T)` is also $1$, so `P(T|E) = P(T)· 1/1 = P(T)`—paradoxically implying General Relativity received no Bayesian confirmation from explaining the already-known anomaly of Mercury’s orbit.',
       distractorAnalysis: {
         1: {
           trapName: 'Literal Age Misreading',
@@ -1253,7 +1253,7 @@ const philosophyOfScienceSuite: PhilosophySuite = {
         3: {
           trapName: 'Probability Axiom Error',
           whyTempting: 'Involves priors.',
-          refutation: 'By Kolmogorov’s axioms, probabilities over exhaustive mutually exclusive hypotheses sum to $1$, never $0$.',
+          refutation: 'By Kolmogorov’s axioms, probabilities over exhaustive mutually exclusive hypotheses sum to `1`, never `0`.',
         },
       },
     },
@@ -1435,12 +1435,12 @@ const philosophyOfScienceSuite: PhilosophySuite = {
       tier: 'Advanced',
       topic: 'Woodward’s Interventionist Account of Causation',
       sourceAnchor: 'James Woodward, Making Things Happen (2003)',
-      stem: 'In James Woodward’s interventionist theory, what makes a generalization $Y = f(X)$ genuinely *causal/explanatory* rather than a mere accidental correlation?',
+      stem: 'In James Woodward’s interventionist theory, what makes a generalization `Y = f(X)` genuinely *causal/explanatory* rather than a mere accidental correlation?',
       options: [
-        'It remains *invariant* under an ideal surgical intervention changing $X$, such that manipulating $X$ (and nothing else except through $X$) reliably changes $Y$',
+        'It remains *invariant* under an ideal surgical intervention changing `X`, such that manipulating `X` (and nothing else except through `X`) reliably changes `Y`',
         'It must be a fundamental, exceptionless law of quantum gravity',
         'It appears in at least three nineteenth-century textbooks',
-        'Changing $Y$ also alters $X$ symmetrically',
+        'Changing `Y` also alters `X` symmetrically',
       ],
       correctIndex: 0,
       correctExplanation:
@@ -1542,7 +1542,7 @@ const philosophyOfScienceSuite: PhilosophySuite = {
         'Contrastive underdetermination holds that any single hypothesis can be saved by tweaking auxiliaries, while holistic underdetermination holds two distinct theories predict identical observations',
         'They are two identical names for Popperian falsification',
         'Contrastive underdetermination applies only to ethics',
-        'Contrastive underdetermination asserts that for any theory $T$, there exist empirically equivalent rival theories $T’$ sharing all observational consequences; holistic underdetermination asserts that a failed prediction alone does not dictate *which* belief in a theoretical bundle to revise',
+        'Contrastive underdetermination asserts that for any theory `T`, there exist empirically equivalent rival theories `T’` sharing all observational consequences; holistic underdetermination asserts that a failed prediction alone does not dictate *which* belief in a theoretical bundle to revise',
       ],
       correctIndex: 3,
       correctExplanation:
@@ -1618,8 +1618,8 @@ const philosophyOfScienceSuite: PhilosophySuite = {
       distractorAnalysis: {
         0: {
           trapName: 'Relativity Violation',
-          whyTempting: 'A sweeping spotlight spot *can* exceed $c$ across a distant wall—that’s why it’s a pseudo-process!',
-          refutation: 'The ability of a spot to sweep faster than $c$ proves it transmits no causal mark or conserved energy; real causal processes obey relativistic limits.',
+          whyTempting: 'A sweeping spotlight spot *can* exceed `c` across a distant wall—that’s why it’s a pseudo-process!',
+          refutation: 'The ability of a spot to sweep faster than `c` proves it transmits no causal mark or conserved energy; real causal processes obey relativistic limits.',
         },
         1: {
           trapName: 'Thermodynamic Confusion',
@@ -1780,13 +1780,13 @@ const philosophyOfScienceSuite: PhilosophySuite = {
       stem: 'What fatal triviality problem did mathematician M. H. A. Newman (1928) raise against Bertrand Russell’s purely structuralist epistemology—which contemporary Structural Realists must overcome?',
       options: [
         'That mathematics contains zero infinite sets',
-        'Given any collection of objects of cardinality $N$, set theory guarantees *there trivially exists* some abstract relation instantiating *any* compatible mathematical structure—reducing purely formal Ramsey-sentence structuralism to an empty claim about cardinality unless relations are constrained as physical/causal/modal',
+        'Given any collection of objects of cardinality `N`, set theory guarantees *there trivially exists* some abstract relation instantiating *any* compatible mathematical structure—reducing purely formal Ramsey-sentence structuralism to an empty claim about cardinality unless relations are constrained as physical/causal/modal',
         'That Ramsey sentences cannot express universal quantifiers',
         'That Maxwell’s equations contain division by zero',
       ],
       correctIndex: 1,
       correctExplanation:
-        'Newman showed against Russell’s *Analysis of Matter* that saying "the unobservable world has relational structure $W$ (for some existentially quantified relation $R$)" is automatically satisfied by *any* set of the right cardinality—forcing modern ESR/OSR to restrict quantification to *natural/physical/modal* relations (Worrall/Zahar, Ladyman).',
+        'Newman showed against Russell’s *Analysis of Matter* that saying "the unobservable world has relational structure `W` (for some existentially quantified relation `R`)" is automatically satisfied by *any* set of the right cardinality—forcing modern ESR/OSR to restrict quantification to *natural/physical/modal* relations (Worrall/Zahar, Ladyman).',
       distractorAnalysis: {
         0: {
           trapName: 'Set-Theory Falsehood',
@@ -2160,7 +2160,7 @@ const philosophyOfScienceSuite: PhilosophySuite = {
       ],
       correctIndex: 2,
       correctExplanation:
-        'Hitchcock and Sober demystify predictivism statistically: when a theory is tuned after seeing data $D$, free parameters easily absorb noise (overfitting); genuine novel prediction ("use-novelty") rules out post-hoc parameter-fudging, signaling genuine signal capture.',
+        'Hitchcock and Sober demystify predictivism statistically: when a theory is tuned after seeing data `D`, free parameters easily absorb noise (overfitting); genuine novel prediction ("use-novelty") rules out post-hoc parameter-fudging, signaling genuine signal capture.',
       distractorAnalysis: {
         0: {
           trapName: 'Temporal Mysticism',

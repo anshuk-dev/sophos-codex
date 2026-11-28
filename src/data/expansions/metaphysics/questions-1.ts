@@ -2458,7 +2458,7 @@ export const questionsSet1: ExamQuestion[] = [
     subfield: "Grounding & Fundamentality",
     topic: "Schaffer's Transitivity Counterexamples",
     sourceAnchor: "Jonathan Schaffer, \"Grounding, Transitivity, and Contrastivity\" (2012)",
-    stem: "Why did Jonathan Schaffer propose replacing simple binary grounding with *contrastive* grounding (\"A rather than A* grounds B rather than B*\")?",
+    stem: "Why did Jonathan Schaffer propose replacing simple binary grounding with *contrastive* grounding (\"A rather than `A*` grounds B rather than `B*`\")?",
     options: [
       "To resolve apparent counterexamples to transitivity—such as a minor dent grounding a sphere's exact determinate shape S, which grounds the sphere's still being nearly spherical, even though the dent threatens rather than explains near-sphericity—showing grounding tracks difference-making contrasts.",
       "To eliminate all physical particles from quantum mechanics",

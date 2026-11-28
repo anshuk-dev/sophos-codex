@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { OperationalProtocol, PhilosophySuite } from '../../types/philosophy';
 import { resolveSubfieldLabel } from '../../utils/storage';
+import { RichText } from '../RichText';
 
 interface OperationalDeepDiveViewProps {
   suite: PhilosophySuite;
@@ -24,20 +25,38 @@ export function OperationalDeepDiveView({ suite }: OperationalDeepDiveViewProps)
   const [selectedProtocolIdx, setSelectedProtocolIdx] = useState<'all' | number>(
     'all',
   );
+  const [protocolQuery, setProtocolQuery] = useState('');
   const [wisdomQuery, setWisdomQuery] = useState('');
 
   useEffect(() => {
     setSelectedProtocolIdx('all');
+    setProtocolQuery('');
     setWisdomQuery('');
   }, [suite.id]);
 
   const visibleProtocols = useMemo(() => {
-    if (selectedProtocolIdx === 'all') {
-      return protocols.map((protocol, idx) => ({ protocol, idx }));
-    }
-    const picked = protocols[selectedProtocolIdx];
-    return picked ? [{ protocol: picked, idx: selectedProtocolIdx }] : [];
-  }, [protocols, selectedProtocolIdx]);
+    const q = protocolQuery.trim().toLowerCase();
+    const base =
+      selectedProtocolIdx === 'all'
+        ? protocols.map((protocol, idx) => ({ protocol, idx }))
+        : protocols[selectedProtocolIdx]
+          ? [{ protocol: protocols[selectedProtocolIdx], idx: selectedProtocolIdx }]
+          : [];
+    if (!q) return base;
+    return base.filter(
+      ({ protocol }) =>
+        protocol.title.toLowerCase().includes(q) ||
+        protocol.purpose.toLowerCase().includes(q) ||
+        protocol.workedCase.scenario.toLowerCase().includes(q) ||
+        protocol.workedCase.diagnosis.toLowerCase().includes(q) ||
+        protocol.steps.some(
+          (s) =>
+            s.phase.toLowerCase().includes(q) ||
+            s.operation.toLowerCase().includes(q) ||
+            s.edgeCaseFailure.toLowerCase().includes(q),
+        ),
+    );
+  }, [protocols, selectedProtocolIdx, protocolQuery]);
 
   const filteredWisdom = useMemo(() => {
     const q = wisdomQuery.trim().toLowerCase();
@@ -69,32 +88,60 @@ export function OperationalDeepDiveView({ suite }: OperationalDeepDiveViewProps)
           />
         </div>
 
-        {protocols.length > 1 && (
-          <div
-            className="filter-row"
-            role="group"
-            aria-label="Select operational protocol"
-            style={{ marginBottom: 16 }}
-          >
-            <button
-              type="button"
-              className={`filter-pill tabular ${selectedProtocolIdx === 'all' ? 'is-active' : ''}`}
-              onClick={() => setSelectedProtocolIdx('all')}
-            >
-              All Protocols ({protocols.length})
-            </button>
-            {protocols.map((prot, idx) => (
+        <div className="workbench-filter-bar">
+          <div className="workbench-search-wrap">
+            <Search
+              size={14}
+              strokeWidth={1.8}
+              className="workbench-search-icon"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={protocolQuery}
+              onChange={(e) => setProtocolQuery(e.target.value)}
+              placeholder={`Search across ${protocols.length} operational protocols, edge-case failures, and worked cases...`}
+              aria-label="Search operational protocols"
+              className="workbench-search-input"
+            />
+            {protocolQuery && (
               <button
-                key={prot.id ?? idx}
                 type="button"
-                className={`filter-pill tabular ${selectedProtocolIdx === idx ? 'is-active' : ''}`}
-                onClick={() => setSelectedProtocolIdx(idx)}
+                className="workbench-search-clear"
+                onClick={() => setProtocolQuery('')}
+                aria-label="Clear protocol search"
               >
-                {String(idx + 1).padStart(2, '0')} · {prot.title}
+                <X size={13} strokeWidth={1.8} />
               </button>
-            ))}
+            )}
           </div>
-        )}
+
+          {protocols.length > 1 && (
+            <div
+              className="filter-row"
+              role="group"
+              aria-label="Select operational protocol"
+            >
+              <button
+                type="button"
+                className={`filter-pill tabular ${selectedProtocolIdx === 'all' ? 'is-active' : ''}`}
+                onClick={() => setSelectedProtocolIdx('all')}
+              >
+                All Protocols ({protocols.length})
+              </button>
+              {protocols.map((prot, idx) => (
+                <button
+                  key={prot.id ?? idx}
+                  type="button"
+                  className={`filter-pill tabular ${selectedProtocolIdx === idx ? 'is-active' : ''}`}
+                  onClick={() => setSelectedProtocolIdx(idx)}
+                >
+                  {String(idx + 1).padStart(2, '0')} · {prot.title}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
         <div className="surface-stack" style={{ gap: 22 }}>
           {visibleProtocols.map(({ protocol, idx }) => {
@@ -104,16 +151,8 @@ export function OperationalDeepDiveView({ suite }: OperationalDeepDiveViewProps)
             );
             return (
               <div key={protocol.id ?? idx}>
-                <article
-                  className="surface-panel"
-                  style={{ padding: 0, overflow: 'hidden' }}
-                >
-                  <div
-                    style={{
-                      padding: '18px 22px',
-                      borderBottom: '1px solid var(--border-hairline)',
-                    }}
-                  >
+                <article className="surface-panel protocol-panel">
+                  <div className="protocol-header">
                     <div className="concept-head" style={{ marginBottom: 6 }}>
                       <div
                         style={{
@@ -123,14 +162,7 @@ export function OperationalDeepDiveView({ suite }: OperationalDeepDiveViewProps)
                           flexWrap: 'wrap',
                         }}
                       >
-                        <span
-                          className="font-mono tabular"
-                          style={{
-                            fontSize: '0.76rem',
-                            fontWeight: 600,
-                            color: 'var(--accent-primary)',
-                          }}
-                        >
+                        <span className="font-mono tabular protocol-code">
                           Protocol {String(idx + 1).padStart(2, '0')}
                         </span>
                         <h3 className="concept-title">{protocol.title}</h3>
@@ -141,81 +173,37 @@ export function OperationalDeepDiveView({ suite }: OperationalDeepDiveViewProps)
                         </span>
                       )}
                     </div>
-                    <p className="field-value" style={{ color: 'var(--ink-secondary)' }}>
-                      {protocol.purpose}
+                    <p
+                      className="field-value"
+                      style={{ color: 'var(--ink-secondary)' }}
+                    >
+                      <RichText text={protocol.purpose} />
                     </p>
                   </div>
 
                   {protocol.steps.map((step, stepIdx) => (
-                    <div
-                      key={stepIdx}
-                      style={{
-                        padding: '16px 22px',
-                        borderBottom:
-                          stepIdx < protocol.steps.length - 1
-                            ? '1px solid var(--border-hairline)'
-                            : 'none',
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'baseline',
-                          gap: 10,
-                          marginBottom: 5,
-                        }}
-                      >
-                        <span
-                          className="font-mono tabular"
-                          style={{
-                            fontSize: '0.75rem',
-                            fontWeight: 600,
-                            color: 'var(--accent-primary)',
-                          }}
-                        >
+                    <div key={stepIdx} className="protocol-step-row">
+                      <div className="protocol-step-head">
+                        <span className="font-mono tabular protocol-step-badge">
                           Step {stepIdx + 1}
                         </span>
-                        <h4
-                          style={{
-                            fontFamily: 'var(--font-serif)',
-                            fontSize: '1.08rem',
-                            fontWeight: 600,
-                            color: 'var(--ink-primary)',
-                          }}
-                        >
-                          {step.phase}
-                        </h4>
+                        <h4 className="protocol-step-title">{step.phase}</h4>
                       </div>
 
-                      <p
-                        className="measure"
-                        style={{
-                          fontSize: '0.91rem',
-                          color: 'var(--ink-primary)',
-                          marginBottom: 8,
-                        }}
-                      >
-                        {step.operation}
+                      <p className="protocol-operation">
+                        <RichText text={step.operation} />
                       </p>
 
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'flex-start',
-                          gap: 7,
-                          fontSize: '0.82rem',
-                          color: 'var(--accent-danger)',
-                          maxWidth: '66ch',
-                        }}
-                      >
+                      <div className="protocol-failure-note">
                         <AlertCircle
                           size={14}
                           strokeWidth={1.8}
-                          style={{ flexShrink: 0, marginTop: 3 }}
+                          style={{ flexShrink: 0, marginTop: 2 }}
                           aria-hidden="true"
                         />
                         <span>
-                          <strong>Edge-case failure:</strong> {step.edgeCaseFailure}
+                          <strong>Edge-case failure:</strong>{' '}
+                          <RichText text={step.edgeCaseFailure} />
                         </span>
                       </div>
                     </div>
@@ -223,21 +211,8 @@ export function OperationalDeepDiveView({ suite }: OperationalDeepDiveViewProps)
                 </article>
 
                 {/* Sibling Worked Diagnostic Case & Debate/Teaching Application */}
-                <article
-                  className="surface-panel"
-                  style={{
-                    marginTop: 10,
-                    backgroundColor: 'var(--bg-tint)',
-                  }}
-                >
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 8,
-                      marginBottom: 12,
-                    }}
-                  >
+                <article className="surface-panel worked-case-panel">
+                  <div className="worked-case-head">
                     <Lightbulb
                       size={17}
                       strokeWidth={1.8}
@@ -254,67 +229,58 @@ export function OperationalDeepDiveView({ suite }: OperationalDeepDiveViewProps)
                     className="dialectic-split"
                     style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}
                   >
-                    <div>
+                    <div className="concept-slot">
                       <div className="field-label">Scenario</div>
                       <p
                         className="field-value"
                         style={{ color: 'var(--ink-primary)' }}
                       >
-                        {protocol.workedCase.scenario}
+                        <RichText text={protocol.workedCase.scenario} />
                       </p>
                     </div>
-                    <div>
-                      <div
-                        className="field-label"
-                        style={{ color: 'var(--accent-valid)' }}
-                      >
-                        Operational Diagnosis
-                      </div>
+                    <div className="concept-slot is-valid">
+                      <div className="field-label">Operational Diagnosis</div>
                       <p
                         className="field-value"
                         style={{ color: 'var(--ink-primary)' }}
                       >
-                        {protocol.workedCase.diagnosis}
+                        <RichText text={protocol.workedCase.diagnosis} />
                       </p>
                     </div>
                   </div>
 
                   {protocol.applyInDebateOrTeaching && (
-                    <div
-                      style={{
-                        marginTop: 14,
-                        paddingTop: 12,
-                        borderTop: '1px solid var(--border-hairline)',
-                      }}
-                    >
-                      <div
-                        className="field-label"
-                        style={{
-                          color: 'var(--accent-primary)',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 5,
-                        }}
-                      >
-                        <GraduationCap
-                          size={13}
-                          strokeWidth={1.8}
-                          aria-hidden="true"
-                        />
-                        <span>Apply in Debate or Teaching</span>
+                    <div className="apply-teaching-band">
+                      <div className="concept-slot is-playbook">
+                        <div className="field-label">
+                          <GraduationCap
+                            size={13}
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                          />
+                          <span>Apply in Debate or Teaching</span>
+                        </div>
+                        <p
+                          className="field-value"
+                          style={{ color: 'var(--ink-primary)' }}
+                        >
+                          <RichText text={protocol.applyInDebateOrTeaching} />
+                        </p>
                       </div>
-                      <p
-                        className="field-value"
-                        style={{ color: 'var(--ink-primary)' }}
-                      >
-                        {protocol.applyInDebateOrTeaching}
-                      </p>
                     </div>
                   )}
                 </article>
               </div>
             );
           })}
+
+          {visibleProtocols.length === 0 && (
+            <div className="surface-panel">
+              <p className="section-desc">
+                No protocols match "{protocolQuery}".
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
@@ -360,45 +326,15 @@ export function OperationalDeepDiveView({ suite }: OperationalDeepDiveViewProps)
           )}
         </div>
 
-        <div className="surface-panel" style={{ padding: 0, overflow: 'hidden' }}>
+        <div className="surface-panel wisdom-ledger">
           {filteredWisdom.map((item, idx) => (
-            <div
-              key={idx}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '42px minmax(0, 1fr)',
-                gap: 12,
-                alignItems: 'baseline',
-                padding: '13px 20px',
-                borderBottom:
-                  idx < filteredWisdom.length - 1
-                    ? '1px solid var(--border-hairline)'
-                    : 'none',
-              }}
-            >
-              <span
-                className="font-mono tabular"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 4,
-                  fontSize: '0.78rem',
-                  fontWeight: 600,
-                  color: 'var(--accent-primary)',
-                }}
-              >
+            <div key={idx} className="wisdom-row">
+              <span className="font-mono tabular wisdom-index">
                 <Bookmark size={12} strokeWidth={1.8} aria-hidden="true" />
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <p
-                className="font-serif measure"
-                style={{
-                  fontSize: '1.01rem',
-                  lineHeight: 1.55,
-                  color: 'var(--ink-primary)',
-                }}
-              >
-                {item}
+              <p className="wisdom-anchor-text">
+                <RichText text={item} />
               </p>
             </div>
           ))}

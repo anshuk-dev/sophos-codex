@@ -13,6 +13,12 @@
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
 
+  /* Live Reading Typography Controls */
+  --reading-font: var(--font-serif);
+  --reading-scale: 1;
+  --reading-leading: 1.6;
+  --reading-measure: 66ch;
+
   /* Rag Paper & Ink Surfaces */
   --bg-ground: #F7F6F9;
   --bg-surface: #FFFFFF;

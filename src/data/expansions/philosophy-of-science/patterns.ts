@@ -35,7 +35,7 @@ export const addedPatterns: RecurringPattern[] = [
       'Hitchcock & Sober’s AIC critique of overfitting vs. use-novelty',
     ],
     recognitionCue:
-      'Look for whether data $E$ was already baked into constructing the hypothesis or served as an independent test.',
+      'Look for whether data `E` was already baked into constructing the hypothesis or served as an independent test.',
     teachingHook:
       'Compare fitting a 12-parameter curve to 12 points vs. predicting the 13th point blind.',
     linkedConceptIds: [
@@ -48,7 +48,7 @@ export const addedPatterns: RecurringPattern[] = [
     name: 'Auxiliary Escape vs. Core Revision',
     subfield: SF.holism,
     mechanics:
-      'Because tests hit conjunctions ($H \\land A_1 \\land \\dots \\land A_n$), anomalies never dictate whether to sacrifice the core theory or replace an instrument/boundary auxiliary—turning falsification into strategic problemshift appraisal.',
+      'Because tests hit conjunctions (`H ∧ A₁ ∧ … ∧ Aₙ`), anomalies never dictate whether to sacrifice the core theory or replace an instrument/boundary auxiliary—turning falsification into strategic problemshift appraisal.',
     canonicalExamples: [
       'Uranus wobble discovering Neptune (auxiliary success) vs. Mercury wobble refuting Newtonian spacetime (core replacement)',
       'Galileo’s counter-inductive defense of telescopic optics against Aristotelian objections',
@@ -390,7 +390,7 @@ export const addedCrossConnections: CrossConnection[] = [
     keyContrast:
       'Formal deductive logic preserves truth monotonically, whereas inductive confirmation, Bayesian updating, and Popperian corroboration navigate non-monotonic empirical risk.',
     teachingBridge:
-      'Compare Hempel’s Raven Paradox over contraposition ($\\forall x(Rx \\to Bx)$) with Nyāya’s negative-instance verification (*vyatireka*) in *Hetuvidyā*.',
+      'Compare Hempel’s Raven Paradox over contraposition (`∀ x(Rx → Bx)`) with Nyāya’s negative-instance verification (*vyatireka*) in *Hetuvidyā*.',
   },
   {
     targetSuiteId: 'cognitive-science',
@@ -481,7 +481,7 @@ export const addedDistractors: KeyDistractor[] = [
     whySmartLearnersFallForIt:
       'Both reward theories that survive tough experimental tests, making "well-corroborated" sound synonymous with "highly probable."',
     exactDistinction:
-      'Bayesian confirmation raises posterior probability $P(H|E)$ for future predictions; Popper rejected all inductive probability and defined corroboration strictly as a past historical report of survived severity tests, giving zero probabilistic guarantee for tomorrow.',
+      'Bayesian confirmation raises posterior probability `P(H|E)` for future predictions; Popper rejected all inductive probability and defined corroboration strictly as a past historical report of survived severity tests, giving zero probabilistic guarantee for tomorrow.',
     primarySourceDisproof:
       'Karl Popper, The Logic of Scientific Discovery (1934/1959), Ch. 10 ("Corroboration, or How a Theory Stands Up to Tests").',
     quickDiagnosticTest:
@@ -496,13 +496,13 @@ export const addedDistractors: KeyDistractor[] = [
     severity: 'Classic',
     confusedPair: 'Goodman’s Static Time-Indexed Predicate "Grue" vs. Physical Color Mutation',
     whySmartLearnersFallForIt:
-      'Thinking of an emerald before $t$ as green and after $t$ as blue naturally evokes a gem physically morphing color at time $t$.',
+      'Thinking of an emerald before `t` as green and after `t` as blue naturally evokes a gem physically morphing color at time `t`.',
     exactDistinction:
-      'In Goodman’s definition, NO emerald ever changes color! "Grue" applies to objects examined before $t$ that are green, or *not* examined before $t$ that are blue—meaning an emerald first dug up after $t$ was simply blue all along.',
+      'In Goodman’s definition, NO emerald ever changes color! "Grue" applies to objects examined before `t` that are green, or *not* examined before `t` that are blue—meaning an emerald first dug up after `t` was simply blue all along.',
     primarySourceDisproof:
       'Nelson Goodman, Fact, Fiction, and Forecast (1955), Ch. 3, §4 ("The New Riddle of Induction").',
     quickDiagnosticTest:
-      'Check whether an emerald examined *both* before and after $t$ turns blue under "all emeralds are grue" (false—if examined before $t$ and green, it stays green forever while remaining grue).',
+      'Check whether an emerald examined *both* before and after `t` turns blue under "all emeralds are grue" (false—if examined before `t` and green, it stays green forever while remaining grue).',
     argueToExposeIt:
       'Clarify: "Grue is a *classification boundary* splitting observed-by-t vs. unobserved-by-t objects, not a chameleon gemstone changing physics."',
   },
@@ -513,7 +513,7 @@ export const addedDistractors: KeyDistractor[] = [
     severity: 'Subtle',
     confusedPair: 'Bayesian Prior-Weighting Resolution vs. Rejecting Classical Equivalence',
     whySmartLearnersFallForIt:
-      'Because "white shoes confirm black ravens" sounds crazy, learners assume something in the logic ($A \\to B \\equiv \\neg B \\to \\neg A$) must be broken.',
+      'Because "white shoes confirm black ravens" sounds crazy, learners assume something in the logic (`A → B ≡ ¬ B → ¬ A`) must be broken.',
     exactDistinction:
       'Classical contraposition and Hempel’s Equivalence Condition are fully intact; the paradox dissolves quantitatively because there are vastly more non-black things than ravens, making a white shoe’s confirmation gain real yet near-infinitesimal.',
     primarySourceDisproof:
@@ -532,13 +532,13 @@ export const addedDistractors: KeyDistractor[] = [
     whySmartLearnersFallForIt:
       'The word "old" sounds like fossils, archaeology, or centuries-old artifacts.',
     exactDistinction:
-      'In Glymour’s Problem of Old Evidence, "old" means *already known with certainty ($P(E)=1$)* when the theory is proposed—so yesterday’s lab measurement creates the exact same Bayesian freeze if $P(E)=1$ before writing $H$.',
+      'In Glymour’s Problem of Old Evidence, "old" means *already known with certainty (`P(E)=1`)* when the theory is proposed—so yesterday’s lab measurement creates the exact same Bayesian freeze if `P(E)=1` before writing `H`.',
     primarySourceDisproof:
       'Clark Glymour, Theory and Evidence (1980), Ch. 3 ("Why I Am Not a Bayesian").',
     quickDiagnosticTest:
       'Notice a 10-billion-year-old fossil discovered *after* a theory predicts it is "new evidence," whereas yesterday’s known anomaly is "old evidence."',
     argueToExposeIt:
-      'Check Bayes’ formula directly: $P(H|E) = P(H)P(E|H)/P(E)$ freezes whenever $P(E)=1$, regardless of whether $E$ occurred in 1859 or five minutes ago.',
+      'Check Bayes’ formula directly: `P(H|E) = P(H)P(E|H)/P(E)` freezes whenever `P(E)=1`, regardless of whether `E` occurred in 1859 or five minutes ago.',
   },
   {
     id: 'pos-dist-duhem-vs-quine-scope',
@@ -570,7 +570,7 @@ export const addedDistractors: KeyDistractor[] = [
     primarySourceDisproof:
       'W. V. O. Quine, "On Empirically Equivalent Systems of the World" (1975); Larry Laudan (1990).',
     quickDiagnosticTest:
-      'Ask: "Are we diagnosing one broken bundle (Neptune vs. Newton), or picking between two observationally identical entire worlds (Newton absolute rest $v=0$ vs. $v=50$)?"',
+      'Ask: "Are we diagnosing one broken bundle (Neptune vs. Newton), or picking between two observationally identical entire worlds (Newton absolute rest `v=0` vs. `v=50`)?"',
     argueToExposeIt:
       'Notice Karl Popper faces Duhem-Quine every time a telescope wobbles, whereas van Fraassen relies on empirical equivalence across total theories.',
   },
@@ -621,7 +621,7 @@ export const addedDistractors: KeyDistractor[] = [
     primarySourceDisproof:
       'Imre Lakatos, "Falsification and the Methodology of Scientific Research Programmes" (1970).',
     quickDiagnosticTest:
-      'Ask: "Did Newtonians refuse to drop $F=ma$ when Uranus wobbled?" Yes—and that protective-belt rescue predicted Neptune, proving wildly progressive!',
+      'Ask: "Did Newtonians refuse to drop `F=ma` when Uranus wobbled?" Yes—and that protective-belt rescue predicted Neptune, proving wildly progressive!',
     argueToExposeIt:
       'Compare Le Verrier’s Neptune prediction (hard core protected -> progressive triumph) with his failed Vulcan rescue of Mercury (hard core protected -> degenerating).',
   },
@@ -702,7 +702,7 @@ export const addedDistractors: KeyDistractor[] = [
     whySmartLearnersFallForIt:
       'Hempel did require high probability in his I-S model, tempting learners to assume *all* probabilistic explanation requires probability > 0.5.',
     exactDistinction:
-      'Hempel’s I-S model failed precisely because low-probability events (e.g., paresis occurring in ~25% of untreated syphilis cases) *can* be explained by statistically relevant factors ($P(\\text{paresis}|\\text{syphilis}) \\gg P(\\text{paresis})$), motivating Salmon’s Statistical Relevance model.',
+      'Hempel’s I-S model failed precisely because low-probability events (e.g., paresis occurring in ~25% of untreated syphilis cases) *can* be explained by statistically relevant factors (`P(paresis|syphilis) ≫ P(paresis)`), motivating Salmon’s Statistical Relevance model.',
     primarySourceDisproof:
       'Carl Hempel (1965); Wesley Salmon, Statistical Explanation and Statistical Relevance (1971).',
     quickDiagnosticTest:
@@ -836,7 +836,7 @@ export const addedDistractors: KeyDistractor[] = [
     severity: 'Subtle',
     confusedPair: 'Within-Group Selection Trend vs. Total Multilevel Population Trend (Simpson’s Paradox)',
     whySmartLearnersFallForIt:
-      'Intuitively, if trait $A$ loses to trait $S$ inside every single group, $A$ seems mathematically doomed globally.',
+      'Intuitively, if trait `A` loses to trait `S` inside every single group, `A` seems mathematically doomed globally.',
     exactDistinction:
       'By Simpson’s Paradox (formalized in Price’s covariance equation by Sober & Wilson), if groups with more altruists grow sufficiently larger than selfish groups, global frequency of altruists increases even while their proportion falls inside every group.',
     primarySourceDisproof:

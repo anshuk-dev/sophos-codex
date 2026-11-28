@@ -748,7 +748,7 @@ export const addedDistractors: KeyDistractor[] = [
     whySmartLearnersFallForIt:
       '"If pain supervenes tightly on brain states, of course pain causes wincing!"',
     exactDistinction:
-      'Kim explicitly *assumes* Mind-Body Supervenience as Premise 2 of his Exclusion Argument! Precisely because mental M must have a physical supervenience base P, and physical causal closure guarantees P already suffices for effect P*, M gets squeezed out as redundant unless M = P or causal powers combine non-competitively (Shoemaker/Yablo).',
+      'Kim explicitly *assumes* Mind-Body Supervenience as Premise 2 of his Exclusion Argument! Precisely because mental M must have a physical supervenience base P, and physical causal closure guarantees P already suffices for effect `P*`, M gets squeezed out as redundant unless M = P or causal powers combine non-competitively (Shoemaker/Yablo).',
     primarySourceDisproof:
       'Jaegwon Kim, Mind in a Physical World (1998), Ch. 2 ("The Supervenience Argument").',
     quickDiagnosticTest:

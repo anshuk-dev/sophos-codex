@@ -1,6 +1,7 @@
 import { ArrowRight, CheckSquare } from 'lucide-react';
 import type { PhilosophySuite } from '../../types/philosophy';
 import type { WorkspaceTab } from '../../utils/storage';
+import { RichText } from '../RichText';
 
 interface SuiteHeaderProps {
   suite: PhilosophySuite;
@@ -53,7 +54,9 @@ export function SuiteHeader({
         </div>
       </div>
 
-      <p className="suite-header-summary">{suite.summary}</p>
+      <p className="suite-header-summary">
+        <RichText text={suite.summary} />
+      </p>
     </header>
   );
 }

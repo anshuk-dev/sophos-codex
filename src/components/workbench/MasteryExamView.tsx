@@ -9,9 +9,12 @@ import {
   Pause,
   Play,
   RotateCcw,
+  Search,
   Send,
+  X,
   XCircle,
 } from 'lucide-react';
+import { RichText } from '../RichText';
 import type {
   DifficultyTier,
   ExamQuestion,
@@ -74,6 +77,7 @@ export function MasteryExamView({
   onActiveQuestionChange,
 }: MasteryExamViewProps) {
   const [examSet, setExamSet] = useState<ExamSetId>('set-1');
+  const [examQuery, setExamQuery] = useState('');
   const [subfieldFilter, setSubfieldFilter] = useState<string>('All');
   const [tierFilter, setTierFilter] = useState<'All' | DifficultyTier>(
     initialTierFilter,
@@ -106,6 +110,7 @@ export function MasteryExamView({
     setTierFilter(initialTierFilter);
     setStatusFilter('all');
     setSubfieldFilter('All');
+    setExamQuery('');
     setExamSet(
       initialTierFilter !== 'All' && suite.questions.length > 50
         ? 'all'
@@ -152,6 +157,7 @@ export function MasteryExamView({
   }, [suite.questions, activeSetRange]);
 
   const filteredQuestions = useMemo(() => {
+    const qLower = examQuery.trim().toLowerCase();
     return questionsInSet.filter((q) => {
       if (
         subfieldFilter !== 'All' &&
@@ -162,11 +168,21 @@ export function MasteryExamView({
       if (tierFilter !== 'All' && q.tier !== tierFilter) return false;
       const ans = progress.answers[q.id];
       const graded = isQuestionGraded(q);
-      if (statusFilter === 'unanswered') return ans === undefined;
-      if (statusFilter === 'missed') {
-        return graded && ans !== undefined && ans !== q.correctIndex;
+      if (statusFilter === 'unanswered' && ans !== undefined) return false;
+      if (
+        statusFilter === 'missed' &&
+        !(graded && ans !== undefined && ans !== q.correctIndex)
+      ) {
+        return false;
       }
-      return true;
+      if (!qLower) return true;
+      return (
+        q.topic.toLowerCase().includes(qLower) ||
+        q.stem.toLowerCase().includes(qLower) ||
+        q.sourceAnchor.toLowerCase().includes(qLower) ||
+        String(q.number) === qLower ||
+        `q${q.number}` === qLower
+      );
     });
   }, [
     questionsInSet,
@@ -174,6 +190,7 @@ export function MasteryExamView({
     subfieldFilter,
     tierFilter,
     statusFilter,
+    examQuery,
     progress,
   ]);
 
@@ -365,7 +382,9 @@ export function MasteryExamView({
           )}
         </div>
 
-        <p className="question-stem">{q.stem}</p>
+        <p className="question-stem">
+          <RichText text={q.stem} />
+        </p>
 
         <div
           className="options-list"
@@ -401,7 +420,9 @@ export function MasteryExamView({
                 <span className="option-letter">
                   {OPTION_LETTERS[optIdx]}
                 </span>
-                <span className="measure">{optText}</span>
+                <span className="measure">
+                  <RichText text={optText} />
+                </span>
                 {graded && isOptionCorrect && (
                   <CheckCircle2
                     size={17}
@@ -435,12 +456,11 @@ export function MasteryExamView({
               <p
                 className="measure"
                 style={{
-                  fontSize: '0.885rem',
-                  lineHeight: 1.58,
+                  fontSize: 'calc(0.885rem * var(--reading-scale, 1))',
                   color: 'var(--ink-primary)',
                 }}
               >
-                {q.correctExplanation}
+                <RichText text={q.correctExplanation} />
               </p>
               <div
                 style={{
@@ -465,12 +485,11 @@ export function MasteryExamView({
                   <p
                     className="measure"
                     style={{
-                      fontSize: '0.84rem',
-                      lineHeight: 1.54,
+                      fontSize: 'calc(0.84rem * var(--reading-scale, 1))',
                       color: 'var(--ink-primary)',
                     }}
                   >
-                    {q.teachingTakeaway}
+                    <RichText text={q.teachingTakeaway} />
                   </p>
                 </div>
               )}
@@ -523,16 +542,18 @@ export function MasteryExamView({
                           style={{
                             display: 'grid',
                             gap: 5,
-                            fontSize: '0.835rem',
-                            lineHeight: 1.52,
-                            maxWidth: '66ch',
+                            fontSize: 'calc(0.835rem * var(--reading-scale, 1))',
+                            lineHeight: 'var(--reading-leading, 1.54)',
+                            maxWidth: 'var(--reading-measure, 66ch)',
                           }}
                         >
                           <p style={{ color: 'var(--ink-secondary)' }}>
-                            <strong>Why tempting:</strong> {detail.whyTempting}
+                            <strong>Why tempting:</strong>{' '}
+                            <RichText text={detail.whyTempting} />
                           </p>
                           <p style={{ color: 'var(--ink-primary)' }}>
-                            <strong>Refutation:</strong> {detail.refutation}
+                            <strong>Refutation:</strong>{' '}
+                            <RichText text={detail.refutation} />
                           </p>
                         </div>
                       ) : (
@@ -659,6 +680,41 @@ export function MasteryExamView({
               </div>
             )}
           </div>
+        </div>
+
+        {/* Question Bank Search */}
+        <div className="workbench-search-wrap">
+          <Search
+            size={14}
+            strokeWidth={1.8}
+            className="workbench-search-icon"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={examQuery}
+            onChange={(e) => {
+              setExamQuery(e.target.value);
+              setCurrentIdx(0);
+              setLedgerLimit(50);
+            }}
+            placeholder={`Search topics, stems, sources, or Q# inside ${activeSetRange?.label ?? 'set'}...`}
+            aria-label="Search exam questions"
+            className="workbench-search-input"
+          />
+          {examQuery && (
+            <button
+              type="button"
+              className="workbench-search-clear"
+              onClick={() => {
+                setExamQuery('');
+                setCurrentIdx(0);
+              }}
+              aria-label="Clear question search"
+            >
+              <X size={13} strokeWidth={1.8} />
+            </button>
+          )}
         </div>
 
         {/* Exam Set Selector (5 Sets x 50 Qs + All 250) */}

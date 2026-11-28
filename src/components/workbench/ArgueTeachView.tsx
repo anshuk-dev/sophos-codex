@@ -14,6 +14,7 @@ import {
   matchesSubfield,
   resolveSubfieldLabel,
 } from '../../utils/storage';
+import { RichText } from '../RichText';
 
 interface ArgueTeachViewProps {
   suite: PhilosophySuite;
@@ -195,21 +196,22 @@ export function ArgueTeachView({ suite }: ArgueTeachViewProps) {
                   </div>
 
                   <div className="dialectic-split" style={{ marginTop: 8 }}>
-                    <div>
+                    <div className="concept-slot">
                       <div className="field-label">60s Novice Explanation</div>
-                      <p className="field-value" style={{ color: 'var(--ink-primary)' }}>
-                        {script.noviceExplanation}
+                      <p
+                        className="field-value"
+                        style={{ color: 'var(--ink-primary)' }}
+                      >
+                        <RichText text={script.noviceExplanation} />
                       </p>
                     </div>
-                    <div>
-                      <div
-                        className="field-label"
-                        style={{ color: 'var(--accent-primary)' }}
+                    <div className="concept-slot is-playbook">
+                      <div className="field-label">Expert Defense</div>
+                      <p
+                        className="field-value"
+                        style={{ color: 'var(--ink-primary)' }}
                       >
-                        Expert Defense
-                      </div>
-                      <p className="field-value" style={{ color: 'var(--ink-primary)' }}>
-                        {script.expertDefense}
+                        <RichText text={script.expertDefense} />
                       </p>
                     </div>
                   </div>
@@ -225,27 +227,23 @@ export function ArgueTeachView({ suite }: ArgueTeachViewProps) {
                             <span className="socratic-step-num font-mono tabular">
                               {idx + 1}
                             </span>
-                            <span className="measure">{question}</span>
+                            <span className="measure">
+                              <RichText text={question} />
+                            </span>
                           </li>
                         ))}
                       </ol>
                     </div>
 
                     <div className="dialectic-split" style={{ marginTop: 0 }}>
-                      <div>
+                      <div className="concept-slot is-analogy">
                         <div className="field-label">Memorable Analogy</div>
-                        <p className="field-value">{script.memorableAnalogy}</p>
+                        <p className="field-value">
+                          <RichText text={script.memorableAnalogy} />
+                        </p>
                       </div>
-                      <div>
-                        <div
-                          className="field-label"
-                          style={{
-                            color: 'var(--accent-danger)',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 5,
-                          }}
-                        >
+                      <div className="concept-slot is-danger">
+                        <div className="field-label">
                           <AlertTriangle
                             size={12}
                             strokeWidth={1.8}
@@ -254,7 +252,7 @@ export function ArgueTeachView({ suite }: ArgueTeachViewProps) {
                           <span>Audience Trap</span>
                         </div>
                         <p className="field-value">
-                          {script.commonAudienceTrap}
+                          <RichText text={script.commonAudienceTrap} />
                         </p>
                       </div>
                     </div>
@@ -297,26 +295,11 @@ export function ArgueTeachView({ suite }: ArgueTeachViewProps) {
                 <div className="concept-head">
                   <div>
                     <h3 className="concept-title">{arg.title}</h3>
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        alignItems: 'center',
-                        gap: 10,
-                        marginTop: 4,
-                        fontSize: '0.8125rem',
-                        color: 'var(--ink-secondary)',
-                      }}
-                    >
-                      <span style={{ fontWeight: 600 }}>{arg.proponent}</span>
-                      <span
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 5,
-                          color: 'var(--accent-primary)',
-                        }}
-                      >
+                    <div className="source-meta-line">
+                      <span className="source-meta-proponent">
+                        {arg.proponent}
+                      </span>
+                      <span className="source-meta-work">
                         <BookMarked size={13} strokeWidth={1.8} aria-hidden="true" />
                         <span>{arg.sourceWork}</span>
                       </span>
@@ -334,59 +317,54 @@ export function ArgueTeachView({ suite }: ArgueTeachViewProps) {
                   >
                     Thesis
                   </span>
-                  <span className="measure">{arg.conclusion}</span>
+                  <span className="measure">
+                    <RichText text={arg.conclusion} />
+                  </span>
                 </div>
 
                 <div className="concept-meta-grid">
                   {arg.seminarDebateMove && (
-                    <div>
-                      <div
-                        className="field-label"
-                        style={{ color: 'var(--accent-primary)' }}
-                      >
-                        Seminar Debate Move
-                      </div>
+                    <div className="concept-slot is-playbook">
+                      <div className="field-label">Seminar Debate Move</div>
                       <p
                         className="field-value"
                         style={{ color: 'var(--ink-primary)' }}
                       >
-                        {arg.seminarDebateMove}
+                        <RichText text={arg.seminarDebateMove} />
                       </p>
                     </div>
                   )}
 
                   {arg.teachingAnalogy && (
-                    <div>
+                    <div className="concept-slot is-analogy">
                       <div className="field-label">Teaching Analogy</div>
-                      <p className="field-value">{arg.teachingAnalogy}</p>
+                      <p className="field-value">
+                        <RichText text={arg.teachingAnalogy} />
+                      </p>
                     </div>
                   )}
 
                   {arg.steelmanVersion && (
-                    <div>
+                    <div className="concept-slot">
                       <div className="field-label">Steelman Formulation</div>
-                      <p className="field-value">{arg.steelmanVersion}</p>
+                      <p className="field-value">
+                        <RichText text={arg.steelmanVersion} />
+                      </p>
                     </div>
                   )}
 
                   <div className="dialectic-split" style={{ marginTop: 2 }}>
-                    <div>
-                      <div
-                        className="field-label"
-                        style={{ color: 'var(--accent-danger)' }}
-                      >
-                        Classic Objection
-                      </div>
-                      <p className="field-value">{arg.classicObjection}</p>
+                    <div className="concept-slot is-danger">
+                      <div className="field-label">Classic Objection</div>
+                      <p className="field-value">
+                        <RichText text={arg.classicObjection} />
+                      </p>
                     </div>
-                    <div>
-                      <div
-                        className="field-label"
-                        style={{ color: 'var(--accent-valid)' }}
-                      >
-                        Counter-Reply
-                      </div>
-                      <p className="field-value">{arg.counterReply}</p>
+                    <div className="concept-slot is-valid">
+                      <div className="field-label">Counter-Reply</div>
+                      <p className="field-value">
+                        <RichText text={arg.counterReply} />
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -454,45 +432,15 @@ export function ArgueTeachView({ suite }: ArgueTeachViewProps) {
             </p>
           </div>
         ) : (
-          <div className="surface-panel" style={{ padding: 0, overflow: 'hidden' }}>
+          <div className="surface-panel wisdom-ledger">
             {filteredWisdom.map((item, idx) => (
-              <div
-                key={idx}
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '42px minmax(0, 1fr)',
-                  gap: 12,
-                  alignItems: 'baseline',
-                  padding: '13px 20px',
-                  borderBottom:
-                    idx < filteredWisdom.length - 1
-                      ? '1px solid var(--border-hairline)'
-                      : 'none',
-                }}
-              >
-                <span
-                  className="font-mono tabular"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 4,
-                    fontSize: '0.78rem',
-                    fontWeight: 600,
-                    color: 'var(--accent-primary)',
-                  }}
-                >
+              <div key={idx} className="wisdom-row">
+                <span className="font-mono tabular wisdom-index">
                   <Bookmark size={12} strokeWidth={1.8} aria-hidden="true" />
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <p
-                  className="font-serif measure"
-                  style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.55,
-                    color: 'var(--ink-primary)',
-                  }}
-                >
-                  {item}
+                <p className="wisdom-anchor-text">
+                  <RichText text={item} />
                 </p>
               </div>
             ))}

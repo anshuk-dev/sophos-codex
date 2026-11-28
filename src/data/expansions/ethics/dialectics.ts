@@ -411,7 +411,7 @@ export const addedArguments: ArgumentReconstruction[] = [
     sourceWork: 'David Enoch, "Agency, Shmagency: Why Normativity Won’t Come from What Is Constitutive of Action" (Philosophical Review, 2006)',
     premises: [
       'P1 (Constitutivist Strategy): Neo-Kantian constitutivists (Korsgaard, Velleman) claim moral obligations bind unconditionally because adhering to universalizable reflection is constitutive of being an agent rather than merely drifting.',
-      'P2 (The Game Analogy): Suppose rules R are constitutive of activity A (just as moving bishops diagonally is constitutive of chess). Those rules give a player an internal reason to follow R only *given* she has an independent reason to play A rather than a slightly modified game A* ("schmess").',
+      'P2 (The Game Analogy): Suppose rules R are constitutive of activity A (just as moving bishops diagonally is constitutive of chess). Those rules give a player an internal reason to follow R only *given* she has an independent reason to play A rather than a slightly modified game `A*` ("schmess").',
       'P3 (The Gap): Even if full reflective unity defines genuine *agency*, a skeptic can coherently ask: "Why should I be a full agent rather than a *schmagent* (performing bodily behaviors guided by desires without caring about universalizable self-constitution)?"',
     ],
     bridgeRule:

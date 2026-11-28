@@ -201,7 +201,7 @@ const philosophyOfMindSuite: PhilosophySuite = {
       definition:
         'Jaegwon Kim’s challenge showing that non-reductive physicalism struggles to preserve genuine mental causation without violating physical causal closure or positing systematic overdetermination.',
       mechanism:
-        'If physical event P* already has a sufficient physical cause P at t, any distinct irreducible mental property M supervening on P seems causally redundant—pushed into epiphenomenalism unless M reduces to P.',
+        'If physical event `P*` already has a sufficient physical cause P at t, any distinct irreducible mental property M supervening on P seems causally redundant—pushed into epiphenomenalism unless M reduces to P.',
       primarySource: 'Jaegwon Kim, Mind in a Physical World (1998) & Physicalism, or Something Near Enough (2005)',
       recallAnchor: 'Supervenience + physical closure + no overdetermination -> mental causes get excluded unless reduced.',
     },
@@ -359,10 +359,10 @@ const philosophyOfMindSuite: PhilosophySuite = {
       proponent: 'Jaegwon Kim',
       sourceWork: 'Mind in a Physical World (1998), Ch. 2; Physicalism, or Something Near Enough (2005)',
       premises: [
-        '1. Mental-to-physical causation requires that mental property M at t causes physical property P* at t*.',
+        '1. Mental-to-physical causation requires that mental property M at t causes physical property `P*` at `t*`.',
         '2. By Mind-Body Supervenience, M at t has a physical supervenience base P at t.',
-        '3. By Causal Closure of the Physical, P at t is already a sufficient physical cause of P* at t*.',
-        '4. By Causal Exclusion, no single effect P* has two distinct sufficient causes at t (ruling out systematic causal overdetermination).',
+        '3. By Causal Closure of the Physical, P at t is already a sufficient physical cause of `P*` at `t*`.',
+        '4. By Causal Exclusion, no single effect `P*` has two distinct sufficient causes at t (ruling out systematic causal overdetermination).',
       ],
       conclusion:
         'Therefore, either M = P (reductive physicalism) or M is causally excluded by P and collapses into epiphenomenalism.',
@@ -1389,11 +1389,11 @@ const philosophyOfMindSuite: PhilosophySuite = {
       tier: 'Advanced',
       topic: 'Mental Causation: Kim’s Exclusion Dilemma',
       sourceAnchor: 'Jaegwon Kim, Mind in a Physical World (1998), Ch. 2',
-      stem: 'In Kim’s Supervenience/Exclusion Argument, why can a non-reductive physicalist NOT escape epiphenomenalism merely by saying "mental state M causes physical state P* via M’s physical base P"?',
+      stem: 'In Kim’s Supervenience/Exclusion Argument, why can a non-reductive physicalist NOT escape epiphenomenalism merely by saying "mental state M causes physical state `P*` via M’s physical base P"?',
       options: [
-        'Because if P already suffices to cause P* by physical closure, M’s apparent causal role either reduces to P’s (collapsing non-reductive physicalism) or duplicates P’s work as illegitimate systematic overdetermination',
-        'Because P is incapable of causing P*',
-        'Because P* has no physical properties',
+        'Because if P already suffices to cause `P*` by physical closure, M’s apparent causal role either reduces to P’s (collapsing non-reductive physicalism) or duplicates P’s work as illegitimate systematic overdetermination',
+        'Because P is incapable of causing `P*`',
+        'Because `P*` has no physical properties',
         'Because supervenience forbids physical events from having causes',
       ],
       correctIndex: 0,
@@ -1402,18 +1402,18 @@ const philosophyOfMindSuite: PhilosophySuite = {
       distractorAnalysis: {
         1: {
           trapName: 'Closure Denial Error',
-          whyTempting: 'If P couldn’t cause P*, M would be needed.',
-          refutation: 'Physical causal closure guarantees P is causally sufficient for P*.',
+          whyTempting: 'If P couldn’t cause `P*`, M would be needed.',
+          refutation: 'Physical causal closure guarantees P is causally sufficient for `P*`.',
         },
         2: {
           trapName: 'Category Reversal',
-          whyTempting: 'M* is mental.',
-          refutation: 'By supervenience, M* requires physical realization base P*, which is physical.',
+          whyTempting: '`M*` is mental.',
+          refutation: 'By supervenience, `M*` requires physical realization base `P*`, which is physical.',
         },
         3: {
           trapName: 'Supervenience Misdefinition',
           whyTempting: 'Supervenience involves dependence.',
-          refutation: 'Supervenience is synchronically vertical (M on P), placing no ban on horizontal physical causation (P -> P*).',
+          refutation: 'Supervenience is synchronically vertical (M on P), placing no ban on horizontal physical causation (`P → P*`).',
         },
       },
     },
@@ -1432,7 +1432,7 @@ const philosophyOfMindSuite: PhilosophySuite = {
       ],
       correctIndex: 2,
       correctExplanation:
-        'Weak supervenience (□ ∀x∀y (P-indiscernible in w -> M-indiscernible in w)) does not stop a physically identical twin in another world w* from having totally different mental states (or none—zombies!). Strong supervenience binds M-properties to P-bases across possible worlds (□∀x∀F∈M (Fx -> ∃G∈P (Gx ∧ □∀y(Gy -> Fy)))).',
+        'Weak supervenience (□ ∀x∀y (P-indiscernible in w -> M-indiscernible in w)) does not stop a physically identical twin in another world `w*` from having totally different mental states (or none—zombies!). Strong supervenience binds M-properties to P-bases across possible worlds (□∀x∀F∈M (Fx -> ∃G∈P (Gx ∧ □∀y(Gy -> Fy)))).',
       distractorAnalysis: {
         0: {
           trapName: 'Domain Misattribution',

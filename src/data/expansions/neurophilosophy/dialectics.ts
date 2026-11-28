@@ -430,8 +430,8 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'Jerry A. Fodor',
     sourceWork: '"Special Sciences (Or: The Disunity of Science as a Working Hypothesis)" (Synthese, 1974)',
     premises: [
-      'Classical Nagelian reduction requires bridge laws mapping every natural-kind predicate $S$ of psychology onto a genuine natural-kind predicate $P$ of neurobiology or physics.',
-      'Psychological and cognitive kinds (such as pain, memory retrieval, or monetary exchange) are multiply realized across structurally diverse neural, evolutionary, or artificial substrates ($P_1 \\lor P_2 \\lor \\dots \\lor P_n$).',
+      'Classical Nagelian reduction requires bridge laws mapping every natural-kind predicate `S` of psychology onto a genuine natural-kind predicate `P` of neurobiology or physics.',
+      'Psychological and cognitive kinds (such as pain, memory retrieval, or monetary exchange) are multiply realized across structurally diverse neural, evolutionary, or artificial substrates (`P₁ ∨ P₂ ∨ … ∨ Pₙ`).',
       'An open-ended disjunction of physically heterogeneous mechanisms does not appear as a unified, projectible natural kind in any basic neurobiological or physical law.',
     ],
     bridgeRule: 'Bridge laws must connect law-governed natural kinds on both sides, not arbitrary syntactic disjunctions.',
@@ -440,7 +440,7 @@ export const addedArguments: ArgumentReconstruction[] = [
     steelmanVersion:
       'Even if every concrete psychological episode is physically realized, macro-functional generalizations capture counterfactual invariance across diverse brains and machines that fine-grained molecular laws fracture apart.',
     classicObjection:
-      'Jaegwon Kim (1992) objects via the Causal Inheritance Principle that if $P_1$ and $P_2$ share no unified physical causal powers, their disjunction cannot be a unified causal kind—forcing species-specific local reductions.',
+      'Jaegwon Kim (1992) objects via the Causal Inheritance Principle that if `P₁` and `P₂` share no unified physical causal powers, their disjunction cannot be a unified causal kind—forcing species-specific local reductions.',
     counterReply:
       'Fodorians and interventionist mechanists reply that cross-substrate regularities still support genuine counterfactual difference-making explanations at functional levels, and Bechtel notes evolutionary homology actually restricts wild variation.',
     seminarDebateMove:
@@ -456,12 +456,12 @@ export const addedArguments: ArgumentReconstruction[] = [
     sourceWork: '"Multiple Realization and the Metaphysics of Reduction" (1992); Mind in a Physical World (1998)',
     premises: [
       'Physical causal closure holds: every physical effect has a sufficient physical cause at its own micro-physical level.',
-      'Causal Inheritance Principle: any higher-level mental state instantiated on an occasion inherits the exact causal powers of its specific physical realizer $P_i$ on that occasion.',
+      'Causal Inheritance Principle: any higher-level mental state instantiated on an occasion inherits the exact causal powers of its specific physical realizer `Pᵢ` on that occasion.',
       'Absent systematic causal overdetermination, a multiply realized global mental kind cannot exert causal work independent of its heterogeneous physical realizers.',
     ],
     bridgeRule: 'Scientific natural kinds are individuated by homogeneous causal powers.',
     conclusion:
-      'Therefore, multiply realized psychological kinds fracture into structure-specific or species-specific local kinds ($M_{\\text{human}}$, $M_{\\text{octopus}}$) that reduce locally to their dedicated neural mechanisms.',
+      'Therefore, multiply realized psychological kinds fracture into structure-specific or species-specific local kinds (`M_human`, `M_octopus`) that reduce locally to their dedicated neural mechanisms.',
     steelmanVersion:
       'Preserving genuine mental causation in a causally closed physical brain demands tying causal efficacy directly to conserved physical mechanisms, yielding robust species-relative psychoneural identities.',
     classicObjection:
@@ -469,7 +469,7 @@ export const addedArguments: ArgumentReconstruction[] = [
     counterReply:
       'Kim concedes constitution links wholes and parts, yet insists that once parts explain physical transitions completely, retaining a single unified cross-species causal property above heterogeneous realizers adds metaphysical redundancy.',
     seminarDebateMove:
-      'Draw Kim’s exclusion triangle ($M \\to M^*$, $P \\to P^*$) and ask whether the non-reductive physicalist accepts systematic overdetermination or epiphenomenalism.',
+      'Draw Kim’s exclusion triangle (`M → M*`, `P → P*`) and ask whether the non-reductive physicalist accepts systematic overdetermination or epiphenomenalism.',
     teachingAnalogy:
       'Just as "jade" turned out to be two distinct minerals (nephrite and jadeite) rather than one chemical natural kind, cross-phyla "memory" may split into locally reducible biological implementations.',
   },
@@ -480,8 +480,8 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'Russell A. Poldrack',
     sourceWork: '"Can Cognitive Processes Be Inferred from Neuroimaging Data?" (Trends in Cognitive Sciences, 2006)',
     premises: [
-      'A standard fMRI experiment tests forward inference: observing conditional activation $P(\\text{Activation}_R \\mid \\text{State}_M)$ when participants perform a known task manipulating $M$.',
-      'By Bayes’ theorem, inferring back to the mental state $P(\\text{State}_M \\mid \\text{Activation}_R)$ equals $\\frac{P(\\text{Activation}_R \\mid \\text{State}_M) \\cdot P(\\text{State}_M)}{P(\\text{Activation}_R)}$, where $P(\\text{Activation}_R)$ aggregates activation across all possible alternative cognitive states.',
+      'A standard fMRI experiment tests forward inference: observing conditional activation `P(Activation_R | State_M)` when participants perform a known task manipulating `M`.',
+      'By Bayes’ theorem, inferring back to the mental state `P(State_M | Activation_R)` equals `(P(Activation_R | State_M) · P(State_M))/(P(Activation_R))`, where `P(Activation_R)` aggregates activation across all possible alternative cognitive states.',
       'Empirical meta-analyses show prominent brain areas (anterior insula, dorsal ACC, amygdala, Broca’s area) activate across dozens of heterogeneous cognitive, affective, and linguistic paradigms.',
     ],
     bridgeRule: 'Diagnostic evidentiary strength scales inversely with a region’s base-rate non-selectivity.',
@@ -494,9 +494,9 @@ export const addedArguments: ArgumentReconstruction[] = [
     counterReply:
       'Poldrack welcomes multivariate and meta-analytic decoders—provided researchers test out-of-sample specificity against plausible alternative cognitive constructs rather than assuming one-to-one mapping.',
     seminarDebateMove:
-      'Whenever an opponent claims "area X lit up, proving subjects felt regret/trust/fear," ask immediately: "What is $P(\\text{Area X active} \\mid \\text{Not that state})$ across other tasks?"',
+      'Whenever an opponent claims "area X lit up, proving subjects felt regret/trust/fear," ask immediately: "What is `P(Area X active | Not that state)` across other tasks?"',
     teachingAnalogy:
-      'Seeing a wet lawn does not prove a thunderstorm occurred when automated sprinklers turn on every morning—high forward likelihood ($P(\\text{wet} \\mid \\text{rain})$) does not yield high reverse certainty.',
+      'Seeing a wet lawn does not prove a thunderstorm occurred when automated sprinklers turn on every morning—high forward likelihood (`P(wet | rain)`) does not yield high reverse certainty.',
   },
   {
     id: 'neuro-arg-neural-reuse',
@@ -668,7 +668,7 @@ export const addedProtocols: OperationalProtocol[] = [
       {
         phase: '2. Forward vs. Reverse Inference Check',
         operation:
-          'Separate demonstrated task-to-brain correlation $P(\\text{Act}_R \\mid \\text{Task}_M)$ from unverified brain-to-mind leaps $P(\\text{State}_M \\mid \\text{Act}_R)$.',
+          'Separate demonstrated task-to-brain correlation `P(Act_R | Task_M)` from unverified brain-to-mind leaps `P(State_M | Act_R)`.',
         edgeCaseFailure:
           'Claiming amygdala or insula activation proves specific fear or love despite low regional selectivity across salience, pain, and novelty.',
       },
@@ -698,7 +698,7 @@ export const addedProtocols: OperationalProtocol[] = [
       scenario:
         'A commercial neuromarketing report scans 20 volunteers viewing smartphone ads, sees significant BOLD increases in the anterior insula and ventral striatum, and concludes "viewers subconsciously love the brand with 100% neural certainty."',
       diagnosis:
-        'Applying the audit catches three blunders: (1) Reverse inference—the anterior insula fires strongly for physical disgust, pain, cognitive uncertainty, and brand arousal alike, so without selectivity weighting it cannot isolate "love"; (2) BOLD reflects local synaptic input/LFP rather than unambiguous positive valuation spikes; and (3) Group-averaged statistical significance ($p < 0.05$) does not yield single-subject diagnostic certainty.',
+        'Applying the audit catches three blunders: (1) Reverse inference—the anterior insula fires strongly for physical disgust, pain, cognitive uncertainty, and brand arousal alike, so without selectivity weighting it cannot isolate "love"; (2) BOLD reflects local synaptic input/LFP rather than unambiguous positive valuation spikes; and (3) Group-averaged statistical significance (`p < 0.05`) does not yield single-subject diagnostic certainty.',
     },
     applyInDebateOrTeaching:
       'Hand students any pop-science brain-scan headline and make them score it through Phases 1–4 before believing a single adjective in the title.',
@@ -720,7 +720,7 @@ export const addedProtocols: OperationalProtocol[] = [
       {
         phase: '2. Analog Image Construction Check',
         operation:
-          'Test whether neurobiology builds an equipotent model $T_R^*$ capturing approximate behavioral dynamics (New Wave reduction) rather than deducing unrevised folk generalizations.',
+          'Test whether neurobiology builds an equipotent model `T_R*` capturing approximate behavioral dynamics (New Wave reduction) rather than deducing unrevised folk generalizations.',
         edgeCaseFailure:
           'Rejecting all reduction because folk concepts are slightly distorted when revised into neurocomputational constructs.',
       },
@@ -917,7 +917,7 @@ export const addedWisdom: string[] = [
   'Eliminativism and type-identity theory are rivals, not allies: identity saves beliefs by equating them with neural states; eliminativism discards beliefs like phlogiston.',
   'Paul Churchland treats folk psychology as a testable empirical theory; Bennett & Hacker treat it as person-level conceptual grammar beyond empirical refutation.',
   'Dennett’s Intentional Stance rescues beliefs not inside microscopic cortical boxes, but as information-compressing "real patterns" across whole-agent behavior.',
-  'New Wave reductionism swaps rigid Nagelian bridge laws for an analog image $T_R^*$ inside neurobiology, spanning smooth retention to partial replacement.',
+  'New Wave reductionism swaps rigid Nagelian bridge laws for an analog image `T_R*` inside neurobiology, spanning smooth retention to partial replacement.',
   'Bickle’s "intervene molecularly and track behaviorally" shows molecular causal power, yet Craver proves circuit organization is still required to understand *what* the behavior tests.',
   'Mutual manipulability separates constitutive components from mere life-support background factors: causal relevance must work bottom-up and top-down.',
   'Craver & Bechtel’s rule on downward causation: no spooky vertical arrows—macro contexts alter micro molecules strictly via intra-level physics linked by constitution.',
@@ -962,7 +962,7 @@ export const teachingScripts: TeachingScript[] = [
     noviceExplanation:
       'Should neuroscience explain memory strictly at the level of single molecules, or across whole brain networks? John Bickle champions "ruthless reductionism": knock out one molecular switch like CREB in mice, measure maze forgetting, and skip intermediate cognitive psychology altogether. Carl Craver replies with "mosaic unity": molecules alone can’t tell you what a maze tests without knowing how hippocampal cell circuits navigate space and how behavioral controls isolate memory from poor eyesight or tired swimming.',
     expertDefense:
-      'Classical Nagelian deduction collapsed under Fodor’s multiple-realizability objection because disjunctive physical realizers fail to form homogeneous lower-level natural kinds. While Hooker and Bickle’s New Wave model replaces bridge laws with equipotent analog images ($T_R^*$) and Kim splits kinds into species-specific local reductions, Craver and Machamer-Darden-Craver reframe explanation around organized entities and activities verified by mutual manipulability—and Craver & Bechtel (2007) dissolve downward-causation puzzles by confining causal arrows within levels while tying scales together via synchronous part-whole constitution.',
+      'Classical Nagelian deduction collapsed under Fodor’s multiple-realizability objection because disjunctive physical realizers fail to form homogeneous lower-level natural kinds. While Hooker and Bickle’s New Wave model replaces bridge laws with equipotent analog images (`T_R*`) and Kim splits kinds into species-specific local reductions, Craver and Machamer-Darden-Craver reframe explanation around organized entities and activities verified by mutual manipulability—and Craver & Bechtel (2007) dissolve downward-causation puzzles by confining causal arrows within levels while tying scales together via synchronous part-whole constitution.',
     socraticSequence: [
       'Suppose knocking out a mouse’s CREB gene ruins its escape score in a water maze—how do we know we broke spatial *memory* rather than vision or swimming endurance?',
       'If blood oxygen is necessary for every hippocampal memory task, why doesn’t oxygen count as a constitutive cognitive mechanism like NMDA receptors?',

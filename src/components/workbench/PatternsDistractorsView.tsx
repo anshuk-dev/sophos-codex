@@ -14,6 +14,7 @@ import {
   matchesSubfield,
   resolveSubfieldLabel,
 } from '../../utils/storage';
+import { RichText } from '../RichText';
 
 interface PatternsDistractorsViewProps {
   suite: PhilosophySuite;
@@ -264,23 +265,14 @@ export function PatternsDistractorsView({
               return (
                 <article key={idx} className="surface-panel">
                   <div className="concept-head" style={{ marginBottom: 8 }}>
-                    <h3
-                      style={{
-                        fontFamily: 'var(--font-serif)',
-                        fontSize: '1.12rem',
-                        fontWeight: 600,
-                        color: 'var(--ink-primary)',
-                      }}
-                    >
-                      {pat.name}
-                    </h3>
+                    <h3 className="pattern-title">{pat.name}</h3>
                     {subfieldName && (
                       <span className="ledger-pill">{subfieldName}</span>
                     )}
                   </div>
 
                   <p className="field-value" style={{ color: 'var(--ink-primary)' }}>
-                    {pat.mechanics}
+                    <RichText text={pat.mechanics} />
                   </p>
 
                   {(pat.canonicalExamples?.length ||
@@ -290,32 +282,36 @@ export function PatternsDistractorsView({
                     <div className="concept-meta-grid" style={{ marginTop: 12 }}>
                       {pat.canonicalExamples &&
                         pat.canonicalExamples.length > 0 && (
-                          <div>
+                          <div className="concept-slot">
                             <div className="field-label">Canonical Examples</div>
                             <ul className="compact-bullet-list">
                               {pat.canonicalExamples.map((ex, i) => (
-                                <li key={i}>{ex}</li>
+                                <li key={i}>
+                                  <RichText text={ex} />
+                                </li>
                               ))}
                             </ul>
                           </div>
                         )}
 
                       {pat.recognitionCue && (
-                        <div>
+                        <div className="concept-slot is-analogy">
                           <div className="field-label">Recognition Cue</div>
-                          <p className="field-value">{pat.recognitionCue}</p>
+                          <p className="field-value">
+                            <RichText text={pat.recognitionCue} />
+                          </p>
                         </div>
                       )}
 
                       {pat.teachingHook && (
-                        <div>
-                          <div
-                            className="field-label"
-                            style={{ color: 'var(--accent-primary)' }}
+                        <div className="concept-slot is-playbook">
+                          <div className="field-label">Teaching Hook</div>
+                          <p
+                            className="field-value"
+                            style={{ color: 'var(--ink-primary)' }}
                           >
-                            Teaching Hook
-                          </div>
-                          <p className="field-value">{pat.teachingHook}</p>
+                            <RichText text={pat.teachingHook} />
+                          </p>
                         </div>
                       )}
 
@@ -387,25 +383,8 @@ export function PatternsDistractorsView({
                 className="cross-link-btn"
                 onClick={() => onJumpToSuite(conn.targetSuiteId)}
               >
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: 12,
-                    marginBottom: 6,
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-serif)',
-                      fontSize: '1.12rem',
-                      fontWeight: 600,
-                      color: 'var(--accent-primary)',
-                    }}
-                  >
-                    {conn.targetSuiteTitle}
-                  </span>
+                <div className="bridge-head">
+                  <span className="bridge-title">{conn.targetSuiteTitle}</span>
                   <span
                     className="ledger-pill is-accent"
                     style={{ flexShrink: 0 }}
@@ -415,35 +394,32 @@ export function PatternsDistractorsView({
                   </span>
                 </div>
 
-                <div
-                  style={{
-                    fontSize: '0.84rem',
-                    fontWeight: 600,
-                    color: 'var(--ink-primary)',
-                    marginBottom: 4,
-                  }}
-                >
-                  Bridge concept: {conn.bridgeConcept}
+                <div className="bridge-concept-line">
+                  Bridge concept: <RichText text={conn.bridgeConcept} />
                 </div>
-                <p className="field-value">{conn.structuralParallel}</p>
+                <p className="field-value">
+                  <RichText text={conn.structuralParallel} />
+                </p>
 
                 {(conn.keyContrast || conn.teachingBridge) && (
                   <div className="dialectic-split" style={{ marginTop: 10 }}>
                     {conn.keyContrast && (
-                      <div>
+                      <div className="concept-slot">
                         <div className="field-label">Key Contrast</div>
-                        <p className="field-value">{conn.keyContrast}</p>
+                        <p className="field-value">
+                          <RichText text={conn.keyContrast} />
+                        </p>
                       </div>
                     )}
                     {conn.teachingBridge && (
-                      <div>
-                        <div
-                          className="field-label"
-                          style={{ color: 'var(--accent-primary)' }}
+                      <div className="concept-slot is-playbook">
+                        <div className="field-label">Teaching Bridge</div>
+                        <p
+                          className="field-value"
+                          style={{ color: 'var(--ink-primary)' }}
                         >
-                          Teaching Bridge
-                        </div>
-                        <p className="field-value">{conn.teachingBridge}</p>
+                          <RichText text={conn.teachingBridge} />
+                        </p>
                       </div>
                     )}
                   </div>
@@ -508,30 +484,22 @@ export function PatternsDistractorsView({
                   </div>
 
                   <div className="dialectic-split" style={{ marginTop: 10 }}>
-                    <div>
-                      <div
-                        className="field-label"
-                        style={{ color: 'var(--accent-danger)' }}
-                      >
+                    <div className="concept-slot is-danger">
+                      <div className="field-label">
                         Why Smart Learners Fall For It
                       </div>
                       <p className="field-value">
-                        {trap.whySmartLearnersFallForIt}
+                        <RichText text={trap.whySmartLearnersFallForIt} />
                       </p>
                     </div>
 
-                    <div>
-                      <div
-                        className="field-label"
-                        style={{ color: 'var(--accent-valid)' }}
-                      >
-                        Exact Distinction
-                      </div>
+                    <div className="concept-slot is-valid">
+                      <div className="field-label">Exact Distinction</div>
                       <p
                         className="field-value"
                         style={{ color: 'var(--ink-primary)' }}
                       >
-                        {trap.exactDistinction}
+                        <RichText text={trap.exactDistinction} />
                       </p>
                     </div>
                   </div>
@@ -541,12 +509,12 @@ export function PatternsDistractorsView({
                     trap.argueToExposeIt) && (
                     <div className="concept-meta-grid" style={{ marginTop: 12 }}>
                       {trap.primarySourceDisproof && (
-                        <div>
+                        <div className="concept-slot">
                           <div className="field-label">
                             Primary-Source Disproof
                           </div>
                           <p className="field-value">
-                            {trap.primarySourceDisproof}
+                            <RichText text={trap.primarySourceDisproof} />
                           </p>
                         </div>
                       )}
@@ -554,25 +522,25 @@ export function PatternsDistractorsView({
                       {(trap.quickDiagnosticTest || trap.argueToExposeIt) && (
                         <div className="dialectic-split" style={{ marginTop: 0 }}>
                           {trap.quickDiagnosticTest && (
-                            <div>
+                            <div className="concept-slot is-analogy">
                               <div className="field-label">
                                 Quick Diagnostic Test
                               </div>
                               <p className="field-value">
-                                {trap.quickDiagnosticTest}
+                                <RichText text={trap.quickDiagnosticTest} />
                               </p>
                             </div>
                           )}
                           {trap.argueToExposeIt && (
-                            <div>
-                              <div
-                                className="field-label"
-                                style={{ color: 'var(--accent-primary)' }}
-                              >
+                            <div className="concept-slot is-playbook">
+                              <div className="field-label">
                                 Argue to Expose It
                               </div>
-                              <p className="field-value">
-                                {trap.argueToExposeIt}
+                              <p
+                                className="field-value"
+                                style={{ color: 'var(--ink-primary)' }}
+                              >
+                                <RichText text={trap.argueToExposeIt} />
                               </p>
                             </div>
                           )}

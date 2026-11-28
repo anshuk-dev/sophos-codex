@@ -6,17 +6,24 @@ import type {
   PhilosophySuite,
 } from './types/philosophy';
 import {
+  READING_FONT_VALUES,
+  READING_LEADING_VALUES,
+  READING_MEASURE_VALUES,
+  READING_SIZE_VALUES,
   computeSuiteSummary,
   getSuiteProgress,
   loadActiveSuiteId,
   loadProgressMap,
   loadTheme,
+  loadTypography,
   saveActiveSuiteId,
   saveProgressMap,
   saveTheme,
+  saveTypography,
   type ExamMode,
   type ProgressMap,
   type ThemeId,
+  type TypographySettings,
   type WorkspaceTab,
 } from './utils/storage';
 import { SuiteRail } from './components/SuiteRail';
@@ -38,6 +45,9 @@ export function App() {
   const validIds = useMemo(() => SUITE_CATALOG.map((s) => s.id), []);
 
   const [theme, setTheme] = useState<ThemeId>(() => loadTheme());
+  const [typography, setTypography] = useState<TypographySettings>(() =>
+    loadTypography(),
+  );
   const [activeSuiteId, setActiveSuiteId] = useState<string>(() =>
     loadActiveSuiteId(validIds),
   );
@@ -76,6 +86,26 @@ export function App() {
     document.documentElement.setAttribute('data-theme', theme);
     saveTheme(theme);
   }, [theme]);
+
+  // Apply reading typography CSS tokens to root html element
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty('--reading-font', READING_FONT_VALUES[typography.font]);
+    root.style.setProperty('--reading-scale', READING_SIZE_VALUES[typography.size]);
+    root.style.setProperty(
+      '--reading-leading',
+      READING_LEADING_VALUES[typography.leading],
+    );
+    root.style.setProperty(
+      '--reading-measure',
+      READING_MEASURE_VALUES[typography.measure],
+    );
+    root.setAttribute('data-typo-font', typography.font);
+    root.setAttribute('data-typo-size', typography.size);
+    root.setAttribute('data-typo-leading', typography.leading);
+    root.setAttribute('data-typo-measure', typography.measure);
+    saveTypography(typography);
+  }, [typography]);
 
   // Persist progress map to localStorage
   useEffect(() => {
@@ -329,6 +359,8 @@ export function App() {
           questionTotal={activeSuite?.questions.length ?? activeMeta.questionCount}
           activeTab={activeTab}
           answeredCount={activeSummary.answeredCount}
+          typography={typography}
+          onChangeTypography={setTypography}
           onSelectTab={setActiveTab}
           onOpenSuiteRail={() => setSuiteDrawerOpen(true)}
           onOpenScholiaRail={() => setScholiaDrawerOpen(true)}

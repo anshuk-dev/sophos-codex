@@ -1526,23 +1526,23 @@ export const questions1: ExamQuestion[] = [
     subfield: 'Environmental & Climate Ethics',
     topic: 'Climate Economics & Pure Time Discounting',
     sourceAnchor: 'John Broome, Climate Matters (2012), Ch. 8; Nicholas Stern (2007); William Nordhaus (2008)',
-    stem: 'In climate-justice debates over the Ramsey social discount rate ($r = \\delta + \\eta g$), why do John Broome and Nicholas Stern insist $\\delta$ (pure time preference) must sit near zero, against William Nordhaus’s higher market-calibrated rates?',
+    stem: 'In climate-justice debates over the Ramsey social discount rate (`r = δ + η g`), why do John Broome and Nicholas Stern insist `δ` (pure time preference) must sit near zero, against William Nordhaus’s higher market-calibrated rates?',
     options: [
       'Because Stern and Broome claim future generations will inevitably be poorer than 19th-century peasants',
       'Because Broome holds market interest rates legally bind the United Nations Security Council',
-      'Because while $\\eta g$ ethically reflects diminishing marginal utility of extra *commodities* if future descendants are richer, a high $\\delta$ discounts future people’s *well-being itself* solely because they live later—violating moral impartiality across time',
-      'Because economic growth models mathematically forbid setting $\\eta g$ above zero',
+      'Because while `η g` ethically reflects diminishing marginal utility of extra *commodities* if future descendants are richer, a high `δ` discounts future people’s *well-being itself* solely because they live later—violating moral impartiality across time',
+      'Because economic growth models mathematically forbid setting `η g` above zero',
     ],
     correctIndex: 2,
     correctExplanation:
-      'Broome and Stern distinguish *commodity* discounting (an extra $100 buys less additional happiness for a richer grandchild—captured by $\\eta g$) from *well-being* discounting ($\\delta$). Treating a child’s blindness or death in 2120 as intrinsically worth far less than the same suffering today merely because of calendar distance is temporal bias, not impartiality.',
+      'Broome and Stern distinguish *commodity* discounting (an extra $100 buys less additional happiness for a richer grandchild—captured by `η g`) from *well-being* discounting (`δ`). Treating a child’s blindness or death in 2120 as intrinsically worth far less than the same suffering today merely because of calendar distance is temporal bias, not impartiality.',
     teachingTakeaway:
-      'Never confuse $\\eta g$ (richer future people get less boost per extra dollar) with $\\delta$ (biasing against future people’s well-being for living later).',
+      'Never confuse `η g` (richer future people get less boost per extra dollar) with `δ` (biasing against future people’s well-being for living later).',
     distractorAnalysis: {
       0: {
         trapName: 'Growth Assumption Reversal',
         whyTempting: 'Climate disasters threaten future growth.',
-        refutation: 'Stern actually assumes substantial baseline positive economic growth ($g > 0$); his dispute with Nordhaus centers specifically on pure time preference ($\\delta$).',
+        refutation: 'Stern actually assumes substantial baseline positive economic growth (`g > 0`); his dispute with Nordhaus centers specifically on pure time preference (`δ`).',
       },
       1: {
         trapName: 'Legal-Authority Fabrication',
@@ -1552,7 +1552,7 @@ export const questions1: ExamQuestion[] = [
       3: {
         trapName: 'Formula Confusion',
         whyTempting: 'Ramsey equations can confuse readers.',
-        refutation: 'Both Stern and Nordhaus keep $\\eta g > 0$ under positive growth; the ethical flashpoint is pure time preference $\\delta$.',
+        refutation: 'Both Stern and Nordhaus keep `η g > 0` under positive growth; the ethical flashpoint is pure time preference `δ`.',
       },
     },
   },

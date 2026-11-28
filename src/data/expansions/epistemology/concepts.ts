@@ -902,7 +902,7 @@ export const addedConcepts: CoreConcept[] = [
     intuitiveAnalogy:
       'Measuring an archer’s arrow distance from the bullseye across every possible wind scenario rather than tracking money lost to gamblers—any off-axiom credence sits strictly farther from truth in *all* possible worlds than a coherent neighbor.',
     mechanism:
-      'Let indicator v(A) = 1 if A is true and 0 if false. Under the Brier Score (quadratic penalty (v(A) − c(A))^2), Joyce (1998) proves that if credence function c violates Kolmogorov axioms, there exists a coherent probabilistic credence function c* whose total inaccuracy is *strictly lower* than c’s in EVERY possible truth-assignment! Richard Pettigrew generalizes this accuracy-dominance framework to Conditionalization, the Principal Principle, and Peer Disagreement.',
+      'Let indicator v(A) = 1 if A is true and 0 if false. Under the Brier Score (quadratic penalty (v(A) − c(A))^2), Joyce (1998) proves that if credence function c violates Kolmogorov axioms, there exists a coherent probabilistic credence function `c*` whose total inaccuracy is *strictly lower* than c’s in EVERY possible truth-assignment! Richard Pettigrew generalizes this accuracy-dominance framework to Conditionalization, the Principal Principle, and Peer Disagreement.',
     nuanceAndEdgeCases:
       'Vital constraint: the scoring rule MUST be *strictly proper* (meaning expected inaccuracy relative to credence p is uniquely minimized at p itself). Improper scoring rules like absolute linear error |v − c| incentivize dishonest extreme hedging (reporting 0 or 1 rather than 0.6)!',
     argueAndTeachPlaybook:

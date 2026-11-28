@@ -1002,7 +1002,7 @@ export const questionsPart2: ExamQuestion[] = [
       },
       3: {
         trapName: 'Branching-Time Misattribution',
-        whyTempting: 'CTL/CTL* runs on branching time.',
+        whyTempting: '`CTL`/`CTL*` runs on branching time.',
         refutation: 'Kamp’s theorem is famously a **linear-order** theorem (over Dedekind-complete linear flows; branching `CTL*` actually exceeds unary/linear `{S, U}` unless path quantifiers are added).',
       },
     },

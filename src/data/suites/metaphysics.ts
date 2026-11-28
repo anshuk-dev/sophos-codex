@@ -1690,7 +1690,7 @@ const metaphysics: PhilosophySuite = {
       sourceAnchor: 'Jaegwon Kim, Mind in a Physical World (1998) & Physicalism, or Something Near Enough (2005)',
       stem: 'Why does Jaegwon Kim’s Causal Exclusion Argument pose a metaphysical dilemma for non-reductive physicalists?',
       options: [
-        'Given the causal closure of the physical domain and the ban on systematic causal overdetermination, if every physical effect already has a sufficient physical cause P*, a non-identical supervening mental (or macro) property M cannot do independent causal work without being reduced to P',
+        'Given the causal closure of the physical domain and the ban on systematic causal overdetermination, if every physical effect already has a sufficient physical cause `P*`, a non-identical supervening mental (or macro) property M cannot do independent causal work without being reduced to P',
         'Because physical properties have no causal powers at all according to quantum mechanics',
         'Because dualism solves mental causation effortlessly via pineal gland interaction',
         'Because epiphenomenalism guarantees that mental states cause bodily movements directly',

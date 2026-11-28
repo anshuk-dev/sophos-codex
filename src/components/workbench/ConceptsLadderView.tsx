@@ -1,18 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  AlertCircle,
   AlertTriangle,
   ArrowRight,
   ArrowUpRight,
   BookMarked,
+  Bookmark,
   CheckCircle2,
   ChevronDown,
   Compass,
+  Cpu,
+  GraduationCap,
+  Lightbulb,
   Link2,
   Search,
   X,
   XCircle,
 } from 'lucide-react';
 import { SUITE_CATALOG } from '../../data/registry';
+import { RichText } from '../RichText';
 import type {
   CoreConcept,
   DifficultyTier,
@@ -229,10 +235,15 @@ export function ConceptsLadderView({
               </div>
 
               <div className="ladder-body">
-                <div className="ladder-focus">{stage.focus}</div>
-                <p className="ladder-competency">{stage.competency}</p>
+                <div className="ladder-focus">
+                  <RichText text={stage.focus} />
+                </div>
+                <p className="ladder-competency">
+                  <RichText text={stage.competency} />
+                </p>
                 <p className="ladder-check">
-                  <strong>Diagnostic:</strong> {stage.diagnosticCheck}
+                  <strong>Diagnostic:</strong>{' '}
+                  <RichText text={stage.diagnosticCheck} />
                 </p>
               </div>
             </div>
@@ -275,7 +286,9 @@ export function ConceptsLadderView({
               </div>
             </div>
 
-            <p className="specimen-stem">{specimenQuestion.stem}</p>
+            <p className="specimen-stem">
+              <RichText text={specimenQuestion.stem} />
+            </p>
 
             <div
               className="specimen-options"
@@ -305,7 +318,9 @@ export function ConceptsLadderView({
                     <span className="option-letter">
                       {OPTION_LETTERS[idx]}
                     </span>
-                    <span>{opt}</span>
+                    <span>
+                      <RichText text={opt} />
+                    </span>
                     {revealed && isCorrect && (
                       <CheckCircle2
                         size={15}
@@ -335,7 +350,7 @@ export function ConceptsLadderView({
                       ? 'Correct — '
                       : `Answer (${OPTION_LETTERS[specimenQuestion.correctIndex]}) — `}
                   </strong>
-                  {specimenQuestion.correctExplanation}{' '}
+                  <RichText text={specimenQuestion.correctExplanation} />{' '}
                   <span style={{ color: 'var(--ink-muted)' }}>
                     [{specimenQuestion.sourceAnchor}]
                   </span>
@@ -355,7 +370,7 @@ export function ConceptsLadderView({
                     />
                     <span>
                       <strong>{specimenSelectedTrap.trapName}:</strong>{' '}
-                      {specimenSelectedTrap.refutation}
+                      <RichText text={specimenSelectedTrap.refutation} />
                     </span>
                   </div>
                 )}
@@ -553,18 +568,20 @@ export function ConceptsLadderView({
                         : activeSubfieldOverview.name}
                     </div>
                     <p className="atlas-dossier-text">
-                      {activeSubfieldOverview.summary}
+                      <RichText text={activeSubfieldOverview.summary} />
                     </p>
                     <div className="atlas-dossier-field">
                       <div className="field-label">Core Tension</div>
                       <p className="atlas-dossier-text">
-                        {activeSubfieldOverview.coreTension}
+                        <RichText text={activeSubfieldOverview.coreTension} />
                       </p>
                     </div>
                     <div className="atlas-dossier-field">
                       <div className="field-label">Why Often Overlooked</div>
                       <p className="atlas-dossier-text">
-                        {activeSubfieldOverview.whyOftenOverlooked}
+                        <RichText
+                          text={activeSubfieldOverview.whyOftenOverlooked}
+                        />
                       </p>
                     </div>
                   </div>
@@ -621,72 +638,98 @@ export function ConceptsLadderView({
                       </div>
                     </div>
 
-                    <p className="concept-def">{concept.definition}</p>
+                    <p className="concept-def">
+                      <RichText text={concept.definition} />
+                    </p>
 
                     <div className="concept-meta-grid">
                       {concept.intuitiveAnalogy && (
-                        <div>
-                          <div className="field-label">Intuitive Analogy</div>
+                        <div className="concept-slot is-analogy">
+                          <div className="field-label">
+                            <Lightbulb
+                              size={12}
+                              strokeWidth={1.8}
+                              aria-hidden="true"
+                            />
+                            <span>Intuitive Analogy</span>
+                          </div>
                           <p className="field-value">
-                            {concept.intuitiveAnalogy}
+                            <RichText text={concept.intuitiveAnalogy} />
                           </p>
                         </div>
                       )}
 
-                      <div>
-                        <div className="field-label">Operational Mechanism</div>
-                        <p className="field-value">{concept.mechanism}</p>
+                      <div className="concept-slot">
+                        <div className="field-label">
+                          <Cpu size={12} strokeWidth={1.8} aria-hidden="true" />
+                          <span>Operational Mechanism</span>
+                        </div>
+                        <p className="field-value">
+                          <RichText text={concept.mechanism} />
+                        </p>
                       </div>
 
                       {concept.nuanceAndEdgeCases && (
-                        <div>
+                        <div className="concept-slot is-nuance">
                           <div className="field-label">
-                            Nuance &amp; Edge Cases
+                            <AlertCircle
+                              size={12}
+                              strokeWidth={1.8}
+                              aria-hidden="true"
+                            />
+                            <span>Nuance &amp; Edge Cases</span>
                           </div>
                           <p className="field-value">
-                            {concept.nuanceAndEdgeCases}
+                            <RichText text={concept.nuanceAndEdgeCases} />
                           </p>
                         </div>
                       )}
 
                       {concept.argueAndTeachPlaybook && (
-                        <div>
-                          <div
-                            className="field-label"
-                            style={{ color: 'var(--accent-primary)' }}
-                          >
-                            Argue &amp; Teach Playbook
+                        <div className="concept-slot is-playbook">
+                          <div className="field-label">
+                            <GraduationCap
+                              size={12}
+                              strokeWidth={1.8}
+                              aria-hidden="true"
+                            />
+                            <span>Argue &amp; Teach Playbook</span>
                           </div>
                           <p
                             className="field-value"
                             style={{ color: 'var(--ink-primary)' }}
                           >
-                            {concept.argueAndTeachPlaybook}
+                            <RichText text={concept.argueAndTeachPlaybook} />
                           </p>
                         </div>
                       )}
 
-                      <div>
-                        <div className="field-label">Recall Anchor</div>
-                        <p className="field-value">{concept.recallAnchor}</p>
+                      <div className="concept-slot">
+                        <div className="field-label">
+                          <Bookmark
+                            size={12}
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                          />
+                          <span>Recall Anchor</span>
+                        </div>
+                        <p
+                          className="field-value"
+                          style={{ color: 'var(--ink-primary)' }}
+                        >
+                          <RichText text={concept.recallAnchor} />
+                        </p>
                       </div>
 
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 6,
-                          fontSize: '0.8rem',
-                          color: 'var(--accent-primary)',
-                          fontWeight: 500,
-                        }}
-                      >
+                      <div className="source-citation-row">
                         <BookMarked
                           size={13}
                           strokeWidth={1.8}
                           aria-hidden="true"
                         />
-                        <span>{concept.primarySource}</span>
+                        <span>
+                          <RichText text={concept.primarySource} />
+                        </span>
                       </div>
 
                       {((concept.linkedConceptIds?.length ?? 0) > 0 ||

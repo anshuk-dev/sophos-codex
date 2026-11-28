@@ -1,11 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowDownRight, BookMarked, Link2, Scale } from 'lucide-react';
+import {
+  ArrowDownRight,
+  BookMarked,
+  Link2,
+  Scale,
+  Search,
+  X,
+} from 'lucide-react';
 import type { CoreConcept, PhilosophySuite } from '../../types/philosophy';
 import {
   buildSubfieldOptions,
   matchesSubfield,
   resolveSubfieldLabel,
 } from '../../utils/storage';
+import { RichText } from '../RichText';
 
 interface ChainsArgumentsViewProps {
   suite: PhilosophySuite;
@@ -17,9 +25,11 @@ export function ChainsArgumentsView({
   onJumpToConcept,
 }: ChainsArgumentsViewProps) {
   const [selectedSubfield, setSelectedSubfield] = useState('All');
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     setSelectedSubfield('All');
+    setQuery('');
   }, [suite.id]);
 
   const subfieldOptions = useMemo(() => buildSubfieldOptions(suite), [suite]);
@@ -33,28 +43,90 @@ export function ChainsArgumentsView({
   }, [suite.coreConcepts]);
 
   const filteredChains = useMemo(() => {
-    if (selectedSubfield === 'All') return suite.conceptualChains;
-    return suite.conceptualChains.filter((chain) =>
-      matchesSubfield(selectedSubfield, chain.subfield, suite.subfields),
-    );
-  }, [suite.conceptualChains, selectedSubfield, suite.subfields]);
+    const q = query.trim().toLowerCase();
+    return suite.conceptualChains.filter((chain) => {
+      if (
+        selectedSubfield !== 'All' &&
+        !matchesSubfield(selectedSubfield, chain.subfield, suite.subfields)
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        chain.title.toLowerCase().includes(q) ||
+        chain.arcSummary.toLowerCase().includes(q) ||
+        (chain.synthesisTakeaway?.toLowerCase().includes(q) ?? false) ||
+        chain.steps.some(
+          (s) =>
+            s.label.toLowerCase().includes(q) ||
+            s.thinkerOrText.toLowerCase().includes(q) ||
+            s.claim.toLowerCase().includes(q) ||
+            s.transitionWhy.toLowerCase().includes(q),
+        )
+      );
+    });
+  }, [suite.conceptualChains, selectedSubfield, suite.subfields, query]);
 
   const filteredArguments = useMemo(() => {
-    if (selectedSubfield === 'All') return suite.argumentReconstructions;
-    return suite.argumentReconstructions.filter((arg) =>
-      matchesSubfield(selectedSubfield, arg.subfield, suite.subfields),
-    );
-  }, [suite.argumentReconstructions, selectedSubfield, suite.subfields]);
+    const q = query.trim().toLowerCase();
+    return suite.argumentReconstructions.filter((arg) => {
+      if (
+        selectedSubfield !== 'All' &&
+        !matchesSubfield(selectedSubfield, arg.subfield, suite.subfields)
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        arg.title.toLowerCase().includes(q) ||
+        arg.proponent.toLowerCase().includes(q) ||
+        arg.sourceWork.toLowerCase().includes(q) ||
+        arg.conclusion.toLowerCase().includes(q) ||
+        arg.classicObjection.toLowerCase().includes(q) ||
+        arg.counterReply.toLowerCase().includes(q) ||
+        (arg.bridgeRule?.toLowerCase().includes(q) ?? false) ||
+        (arg.steelmanVersion?.toLowerCase().includes(q) ?? false) ||
+        arg.premises.some((p) => p.toLowerCase().includes(q))
+      );
+    });
+  }, [suite.argumentReconstructions, selectedSubfield, suite.subfields, query]);
 
   return (
     <div>
-      {subfieldOptions.length > 0 && (
-        <div
-          className="workbench-filter-bar"
-          style={{ marginBottom: 18 }}
-          role="region"
-          aria-label="Filter chains and arguments by subfield"
-        >
+      <div
+        className="workbench-filter-bar"
+        style={{ marginBottom: 18 }}
+        role="region"
+        aria-label="Search and filter chains and arguments"
+      >
+        <div className="workbench-search-wrap">
+          <Search
+            size={14}
+            strokeWidth={1.8}
+            className="workbench-search-icon"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search chains, thinkers, formal premises, objections, or steelmen..."
+            aria-label="Search chains and formal arguments"
+            className="workbench-search-input"
+          />
+          {query && (
+            <button
+              type="button"
+              className="workbench-search-clear"
+              onClick={() => setQuery('')}
+              aria-label="Clear chains search"
+            >
+              <X size={13} strokeWidth={1.8} />
+            </button>
+          )}
+        </div>
+
+        {subfieldOptions.length > 0 && (
           <div className="filter-row" role="group" aria-label="Subfield filter">
             <button
               type="button"
@@ -74,8 +146,8 @@ export function ChainsArgumentsView({
               </button>
             ))}
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* Conceptual & Historical Chains */}
       <section className="section-block" aria-labelledby="chains-heading">
@@ -109,11 +181,11 @@ export function ChainsArgumentsView({
                 <p
                   className="measure"
                   style={{
-                    fontSize: '0.9rem',
+                    fontSize: 'calc(0.9rem * var(--reading-scale, 1))',
                     color: 'var(--ink-secondary)',
                   }}
                 >
-                  {chain.arcSummary}
+                  <RichText text={chain.arcSummary} />
                 </p>
 
                 <div className="chain-timeline">
@@ -122,7 +194,9 @@ export function ChainsArgumentsView({
                       <span className="chain-step-num">{step.stepNumber}</span>
                       <div className="chain-step-content">
                         <div className="chain-step-header">
-                          <span className="chain-step-label">{step.label}</span>
+                          <span className="chain-step-label">
+                            <RichText text={step.label} />
+                          </span>
                           <span className="chain-step-thinker">
                             {step.thinkerOrText}
                           </span>
@@ -131,7 +205,7 @@ export function ChainsArgumentsView({
                           className="field-value"
                           style={{ color: 'var(--ink-primary)' }}
                         >
-                          {step.claim}
+                          <RichText text={step.claim} />
                         </p>
                         <div className="chain-transition">
                           <ArrowDownRight
@@ -144,7 +218,9 @@ export function ChainsArgumentsView({
                             }}
                             aria-hidden="true"
                           />
-                          <span>{step.transitionWhy}</span>
+                          <span>
+                            <RichText text={step.transitionWhy} />
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -155,18 +231,13 @@ export function ChainsArgumentsView({
                   (chain.linkedConceptIds?.length ?? 0) > 0) && (
                   <div className="concept-meta-grid" style={{ marginTop: 16 }}>
                     {chain.synthesisTakeaway && (
-                      <div>
-                        <div
-                          className="field-label"
-                          style={{ color: 'var(--accent-primary)' }}
-                        >
-                          Synthesis Takeaway
-                        </div>
+                      <div className="concept-slot is-playbook">
+                        <div className="field-label">Synthesis Takeaway</div>
                         <p
                           className="field-value"
                           style={{ color: 'var(--ink-primary)' }}
                         >
-                          {chain.synthesisTakeaway}
+                          <RichText text={chain.synthesisTakeaway} />
                         </p>
                       </div>
                     )}
@@ -240,26 +311,11 @@ export function ChainsArgumentsView({
                 <div className="concept-head">
                   <div>
                     <h3 className="concept-title">{arg.title}</h3>
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        alignItems: 'center',
-                        gap: 10,
-                        marginTop: 4,
-                        fontSize: '0.8125rem',
-                        color: 'var(--ink-secondary)',
-                      }}
-                    >
-                      <span style={{ fontWeight: 600 }}>{arg.proponent}</span>
-                      <span
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 5,
-                          color: 'var(--accent-primary)',
-                        }}
-                      >
+                    <div className="source-meta-line">
+                      <span className="source-meta-proponent">
+                        {arg.proponent}
+                      </span>
+                      <span className="source-meta-work">
                         <BookMarked size={13} strokeWidth={1.8} aria-hidden="true" />
                         <span>{arg.sourceWork}</span>
                       </span>
@@ -282,7 +338,9 @@ export function ChainsArgumentsView({
                   {arg.premises.map((premise, idx) => (
                     <li key={idx} className="premise-row">
                       <span className="premise-code">P{idx + 1}</span>
-                      <span className="measure">{premise}</span>
+                      <span className="measure">
+                        <RichText text={premise} />
+                      </span>
                     </li>
                   ))}
                 </ol>
@@ -290,7 +348,9 @@ export function ChainsArgumentsView({
                 {arg.bridgeRule && (
                   <div className="bridge-rule-row">
                     <span className="premise-code">Bridge</span>
-                    <span className="measure">{arg.bridgeRule}</span>
+                    <span className="measure">
+                      <RichText text={arg.bridgeRule} />
+                    </span>
                   </div>
                 )}
 
@@ -301,59 +361,57 @@ export function ChainsArgumentsView({
                   >
                     C
                   </span>
-                  <span className="measure">{arg.conclusion}</span>
+                  <span className="measure">
+                    <RichText text={arg.conclusion} />
+                  </span>
                 </div>
 
                 {arg.steelmanVersion && (
-                  <div style={{ marginTop: 14 }}>
+                  <div className="concept-slot is-analogy" style={{ marginTop: 14 }}>
                     <div className="field-label">Steelman Version</div>
                     <p
                       className="field-value"
                       style={{ color: 'var(--ink-primary)' }}
                     >
-                      {arg.steelmanVersion}
+                      <RichText text={arg.steelmanVersion} />
                     </p>
                   </div>
                 )}
 
                 <div className="dialectic-split">
-                  <div>
-                    <div
-                      className="field-label"
-                      style={{ color: 'var(--accent-danger)' }}
-                    >
-                      Classic Objection
-                    </div>
-                    <p className="field-value">{arg.classicObjection}</p>
+                  <div className="concept-slot is-danger">
+                    <div className="field-label">Classic Objection</div>
+                    <p className="field-value">
+                      <RichText text={arg.classicObjection} />
+                    </p>
                   </div>
-                  <div>
-                    <div
-                      className="field-label"
-                      style={{ color: 'var(--accent-valid)' }}
-                    >
-                      Counter-Reply
-                    </div>
-                    <p className="field-value">{arg.counterReply}</p>
+                  <div className="concept-slot is-valid">
+                    <div className="field-label">Counter-Reply</div>
+                    <p className="field-value">
+                      <RichText text={arg.counterReply} />
+                    </p>
                   </div>
                 </div>
 
                 {(arg.seminarDebateMove || arg.teachingAnalogy) && (
                   <div className="dialectic-split">
                     {arg.seminarDebateMove && (
-                      <div>
-                        <div
-                          className="field-label"
-                          style={{ color: 'var(--accent-primary)' }}
+                      <div className="concept-slot is-playbook">
+                        <div className="field-label">Seminar Debate Move</div>
+                        <p
+                          className="field-value"
+                          style={{ color: 'var(--ink-primary)' }}
                         >
-                          Seminar Debate Move
-                        </div>
-                        <p className="field-value">{arg.seminarDebateMove}</p>
+                          <RichText text={arg.seminarDebateMove} />
+                        </p>
                       </div>
                     )}
                     {arg.teachingAnalogy && (
-                      <div>
+                      <div className="concept-slot">
                         <div className="field-label">Teaching Analogy</div>
-                        <p className="field-value">{arg.teachingAnalogy}</p>
+                        <p className="field-value">
+                          <RichText text={arg.teachingAnalogy} />
+                        </p>
                       </div>
                     )}
                   </div>

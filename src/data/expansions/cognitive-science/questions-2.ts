@@ -363,10 +363,10 @@ export const questionsPart2: ExamQuestion[] = [
       "By using dimensionality-preserving binding operators like circular convolution so arbitrarily nested trees stay compressed inside a fixed-dimension vector space",
       "By replacing vectors entirely with disk-stored XML files",
       "By discarding all structural roles during binding",
-      "By expanding tensor dimensions exponentially ($N^k$) at every tree depth without bound",
+      "By expanding tensor dimensions exponentially (`Nᵏ`) at every tree depth without bound",
     ],
     correctIndex: 0,
-    correctExplanation: "Pure outer tensor products suffer dimensionality blowup ($N \\to N^2 \\to N^3$) under recursive nesting; Plate’s circular convolution (used later in Chris Eliasmith’s Semantic Pointer Architecture) compresses role-filler bindings back to original vector size $N$ with controlled noise.",
+    correctExplanation: "Pure outer tensor products suffer dimensionality blowup (`N → N² → N³`) under recursive nesting; Plate’s circular convolution (used later in Chris Eliasmith’s Semantic Pointer Architecture) compresses role-filler bindings back to original vector size `N` with controlled noise.",
     teachingTakeaway: "Smolensky outer tensors blow up dimensionality on recursion; Plate/Eliasmith circular convolution keeps bound trees inside constant neural bandwidth.",
     distractorAnalysis: {
       1: {
@@ -381,7 +381,7 @@ export const questionsPart2: ExamQuestion[] = [
       },
       3: {
         trapName: "Tensor Blowup Confusion",
-        whyTempting: "Smolensky’s naive outer product *does* scale $N^k$.",
+        whyTempting: "Smolensky’s naive outer product *does* scale `Nᵏ`.",
         refutation: "Fixing that exact exponential dimensionality explosion motivated Plate’s Holographic Reduced Representations!",
       },
     },
@@ -1163,7 +1163,7 @@ export const questionsPart2: ExamQuestion[] = [
     subfield: "Psychosemantics, Teleosemantics & Metacognition",
     topic: "Fleming & Daw Metacognitive Sensitivity vs. Bias",
     sourceAnchor: "Stephen M. Fleming & Nathaniel D. Daw, Psychological Review (2017)",
-    stem: "In quantitative metacognition research, why do Fleming and Daw separate *metacognitive bias* from *metacognitive sensitivity* (meta-$d'$)?",
+    stem: "In quantitative metacognition research, why do Fleming and Daw separate *metacognitive bias* from *metacognitive sensitivity* (meta-`d'`)?",
     options: [
       "Because higher confidence always guarantees higher objective perceptual accuracy",
       "Because metacognition operates solely during dreamless sleep",
@@ -1171,7 +1171,7 @@ export const questionsPart2: ExamQuestion[] = [
       "A person can be chronically overconfident overall (high bias) while still accurately rating *which* of their individual trials were right vs. wrong (high sensitivity)—requiring independent measurement of confidence calibration vs. discrimination",
     ],
     correctIndex: 3,
-    correctExplanation: "Metacognitive *bias* tracks one’s overall average confidence level (always saying \"90% sure\"), whereas metacognitive *sensitivity* (meta-$d'$) tracks how tightly trial-by-trial confidence discriminates one’s own correct answers from errors—controlling for first-order task performance ($d'$).",
+    correctExplanation: "Metacognitive *bias* tracks one’s overall average confidence level (always saying \"90% sure\"), whereas metacognitive *sensitivity* (meta-`d'`) tracks how tightly trial-by-trial confidence discriminates one’s own correct answers from errors—controlling for first-order task performance (`d'`).",
     teachingTakeaway: "Always separate overall confidence (*bias*) from error-tracking accuracy (*sensitivity*): an overconfident person can still know *which* answer felt shakier!",
     distractorAnalysis: {
       0: {
@@ -1187,7 +1187,7 @@ export const questionsPart2: ExamQuestion[] = [
       2: {
         trapName: "Modality Restriction",
         whyTempting: "Classic SDT started in acoustics/radar.",
-        refutation: "Signal detection theory and meta-$d'$ generalize across vision, memory, and high-level reasoning.",
+        refutation: "Signal detection theory and meta-`d'` generalize across vision, memory, and high-level reasoning.",
       },
     },
   },
@@ -1655,7 +1655,7 @@ export const questionsPart2: ExamQuestion[] = [
     sourceAnchor: "Jerry Fodor & Brian McLaughlin (1990); Paul Smolensky (1995); Aidan Lyon & Mark Colyvan",
     stem: "In evaluating whether Smolensky’s Tensor Product Representations truly escape Fodor & Pylyshyn’s systematicity dilemma, what exact causal-explanatory vulnerability do Fodor and McLaughlin press?",
     options: [
-      "Inside a superimposed tensor activation vector $v = a \\otimes b + c \\otimes d$, the individual constituent vectors ($a \\otimes b$) are mathematical *decomposition artifacts* rather than causally independent physical states driving transitions—unless unbinding operators extract them explicitly, reproducing classical tokening",
+      "Inside a superimposed tensor activation vector `v = a ⊗ b + c ⊗ d`, the individual constituent vectors (`a ⊗ b`) are mathematical *decomposition artifacts* rather than causally independent physical states driving transitions—unless unbinding operators extract them explicitly, reproducing classical tokening",
       "Systematicity occurs only in spoken natural languages, never in internal thought",
       "Tensor products fail to encode unique numeric vectors for single words",
       "Linear algebra forbids summing two vectors of identical dimensionality",
@@ -1677,7 +1677,7 @@ export const questionsPart2: ExamQuestion[] = [
       3: {
         trapName: "Algebraic Falsehood",
         whyTempting: "None.",
-        refutation: "Vector addition inside $\\mathbb{R}^{n \\times m}$ is elementary linear algebra.",
+        refutation: "Vector addition inside `ℝ^(n × m)` is elementary linear algebra.",
       },
     },
   },
@@ -2181,13 +2181,13 @@ export const questionsPart2: ExamQuestion[] = [
     stem: "How do Higher-Order Thought (HOT) theorists like Hakwan Lau and David Rosenthal use blindsight experiments (preserving forced-choice discrimination without subjective awareness) against purely first-order Global Workspace or local recurrence views?",
     options: [
       "By denying blindsight patients show above-chance forced guessing",
-      "By showing that even when signal strength/performance $d'$ is equated across conditions via metacognitive bias shifts, conscious awareness tracks *higher-order prefrontal metacognitive monitoring* rather than raw first-order sensory strength alone",
+      "By showing that even when signal strength/performance `d'` is equated across conditions via metacognitive bias shifts, conscious awareness tracks *higher-order prefrontal metacognitive monitoring* rather than raw first-order sensory strength alone",
       "By claiming blindsight patients possess intact primary visual cortex V1",
       "By proving conscious vision occurs strictly inside the spinal cord",
     ],
     correctIndex: 1,
-    correctExplanation: "Lau & Passingham (2006) matched objective forced-choice discrimination ($d'$) across metacontrast masks while varying subjective visibility ratings, finding dorsolateral prefrontal cortex tracked conscious awareness selectively—supporting HOT separation between first-order representation and higher-order monitoring.",
-    teachingTakeaway: "Matching objective performance ($d'$) while decoupling subjective visibility (\"relative blindsight\") isolates metacognitive higher-order awareness from raw signal processing.",
+    correctExplanation: "Lau & Passingham (2006) matched objective forced-choice discrimination (`d'`) across metacontrast masks while varying subjective visibility ratings, finding dorsolateral prefrontal cortex tracked conscious awareness selectively—supporting HOT separation between first-order representation and higher-order monitoring.",
+    teachingTakeaway: "Matching objective performance (`d'`) while decoupling subjective visibility (\"relative blindsight\") isolates metacognitive higher-order awareness from raw signal processing.",
     distractorAnalysis: {
       0: {
         trapName: "Blindsight Denial",
@@ -2291,7 +2291,7 @@ export const questionsPart2: ExamQuestion[] = [
       "Infants possessed innate English vocabulary dictionaries before birth",
     ],
     correctIndex: 1,
-    correctExplanation: "Because familiarization used \"ga/ti/li/na\" and test used completely disjoint novel syllables \"wo/fe,\" simple statistical co-occurrence or phoneme weights from training were zero—forcing models either to learn abstract identity relations over variables ($X Y X$) or fail.",
+    correctExplanation: "Because familiarization used \"ga/ti/li/na\" and test used completely disjoint novel syllables \"wo/fe,\" simple statistical co-occurrence or phoneme weights from training were zero—forcing models either to learn abstract identity relations over variables (`X Y X`) or fail.",
     teachingTakeaway: "Disjoint test vocabularies (\"ga-ti-ga\" -> \"wo-fe-wo\") isolate *abstract algebraic pattern generalization* cleanly from surface transition statistics.",
     distractorAnalysis: {
       0: {
@@ -2883,7 +2883,7 @@ export const questionsPart2: ExamQuestion[] = [
       "They showed participants could not read letters or numbers on cards",
       "They argued human brains never sample information probabilistically",
       "They proved deductive modus tollens is formally invalid in logic",
-      "Assuming real-world categories (*ravens*, *black things*) are relatively rare, selecting *p* and *q* maximizes *expected Bayesian information gain* (Kullback-Leibler divergence) about whether $P(Q|P)$ exceeds base-rate independence—making ordinary intuition ecologically optimal rather than biased!",
+      "Assuming real-world categories (*ravens*, *black things*) are relatively rare, selecting *p* and *q* maximizes *expected Bayesian information gain* (Kullback-Leibler divergence) about whether `P(Q|P)` exceeds base-rate independence—making ordinary intuition ecologically optimal rather than biased!",
     ],
     correctIndex: 3,
     correctExplanation: "Under rare-property ecological assumptions (\"most things aren’t ravens and aren’t black\"), flipping a non-black card (*not-q*) almost never falsifies \"All ravens are black\" compared to flipping *p* and *q*—showing Wason participants weren’t failing deduction blindly, they were acting as rational *optimal Bayesian information-gatherers*!",
@@ -3347,7 +3347,7 @@ export const questionsPart2: ExamQuestion[] = [
       0: {
         trapName: "Hyper-Nativist Error",
         whyTempting: "Infants have Core solidity.",
-        refutation: "Core physics tracks solidity and support, not intensive mathematical density ($m/V$).",
+        refutation: "Core physics tracks solidity and support, not intensive mathematical density (`m/V`).",
       },
       1: {
         trapName: "Motor Nonsense",
@@ -3357,7 +3357,7 @@ export const questionsPart2: ExamQuestion[] = [
       2: {
         trapName: "Physics Conflation",
         whyTempting: "None.",
-        refutation: "Mass ($m$) scales with volume/quantity (extensive); density ($\\rho = m/V$) stays invariant across piece sizes (intensive).",
+        refutation: "Mass (`m`) scales with volume/quantity (extensive); density (`ρ = m/V`) stays invariant across piece sizes (intensive).",
       },
     },
   },
@@ -3427,7 +3427,7 @@ export const questionsPart2: ExamQuestion[] = [
       2: {
         trapName: "Math Omission Error",
         whyTempting: "None.",
-        refutation: "Precision ($\\Pi = 1/\\sigma^2$) is explicitly built into Friston’s predictive coding equations.",
+        refutation: "Precision (`Π = 1/σ²`) is explicitly built into Friston’s predictive coding equations.",
       },
     },
   },

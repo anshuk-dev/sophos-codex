@@ -593,7 +593,7 @@ export const addedConcepts: CoreConcept[] = [
     tier: 'Intermediate',
     subfield: 'Connectionism, Neural Networks & Dynamical Systems',
     definition:
-      'Gary Marcus’s demonstration that standard backpropagation networks fail to generalize abstract algebraic relations (like identity $f(x,x)$ or ABA patterns) cleanly outside the exact training input space.',
+      'Gary Marcus’s demonstration that standard backpropagation networks fail to generalize abstract algebraic relations (like identity `f(x,x)` or ABA patterns) cleanly outside the exact training input space.',
     intuitiveAnalogy:
       'A student who learns addition only on odd numbers 1–99 via pure curve-fitting over bit-patterns might fail completely on 102 + 102 because they never acquired an abstract variable-binding rule.',
     mechanism:
@@ -637,7 +637,7 @@ export const addedConcepts: CoreConcept[] = [
     intuitiveAnalogy:
       'Instead of reading a whole sentence laid out across static dominoes, a listener’s current state of mind carries a decaying echo of previous words that bends how the next word lands.',
     mechanism:
-      'Hidden-layer activations at time $t-1$ are copied into context units and fed back alongside input at time $t$, allowing Principal Component Analysis to reveal emergent lexical-syntactic clusters without pre-programmed phrase-structure rules.',
+      'Hidden-layer activations at time `t-1` are copied into context units and fed back alongside input at time `t`, allowing Principal Component Analysis to reveal emergent lexical-syntactic clusters without pre-programmed phrase-structure rules.',
     nuanceAndEdgeCases:
       'While SRNs capture graded syntactic dependencies and center-embedding drop-offs mirroring human performance, critics note vanishing gradients and limited arbitrary-depth recursion compared to stack-augmented machines.',
     argueAndTeachPlaybook:
@@ -923,7 +923,7 @@ export const addedConcepts: CoreConcept[] = [
     intuitiveAnalogy:
       'A Bayesian meteorologist integrates all prior climate charts with every current barometer reading; a heuristic hiker simply looks at dark clouds over the ridge and grabs a raincoat.',
     mechanism:
-      'Bayesian models update hypothesis probabilities via Bayes’ rule $P(H|E) \\propto P(E|H)P(H)$; Gigerenzer argues in real-world uncertainty ("large worlds"), ignoring cues via simple heuristics like "Take the Best" outperforms fragile overfitted optimization.',
+      'Bayesian models update hypothesis probabilities via Bayes’ rule `P(H|E) ∝ P(E|H)P(H)`; Gigerenzer argues in real-world uncertainty ("large worlds"), ignoring cues via simple heuristics like "Take the Best" outperforms fragile overfitted optimization.',
     nuanceAndEdgeCases:
       'Griffiths, Chater, and Tenenbaum stress Bayesian models specify ideal *computational* problems (Marr Level 1), compatible with approximate sampling/heuristics at Marr Level 2—whereas Jones & Love warn unconstrained Bayesian priors fit any behavioral data post hoc.',
     argueAndTeachPlaybook:

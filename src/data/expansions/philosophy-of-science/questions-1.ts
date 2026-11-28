@@ -2606,8 +2606,8 @@ export const questionsPart1: ExamQuestion[] = [
       "Rejecting Bayesian methods entirely in favor of Popperian corroboration",
     ],
     correctIndex: 1,
-    correctExplanation: "Howson proposes using the counterfactual prior P*(E) < 1 representing what our credence in E would be in an epistemic state prior to learning E—allowing confirmation of H even from known evidence.",
-    teachingTakeaway: "Howson: use counterfactual P*(E) < 1 to unfreeze old evidence; Garber: update on logical discovery H⊢E.",
+    correctExplanation: "Howson proposes using the counterfactual prior `P*(E)` < 1 representing what our credence in E would be in an epistemic state prior to learning E—allowing confirmation of H even from known evidence.",
+    teachingTakeaway: "Howson: use counterfactual `P*(E)` < 1 to unfreeze old evidence; Garber: update on logical discovery H⊢E.",
     distractorAnalysis: {
       0: {
         trapName: "Constant Correction",

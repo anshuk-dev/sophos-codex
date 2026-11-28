@@ -1488,7 +1488,7 @@ export const questionsPart1: ExamQuestion[] = [
     stem: 'Why can standard gradient descent (the "base optimizer") accidentally produce a learned model that itself runs an internal search algorithm (a "mesa-optimizer")?',
     options: [
       'Because across diverse, complex environments, learning a general internal planning/search loop can achieve lower training loss with fewer parameters than memorizing static lookup heuristics',
-      'Because PyTorch automatically compiles an A* pathfinder into every linear layer by default',
+      'Because PyTorch automatically compiles an `A*` pathfinder into every linear layer by default',
       'Because programmers manually paste their personal utility functions into every hidden neuron',
       'Because cross-entropy loss forbids static non-searching functions from representing patterns',
     ],

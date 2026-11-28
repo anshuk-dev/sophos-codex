@@ -497,9 +497,9 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'Karl Popper',
     sourceWork: 'The Logic of Scientific Discovery (1934/1959), Chs. 1 & 4',
     premises: [
-      'A universal scientific law takes the unrestricted quantified form $\\forall x (Fx \\to Gx)$ over an indefinitely large or infinite domain.',
-      'No finite conjunction of true singular observation statements $(Fa_1 \\land Ga_1) \\land \\dots \\land (Fa_n \\land Ga_n)$ deductively entails $\\forall x (Fx \\to Gx)$, nor can inductive probability escape Hume’s regress without an unprovable principle of induction.',
-      'By contrast, a single accepted basic observation statement $\\exists x (Fx \\land \\neg Gx)$ deductively entails $\\neg \\forall x (Fx \\to Gx)$ via valid modus tollens.',
+      'A universal scientific law takes the unrestricted quantified form `∀ x (Fx → Gx)` over an indefinitely large or infinite domain.',
+      'No finite conjunction of true singular observation statements `(Fa₁ ∧ Ga₁) ∧ … ∧ (Faₙ ∧ Gaₙ)` deductively entails `∀ x (Fx → Gx)`, nor can inductive probability escape Hume’s regress without an unprovable principle of induction.',
+      'By contrast, a single accepted basic observation statement `∃ x (Fx ∧ ¬ Gx)` deductively entails `¬ ∀ x (Fx → Gx)` via valid modus tollens.',
     ],
     bridgeRule:
       'Deductive logical asymmetry (modus tollens validity vs. fallacy of affirming the consequent) separates testable empirical science from immunizable pseudoscience.',
@@ -523,10 +523,10 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'Carl Hempel',
     sourceWork: '"Studies in the Logic of Confirmation" (Mind, 1945)',
     premises: [
-      '(Nicod’s Criterion) For any universal conditional $\\forall x (Fx \\to Gx)$, an instance $a$ satisfying $Fa \\land Ga$ confirms the hypothesis.',
-      'A white shoe $s$ satisfies $\\neg Bs \\land \\neg Rs$, which by Nicod’s Criterion confirms the universal conditional $\\forall x (\\neg Bx \\to \\neg Rx)$ ("All non-black things are non-ravens").',
-      '(Equivalence Condition) If observation $E$ confirms hypothesis $H$, and $H$ is logically equivalent to $H’$, then $E$ equally confirms $H’$.',
-      '$\\forall x (Rx \\to Bx)$ ("All ravens are black") is logically equivalent by contraposition to $\\forall x (\\neg Bx \\to \\neg Rx)$.',
+      '(Nicod’s Criterion) For any universal conditional `∀ x (Fx → Gx)`, an instance `a` satisfying `Fa ∧ Ga` confirms the hypothesis.',
+      'A white shoe `s` satisfies `¬ Bs ∧ ¬ Rs`, which by Nicod’s Criterion confirms the universal conditional `∀ x (¬ Bx → ¬ Rx)` ("All non-black things are non-ravens").',
+      '(Equivalence Condition) If observation `E` confirms hypothesis `H`, and `H` is logically equivalent to `H’`, then `E` equally confirms `H’`.',
+      '`∀ x (Rx → Bx)` ("All ravens are black") is logically equivalent by contraposition to `∀ x (¬ Bx → ¬ Rx)`.',
     ],
     bridgeRule:
       'Joint acceptance of Nicod’s Criterion and the Equivalence Condition transmits confirmation across logical contraposition.',
@@ -550,9 +550,9 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'Bas van Fraassen',
     sourceWork: 'Laws and Symmetry (1989), Ch. 6',
     premises: [
-      'Realist defenses of Inference to the Best Explanation (IBE) infer that whichever theory in our currently formulated candidate set $T_1, \\dots, T_n$ best explains the data is likely true (or approximately true).',
-      'At any historical stage, $T_1, \\dots, T_n$ exhaust only the theories human scientists have actually conceived so far—not the vast space of all logically possible theories consistent with the data.',
-      'To infer that the best of $T_1, \\dots, T_n$ is true rather than merely the best of a "bad lot," we would need prior assurance that the true theory is already inside our current shortlist.',
+      'Realist defenses of Inference to the Best Explanation (IBE) infer that whichever theory in our currently formulated candidate set `T₁, …, Tₙ` best explains the data is likely true (or approximately true).',
+      'At any historical stage, `T₁, …, Tₙ` exhaust only the theories human scientists have actually conceived so far—not the vast space of all logically possible theories consistent with the data.',
+      'To infer that the best of `T₁, …, Tₙ` is true rather than merely the best of a "bad lot," we would need prior assurance that the true theory is already inside our current shortlist.',
       'Claiming humans naturally hit upon true unobservable theories by pre-established epistemic privilege begs the very question at issue against empiricism.',
     ],
     bridgeRule:
@@ -603,9 +603,9 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'M. H. A. Newman (applied to Worrall & Russell)',
     sourceWork: 'M. H. A. Newman, "Mr. Russell’s Causal Theory of Perception" (Mind, 1928); Worrall & Zahar (2001)',
     premises: [
-      'Pure Epistemic Structural Realism (or Ramsey-sentence structuralism) asserts that all we know of unobservable reality is that there exist *some* properties and relations satisfying a given mathematical structure $W$.',
-      'By elementary set theory (and model theory), given any domain of objects of cardinality $N$, there automatically exists a set-theoretic relation $R$ on that domain isomorphic to *any* consistent relational structure $W$ compatible with $N$.',
-      'If existential quantification over unobservable relations is unconstrained, then asserting the world instantiates structure $W$ asserts nothing beyond the world’s cardinality.',
+      'Pure Epistemic Structural Realism (or Ramsey-sentence structuralism) asserts that all we know of unobservable reality is that there exist *some* properties and relations satisfying a given mathematical structure `W`.',
+      'By elementary set theory (and model theory), given any domain of objects of cardinality `N`, there automatically exists a set-theoretic relation `R` on that domain isomorphic to *any* consistent relational structure `W` compatible with `N`.',
+      'If existential quantification over unobservable relations is unconstrained, then asserting the world instantiates structure `W` asserts nothing beyond the world’s cardinality.',
     ],
     bridgeRule:
       'Unrestricted set-theoretic relations exist trivially for every consistent abstract structure of matching size.',
@@ -655,7 +655,7 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'Nancy Cartwright',
     sourceWork: 'How the Laws of Physics Lie (1983); The Dappled World (1999)',
     premises: [
-      'Fundamental explanatory laws (such as Newton’s law of universal gravitation $F = Gm_1m_2/r^2$ or Coulomb’s electrostatic law) describe only what a single force or causal factor contributes in isolation.',
+      'Fundamental explanatory laws (such as Newton’s law of universal gravitation `F = Gm₁m₂/r²` or Coulomb’s electrostatic law) describe only what a single force or causal factor contributes in isolation.',
       'In messy real-world settings outside shielded laboratories, multiple heterogeneous factors (aerodynamics, friction, magnetic fields) act simultaneously, so objects rarely obey any single fundamental law taken literally.',
       'To preserve literal truth, realists must either prepend implicit *ceteris paribus* ("other things equal") caveats—making the law true only inside artificial "nomological machines"—or shift to patched phenomenological models.',
     ],
@@ -666,7 +666,7 @@ export const addedArguments: ArgumentReconstruction[] = [
     steelmanVersion:
       'Cartwright is not criticizing physics or engineering; she defends causal *capacity realism* ("aspirin has the capacity to relieve headaches") and phenomenological models against fundamentalist pyramid reductionism.',
     classicObjection:
-      'John Earman and John Roberts argue fundamental physics uses vector superposition ($F_{net} = \\sum F_i$) precisely to combine component laws, meaning component force laws describe real partial contributions cleanly without "lying."',
+      'John Earman and John Roberts argue fundamental physics uses vector superposition (`Fₙet = ∑ Fᵢ`) precisely to combine component laws, meaning component force laws describe real partial contributions cleanly without "lying."',
     counterReply:
       'Cartwright responds that no general superposition law covers all messy cross-domain interactions (turbulent aerodynamics + electrochemistry + biology) without bespoke phenomenological modeling bridging the gap.',
     seminarDebateMove:
@@ -681,10 +681,10 @@ export const addedArguments: ArgumentReconstruction[] = [
     proponent: 'John Stewart Bell',
     sourceWork: '"On the Einstein Podolsky Rosen Paradox" (Physics Physique Fizika, 1964)',
     premises: [
-      '(Local Causality) Given complete specification of variables $\\lambda$ in the past light cone of two spacelike-separated measurements $A$ and $B$, the joint probability factorizes: $P(A,B|a,b,\\lambda) = P(A|a,\\lambda)P(B|b,\\lambda)$.',
-      '(Measurement Independence / Free Choice) Detector settings $(a, b)$ are statistically independent of the source’s hidden variables $\\lambda$: $P(\\lambda|a,b) = P(\\lambda)$.',
-      'Any theory obeying both premises mathematically satisfies Bell/CHSH bounds ($|S| \\le 2$) on spin correlations.',
-      'Quantum mechanics predicts—and loophole-free experiments confirm—entangled singlet correlations reaching $|S| = 2\\sqrt{2} \\approx 2.828 > 2$.',
+      '(Local Causality) Given complete specification of variables `λ` in the past light cone of two spacelike-separated measurements `A` and `B`, the joint probability factorizes: `P(A,B|a,b,λ) = P(A|a,λ)P(B|b,λ)`.',
+      '(Measurement Independence / Free Choice) Detector settings `(a, b)` are statistically independent of the source’s hidden variables `λ`: `P(λ|a,b) = P(λ)`.',
+      'Any theory obeying both premises mathematically satisfies Bell/CHSH bounds (`|S| ≤ 2`) on spin correlations.',
+      'Quantum mechanics predicts—and loophole-free experiments confirm—entangled singlet correlations reaching `|S| = 2√2 ≈ 2.828 > 2`.',
     ],
     bridgeRule:
       'Experimental violation of an upper mathematical bound derived from joint assumptions forces at least one assumption to fail.',
@@ -693,7 +693,7 @@ export const addedArguments: ArgumentReconstruction[] = [
     steelmanVersion:
       'Bell’s result is an *empirical-mathematical theorem* independent of specific Copenhagen philosophy: it proves nature itself cannot be modeled by local pre-programmed instruction sets without rejecting locality, measurement independence, or single outcomes.',
     classicObjection:
-      'Superdeterminists argue $\\lambda$ and detector choices $(a, b)$ share common cosmological correlations violating measurement independence, while many-worlds theorists reject single definite outcomes.',
+      'Superdeterminists argue `λ` and detector choices `(a, b)` share common cosmological correlations violating measurement independence, while many-worlds theorists reject single definite outcomes.',
     counterReply:
       'Physicists note superdeterminism threatens standard experimental randomization assumptions across all of science, making nonlocality (or non-separable relational/Everettian structure) the dominant philosophical lesson.',
     seminarDebateMove:
@@ -740,44 +740,44 @@ export const addedProtocols: OperationalProtocol[] = [
       {
         phase: '1. Prior & Contrastive Framing',
         operation:
-          'Write down at least two mutually exclusive rival hypotheses ($H_1$ vs. $H_2$) and inspect their prior plausibility rather than evaluating $H_1$ in isolation.',
+          'Write down at least two mutually exclusive rival hypotheses (`H₁` vs. `H₂`) and inspect their prior plausibility rather than evaluating `H₁` in isolation.',
         edgeCaseFailure:
-          'Judging evidence against $H_1$ alone without noticing $H_2$ predicts the same data equally well (or ignoring astronomical rarity priors as in base-rate fallacy).',
+          'Judging evidence against `H₁` alone without noticing `H₂` predicts the same data equally well (or ignoring astronomical rarity priors as in base-rate fallacy).',
       },
       {
         phase: '2. Likelihood Ratio Computation',
         operation:
-          'Compare $P(E|H_1)$ vs. $P(E|H_2)$ (Bayes Factor): does $H_1$ genuinely expect $E$ much more sharply than $H_2$, as Eddington’s 1.75-arcsecond deflection beat Newton’s 0.87?',
+          'Compare `P(E|H₁)` vs. `P(E|H₂)` (Bayes Factor): does `H₁` genuinely expect `E` much more sharply than `H₂`, as Eddington’s 1.75-arcsecond deflection beat Newton’s 0.87?',
         edgeCaseFailure:
-          'Conflating $P(E|H)$ with $P(H|E)$ (transposed conditional fallacy) or treating frequentist $p$-values as posterior theory probabilities.',
+          'Conflating `P(E|H)` with `P(H|E)` (transposed conditional fallacy) or treating frequentist `p`-values as posterior theory probabilities.',
       },
       {
         phase: '3. Use-Novelty & Overfitting Screen',
         operation:
-          'Check whether $E$ was used to tune free parameters in $H_1$ after the fact, or whether $H_1$ predicts $E$ naturally without post-hoc adjustment (AIC/use-novelty).',
+          'Check whether `E` was used to tune free parameters in `H₁` after the fact, or whether `H₁` predicts `E` naturally without post-hoc adjustment (AIC/use-novelty).',
         edgeCaseFailure:
           'Giving high confirmation credit to an over-parameterized polynomial curve fitted post-hoc to noise in the training dataset.',
       },
       {
         phase: '4. Old-Evidence Unfreezing',
         operation:
-          'If $E$ was already known with $P(E) \\approx 1$ before $H_1$ existed, shift the update target from learning $E$ to learning the *logical discovery* that $H_1 \\vdash E$ (Garber) or historical counterfactual priors.',
+          'If `E` was already known with `P(E) ≈ 1` before `H₁` existed, shift the update target from learning `E` to learning the *logical discovery* that `H₁ ⊢ E` (Garber) or historical counterfactual priors.',
         edgeCaseFailure:
-          'Mechanically plugging $P(E)=1$ into naive conditionalization and declaring General Relativity gained zero support from Mercury’s orbit.',
+          'Mechanically plugging `P(E)=1` into naive conditionalization and declaring General Relativity gained zero support from Mercury’s orbit.',
       },
       {
         phase: '5. Sensitivity & Convergence Check',
         operation:
           'Verify whether accumulating independent evidence lines ("washing out of priors") drives divergent reasonable priors toward consensus.',
         edgeCaseFailure:
-          'Setting rigid dogmatic priors $P(H)=0$ or $1$, which mathematically blocks Bayes’ theorem from ever learning from future evidence (Cromwell’s Rule violation).',
+          'Setting rigid dogmatic priors `P(H)=0` or $1$, which mathematically blocks Bayes’ theorem from ever learning from future evidence (Cromwell’s Rule violation).',
       },
     ],
     workedCase: {
       scenario:
-        'In 1915, Einstein derived Mercury’s anomalous 43 arcseconds/century perihelion precession—an anomaly already firmly known to astronomers since Le Verrier in 1859 ($P(E)=1$)—and in 1919 Eddington measured solar starlight bending near 1.75 arcseconds.',
+        'In 1915, Einstein derived Mercury’s anomalous 43 arcseconds/century perihelion precession—an anomaly already firmly known to astronomers since Le Verrier in 1859 (`P(E)=1`)—and in 1919 Eddington measured solar starlight bending near 1.75 arcseconds.',
       diagnosis:
-        'Naive Bayesianism freezes on Mercury ($P(E)=1 \\implies P(H|E)=P(H)$), missing why physicists found it electrifying. Applying Garber’s logical-learning repair plus Zahar’s use-novelty audit explains both: Einstein did *not* tune free parameters to Mercury (zero overfitting), and discovering the mathematical entailment $GR \\vdash E$ alongside Eddington’s genuinely novel 1.75" prediction created an overwhelming likelihood ratio over Newtonian mechanics.',
+        'Naive Bayesianism freezes on Mercury (`P(E)=1 ⇒ P(H|E)=P(H)`), missing why physicists found it electrifying. Applying Garber’s logical-learning repair plus Zahar’s use-novelty audit explains both: Einstein did *not* tune free parameters to Mercury (zero overfitting), and discovering the mathematical entailment `GR ⊢ E` alongside Eddington’s genuinely novel 1.75" prediction created an overwhelming likelihood ratio over Newtonian mechanics.',
     },
     applyInDebateOrTeaching:
       'Walk students through Mercury vs. Eddington side-by-side to contrast old-evidence entailment updates with classic prospective prediction.',
@@ -858,7 +858,7 @@ export const addedProtocols: OperationalProtocol[] = [
       {
         phase: '3. Ideal Surgical Intervention Test',
         operation:
-          'Apply Woodward’s test: imagine an unconfounded surgical intervention changing only $X$; ask if $Y$ systematically shifts under an invariant range of manipulations.',
+          'Apply Woodward’s test: imagine an unconfounded surgical intervention changing only `X`; ask if `Y` systematically shifts under an invariant range of manipulations.',
         edgeCaseFailure:
           'Treating correlated indicators of a common cause (barometer needle dropping before a storm; yellow fingers and lung cancer) as causal levers over each other.',
       },
@@ -898,7 +898,7 @@ export const addedProtocols: OperationalProtocol[] = [
         operation:
           'Identify empirical uncertainty gaps and quantify the asymmetric harms of Type I false positives (banning a safe drug) vs. Type II false negatives (approving a lethal carcinogen).',
         edgeCaseFailure:
-          'Pretending statistical defaults like $p < 0.05$ are morally neutral cosmic constants rather than risk-allocation conventions.',
+          'Pretending statistical defaults like `p < 0.05` are morally neutral cosmic constants rather than risk-allocation conventions.',
       },
       {
         phase: '2. Direct vs. Indirect Role Firewall',
@@ -971,7 +971,7 @@ export const addedProtocols: OperationalProtocol[] = [
         operation:
           'Test whether putative biological generalizations admit evolved exceptions (Beatty’s meiotic drive) and whether taxa track phylogenetic lineages (Hull’s species-individuals) rather than eternal essences.',
         edgeCaseFailure:
-          'Expecting species boundaries to behave like atomic numbers ($Z=79$) or dismissing biology for lacking universal exceptionless laws.',
+          'Expecting species boundaries to behave like atomic numbers (`Z=79`) or dismissing biology for lacking universal exceptionless laws.',
       },
       {
         phase: '5. Multilevel Variance Decomposition',

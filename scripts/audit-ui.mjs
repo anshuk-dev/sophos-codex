@@ -547,6 +547,58 @@ with sync_playwright() as p:
         ),
     }
 
+    # 4b. RichText verification & Typography Control verification
+    page.locator("aside.suite-rail button:has-text('Logic & Hetuvidya')").first.click()
+    wait_for_suite_ready(page, "Logic")
+    click_topbar_tab(page, "Concepts & Ladder")
+    page.wait_for_timeout(350)
+    rich_stats = page.evaluate(r"""() => {
+        const text = (document.querySelector('main') || document.body).innerText;
+        const emCount = document.querySelectorAll('main em.rt-em').length;
+        const codeCount = document.querySelectorAll('main code.rt-code').length;
+        const strongCount = document.querySelectorAll('main strong.rt-strong').length;
+        const rawBold = /\*\*[^*\n]+\*\*/.test(text);
+        const rawItalic = /(?:^|\s)\*[A-Za-z][^*\n]{2,40}\*(?=\s|[.,;:!?)])/.test(text);
+        return { emCount, codeCount, strongCount, rawBold, rawItalic };
+    }""")
+    results["richTextCheck"] = {
+        **rich_stats,
+        "ok": rich_stats["emCount"] > 5 and rich_stats["codeCount"] > 5 and not rich_stats["rawBold"] and not rich_stats["rawItalic"],
+    }
+
+    typo_btn = page.locator("header.topbar button[aria-label='Typography controls']")
+    typo_btn.click()
+    page.wait_for_timeout(200)
+    dialog_open = page.locator("header.topbar [role='dialog']").count() > 0
+    page.locator(".typo-popover button:has-text('Garamond')").click()
+    page.locator(".typo-popover button:has-text('XL')").click()
+    page.locator(".typo-popover button:has-text('Airy')").click()
+    page.locator(".typo-popover button:has-text('Wide')").click()
+    page.wait_for_timeout(150)
+    typo_attrs = page.evaluate("""() => ({
+        font: document.documentElement.getAttribute('data-typo-font'),
+        size: document.documentElement.getAttribute('data-typo-size'),
+        leading: document.documentElement.getAttribute('data-typo-leading'),
+        measure: document.documentElement.getAttribute('data-typo-measure'),
+    })""")
+    page.locator(".typo-popover button:has-text('Reset')").click()
+    page.locator(".typo-popover button[aria-label='Close typography controls']").click()
+    page.wait_for_timeout(150)
+    typo_reset_size = page.evaluate("() => document.documentElement.getAttribute('data-typo-size')")
+    results["typographyCheck"] = {
+        "dialogOpened": dialog_open,
+        "applied": typo_attrs,
+        "resetSize": typo_reset_size,
+        "ok": (
+            dialog_open
+            and typo_attrs["font"] == "garamond"
+            and typo_attrs["size"] == "large"
+            and typo_attrs["leading"] == "airy"
+            and typo_attrs["measure"] == "wide"
+            and typo_reset_size == "standard"
+        ),
+    }
+
     # 5. Mobile viewport check (390x844)
     mobile_ctx = browser.new_context(viewport={"width": 390, "height": 844})
     m_page = mobile_ctx.new_page()
@@ -587,6 +639,8 @@ results["passed"] = (
     and all_suites_ok
     and all_tabs_ok
     and results["examCheck"]["ok"]
+    and results["richTextCheck"]["ok"]
+    and results["typographyCheck"]["ok"]
     and results["mobileCheck"]["ok"]
     and no_errors
     and overflow_ok

@@ -1013,14 +1013,14 @@ export const questionsPart1: ExamQuestion[] = [
     sourceAnchor: 'Nelson Elhage et al., "Toy Models of Superposition" (Anthropic, 2022)',
     stem: 'In mechanistic interpretability, how does the *Superposition Hypothesis* explain why individual neurons in large neural networks often appear *polysemantic* (firing for unrelated concepts like cat ears and Python brackets)?',
     options: [
-      'Because real-world features are *sparse* while neuron basis dimensions are scarce, networks pack far more quasi-orthogonal feature directions than there are neurons ($M > N$), spreading individual features across overlapping linear combinations of neurons',
+      'Because real-world features are *sparse* while neuron basis dimensions are scarce, networks pack far more quasi-orthogonal feature directions than there are neurons (`M > N`), spreading individual features across overlapping linear combinations of neurons',
       'Because modern floating-point weights literally exist in quantum entanglement across multiple GPU chips',
       'Because gradient descent deliberately randomizes weights to prevent interpretability researchers from auditing safety',
       'Because polysemantic neurons only occur when a model is undertrained and disappear completely in large frontier transformers',
     ],
     correctIndex: 0,
     correctExplanation:
-      'In a $N$-dimensional activation space, you can have at most $N$ strictly orthogonal directions, *but exponentially many almost-orthogonal directions*! When real-world features activate sparsely (most features off most of the time), minimizing loss incentivizes packing $M \gg N$ features in superposition—making single neurons respond to multiple superimposed features (polysemanticity) and motivating Sparse Autoencoders (SAEs) to unpack them.',
+      'In a `N`-dimensional activation space, you can have at most `N` strictly orthogonal directions, *but exponentially many almost-orthogonal directions*! When real-world features activate sparsely (most features off most of the time), minimizing loss incentivizes packing `M ≫ N` features in superposition—making single neurons respond to multiple superimposed features (polysemanticity) and motivating Sparse Autoencoders (SAEs) to unpack them.',
     teachingTakeaway:
       'Superposition turns individual neurons into crowded radio frequencies carrying overlapping sparse signals, explaining why neuron-by-neuron inspection fails.',
     distractorAnalysis: {
@@ -1242,7 +1242,7 @@ export const questionsPart1: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'Humphreys defines a process as *epistemically opaque* relative to agent $X$ at time $t$ if $X$ does not know all epistemically relevant elements of the process, and *essentially* opaque if it is practically impossible for a human (given bounded memory/time) to trace every relevant step—even when zero corporate secrecy exists.',
+      'Humphreys defines a process as *epistemically opaque* relative to agent `X` at time `t` if `X` does not know all epistemically relevant elements of the process, and *essentially* opaque if it is practically impossible for a human (given bounded memory/time) to trace every relevant step—even when zero corporate secrecy exists.',
     teachingTakeaway:
       'Corporate transparency (open weights) solves proprietary secrecy, *not* essential epistemic opacity.',
     distractorAnalysis: {
@@ -1309,14 +1309,14 @@ export const questionsPart1: ExamQuestion[] = [
     sourceAnchor: 'Gary F. Marcus, The Algebraic Mind (MIT Press, 2001)',
     stem: 'What structural capability did Gary Marcus argue standard multilayer feedforward neural networks lacked in *The Algebraic Mind* (2001), motivating neuro-symbolic hybrids?',
     options: [
-      'Representing abstract *variables* (like $X$ in the identity function $f(X) = X$) and generalizing relationships systematically *outside* the numerical or lexical training range',
+      'Representing abstract *variables* (like `X` in the identity function `f(X) = X`) and generalizing relationships systematically *outside* the numerical or lexical training range',
       'Computing floating-point dot products across layers containing more than three neurons',
       'Recognizing visual textures like grass or fur in static training images',
       'Adjusting weights incrementally using stochastic gradient descent',
     ],
     correctIndex: 0,
     correctExplanation:
-      'Marcus demonstrated that classic MLPs trained on binary representations of the identity function $f(x) = x$ over even numbers failed spectacularly when tested on odd numbers or novel bit positions ("training-space interpolation vs. out-of-distribution extrapolation"), because weights track specific input nodes rather than abstract algebraic variables.',
+      'Marcus demonstrated that classic MLPs trained on binary representations of the identity function `f(x) = x` over even numbers failed spectacularly when tested on odd numbers or novel bit positions ("training-space interpolation vs. out-of-distribution extrapolation"), because weights track specific input nodes rather than abstract algebraic variables.',
     teachingTakeaway:
       'Interpolating smoothly inside a dense training cloud is easy for neural nets; binding abstract variables cleanly beyond training boundaries motivated neuro-symbolic research.',
     distractorAnalysis: {
@@ -1427,7 +1427,7 @@ export const questionsPart1: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'In grokking (originally observed by Power et al., 2022), a small transformer memorizes modular arithmetic $(a + b) \bmod p$ quickly with 0% test accuracy, then suddenly jumps to 100% test accuracy thousands of steps later. Nanda et al. reverse-engineered the weights and discovered the optimizer slowly builds a clean trigonometric/Fourier identity circuit ($\cos(\omega(a+b))$) favored by weight decay because memorizing circuits require higher norm.',
+      'In grokking (originally observed by Power et al., 2022), a small transformer memorizes modular arithmetic `(a + b) mod p` quickly with 0% test accuracy, then suddenly jumps to 100% test accuracy thousands of steps later. Nanda et al. reverse-engineered the weights and discovered the optimizer slowly builds a clean trigonometric/Fourier identity circuit (`cos(ω(a+b))`) favored by weight decay because memorizing circuits require higher norm.',
     teachingTakeaway:
       'Grokking provides concrete mechanistic evidence that SGD + regularization can synthesize genuine general algorithms rather than remaining stuck in lookup memorization.',
     distractorAnalysis: {
@@ -1494,16 +1494,16 @@ export const questionsPart1: ExamQuestion[] = [
     sourceAnchor: 'Alan M. Turing (1950), Hilary Putnam (1960), & Roger Penrose (1994)',
     stem: 'What exact formal gap defeats J. R. Lucas’s (1961) and Roger Penrose’s (1989/1994) attempt to use Gödel’s First Incompleteness Theorem to prove human minds cannot be Turing machines?',
     options: [
-      'To genuinely "see" that a formal system $F$’s Gödel sentence $G_F$ is true, a human would first have to *know for certain that $F$ is sound/consistent*—yet for a human-complex formal brain-program, humans can neither conclusively inspect the massive program nor prove their own absolute consistency without falling into contradiction',
+      'To genuinely "see" that a formal system `F`’s Gödel sentence `G_F` is true, a human would first have to *know for certain that `F` is sound/consistent*—yet for a human-complex formal brain-program, humans can neither conclusively inspect the massive program nor prove their own absolute consistency without falling into contradiction',
       'Gödel’s theorem applies only to geometry, whereas Turing machines compute strictly over English sentences',
       'Turing proved in 1950 that human mathematicians never make arithmetic mistakes, making human brains inconsistent',
       'Penrose conceded that silicon GPUs bypass Gödel’s theorem simply by using floating-point numbers instead of integers',
     ],
     correctIndex: 0,
     correctExplanation:
-      'Gödel’s theorem actually yields the conditional: *If $F$ is consistent, then $G_F$ is true (and unprovable in $F$)*. A machine can easily assert that conditional too! Lucas/Penrose need the human to *know $F$ is consistent* while the machine supposedly cannot. As Turing (1950), Putnam, and Chalmers reply: we cannot verify our own unassailable consistency (especially if our brain code is astronomical or occasionally fallible).',
+      'Gödel’s theorem actually yields the conditional: *If `F` is consistent, then `G_F` is true (and unprovable in `F`)*. A machine can easily assert that conditional too! Lucas/Penrose need the human to *know `F` is consistent* while the machine supposedly cannot. As Turing (1950), Putnam, and Chalmers reply: we cannot verify our own unassailable consistency (especially if our brain code is astronomical or occasionally fallible).',
     teachingTakeaway:
-      'Gödel proves "if consistent, then $G_F$ is true"—not "$G_F$ is unconditionally obvious to biological intuition."',
+      'Gödel proves "if consistent, then `G_F` is true"—not "`G_F` is unconditionally obvious to biological intuition."',
     distractorAnalysis: {
       1: {
         trapName: 'Domain Misattribution',
@@ -1686,7 +1686,7 @@ export const questionsPart1: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'In a naive bag-of-words sum (`John + loves + Mary`), order vanishes ("superposition catastrophe"). Smolensky solved this algebraically via TPR: $\sum_i f_i \otimes r_i$. Because `John` $\otimes$ `AGENT` + `Mary` $\otimes$ `PATIENT` produces a distinct tensor vector from `Mary` $\otimes$ `AGENT` + `John` $\otimes$ `PATIENT`, linear algebra preserves exact compositional role-filler bindings without abandoning continuous distributed representations.',
+      'In a naive bag-of-words sum (`John + loves + Mary`), order vanishes ("superposition catastrophe"). Smolensky solved this algebraically via TPR: `∑ᵢ fᵢ ⊗ rᵢ`. Because `John` `⊗` `AGENT` + `Mary` `⊗` `PATIENT` produces a distinct tensor vector from `Mary` `⊗` `AGENT` + `John` `⊗` `PATIENT`, linear algebra preserves exact compositional role-filler bindings without abandoning continuous distributed representations.',
     teachingTakeaway:
       'Tensor products show how continuous vector geometry can realize structural variable binding rather than collapsing into an unordered bag of activations.',
     distractorAnalysis: {
@@ -1891,7 +1891,7 @@ export const questionsPart1: ExamQuestion[] = [
       3: {
         trapName: 'Single-Bit Collapse',
         whyTempting: 'Confuses binary digits per cell with total machine states.',
-        refutation: 'Each bit has 2 states, so $k$ bits of memory yield $2^k$ astronomical total machine states.',
+        refutation: 'Each bit has 2 states, so `k` bits of memory yield $2^k$ astronomical total machine states.',
       },
     },
   },
@@ -2237,26 +2237,26 @@ export const questionsPart1: ExamQuestion[] = [
     sourceAnchor: 'Giulio Tononi (2004/2014) & Patrick Butlin, Robert Long et al. (2023)',
     stem: 'Why did Butlin, Long et al. (2023) notably *exclude* Integrated Information Theory (IIT) from their primary practical indicator checklist for AI consciousness?',
     options: [
-      'Because IIT’s core quantity ($\Phi$) is computationally intractable to calculate for large systems and implies strict *architecture-specific* claims (often penalizing standard feedforward or simulated Von Neumann software architectures) that remain philosophically and empirically contested',
-      'Because IIT proves that every transformer GPU already achieves infinite $\Phi$ consciousness automatically',
+      'Because IIT’s core quantity (`Φ`) is computationally intractable to calculate for large systems and implies strict *architecture-specific* claims (often penalizing standard feedforward or simulated Von Neumann software architectures) that remain philosophically and empirically contested',
+      'Because IIT proves that every transformer GPU already achieves infinite `Φ` consciousness automatically',
       'Because Giulio Tononi proved in 2023 that biological brains contain zero integrated information',
       'Because IIT applies exclusively to pure text strings rather than physical hardware networks',
     ],
     correctIndex: 0,
     correctExplanation:
-      'Butlin et al. (2023) deliberately prioritized computational functionalist theories (GWT, RPT, HOT, Attention Schema, Predictive Processing) and set aside IIT because: (1) computing exact $\Phi$ scales super-exponentially, making it unusable on billion-parameter nets; and (2) IIT makes strong anti-functionalist substrate/wiring claims (a functionally equivalent feedforward simulation has $\Phi = 0$, whereas a physical grid of inactive XOR gates could have high $\Phi$).',
+      'Butlin et al. (2023) deliberately prioritized computational functionalist theories (GWT, RPT, HOT, Attention Schema, Predictive Processing) and set aside IIT because: (1) computing exact `Φ` scales super-exponentially, making it unusable on billion-parameter nets; and (2) IIT makes strong anti-functionalist substrate/wiring claims (a functionally equivalent feedforward simulation has `Φ = 0`, whereas a physical grid of inactive XOR gates could have high `Φ`).',
     teachingTakeaway:
-      'Under IIT, even an exact functional software simulation on a standard CPU clock can score $\Phi \approx 0$—highlighting how non-functionalist IIT diverges from GWT/HOT.',
+      'Under IIT, even an exact functional software simulation on a standard CPU clock can score `Φ ≈ 0`—highlighting how non-functionalist IIT diverges from GWT/HOT.',
     distractorAnalysis: {
       1: {
-        trapName: 'Opposite $\Phi$ Verdict',
+        trapName: 'Opposite `Φ` Verdict',
         whyTempting: 'Big complex GPUs feel highly integrated.',
-        refutation: 'IIT actually predicts feedforward layers and time-multiplexed Von Neumann architectures have *very low or zero* $\Phi$ compared to densely recurrent analog hardware!',
+        refutation: 'IIT actually predicts feedforward layers and time-multiplexed Von Neumann architectures have *very low or zero* `Φ` compared to densely recurrent analog hardware!',
       },
       2: {
-        trapName: 'Bio-$\Phi$ Denial',
+        trapName: 'Bio-`Φ` Denial',
         whyTempting: 'Random reversal.',
-        refutation: 'Tononi explicitly designed IIT around thalamocortical mammalian brains as high-$\Phi$ paradigms.',
+        refutation: 'Tononi explicitly designed IIT around thalamocortical mammalian brains as high-`Φ` paradigms.',
       },
       3: {
         trapName: 'Text-Only Misreading',
@@ -2460,7 +2460,7 @@ export const questionsPart1: ExamQuestion[] = [
     stem: 'Why must philosophy of AI carefully separate *Turing uncomputability* (like the Halting Problem) from *computational intractability* (like NP-hard or exponential search explosion)?',
     options: [
       'An uncomputable problem cannot be solved by *any* algorithm even given infinite time, whereas an intractable problem *is* computable in principle yet requires astronomical time/memory on realistic hardware—making clever heuristic approximations (like deep nets) vital in practice',
-      'An intractable problem violates Gödel’s theorems, whereas an uncomputable problem runs in constant $O(1)$ time',
+      'An intractable problem violates Gödel’s theorems, whereas an uncomputable problem runs in constant `O(1)` time',
       'Quantum computers solve all uncomputable problems trivially in linear time',
       'Intractable problems exist only inside biological brains and never affect silicon programs',
     ],
@@ -2478,7 +2478,7 @@ export const questionsPart1: ExamQuestion[] = [
       2: {
         trapName: 'Quantum Hypercomputation Myth',
         whyTempting: 'Quantum speedups get exaggerated into magical omnipotence.',
-        refutation: 'Standard quantum circuits remain strictly Turing-computable (BQP $\subseteq$ PSPACE $\subseteq$ Turing-decidable).',
+        refutation: 'Standard quantum circuits remain strictly Turing-computable (BQP `⊆` PSPACE `⊆` Turing-decidable).',
       },
       3: {
         trapName: 'Silicon Immunity Illusion',
@@ -2614,7 +2614,7 @@ export const questionsPart1: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'Functionalists claim "same causal organization $\Rightarrow$ same mentality"—but at *what level*? At pure behavioral grain, Blockhead matches you yet has no mind; at quantum-chemical grain, even two human brains differ slightly and silicon can never match carbon! Thus Chalmers (CSA substate causal topology), Piccinini (mechanistic vehicle-processing level), and Butlin et al. (computational correlates) work hard to identify the principled explanatory grain.',
+      'Functionalists claim "same causal organization `⇒` same mentality"—but at *what level*? At pure behavioral grain, Blockhead matches you yet has no mind; at quantum-chemical grain, even two human brains differ slightly and silicon can never match carbon! Thus Chalmers (CSA substate causal topology), Piccinini (mechanistic vehicle-processing level), and Butlin et al. (computational correlates) work hard to identify the principled explanatory grain.',
     teachingTakeaway:
       'Every claim of "computational equivalence" hides an implicit level-of-abstraction choice—getting that grain right decides both triviality and substrate neutrality.',
     distractorAnalysis: {
@@ -2662,7 +2662,7 @@ export const questionsPart1: ExamQuestion[] = [
       },
       2: {
         trapName: 'Geographic Wordplay',
-        whyTempting: '"Situated" $\to$ location trivia.',
+        whyTempting: '"Situated" `→` location trivia.',
         refutation: 'Knowing Paris’s coordinates from text is ungrounded trivia, not active environmental situatedness.',
       },
       3: {
@@ -2836,7 +2836,7 @@ export const questionsPart1: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'Take a rock sitting on a desk for 10 seconds: its realized micro-states follow one fixed sequence $S_1 \to S_2 \to S_3$. You can arbitrarily rename $S_1, S_2, S_3$ to mimic *any* 3-step inputless FSA run! Now feed a genuine CPU *different* input bits (`0` vs `1` at pin 7): its physical causal laws deterministically branch to completely different outputs reliably. The rock lacks structured counterfactual causal isomorphism.',
+      'Take a rock sitting on a desk for 10 seconds: its realized micro-states follow one fixed sequence `S₁ → S₂ → S₃`. You can arbitrarily rename `S₁, S₂, S₃` to mimic *any* 3-step inputless FSA run! Now feed a genuine CPU *different* input bits (`0` vs `1` at pin 7): its physical causal laws deterministically branch to completely different outputs reliably. The rock lacks structured counterfactual causal isomorphism.',
     teachingTakeaway:
       'What a system *actually did once* is cheap to relabel; what it *lawfully would have done under counterfactual inputs* defines genuine computation.',
     distractorAnalysis: {
@@ -3345,22 +3345,22 @@ export const questionsPart1: ExamQuestion[] = [
     subfield: SF.SEMANTICS,
     topic: 'Twin Earth & LLM Reference',
     sourceAnchor: 'Hilary Putnam (1975) & Dimitri Coelho Mollo & Raphaël Millière (2023)',
-    stem: 'If an exact token-for-token twin of an LLM trained solely on English web text were duplicated inside a simulation on Putnam’s *Twin Earth* (where liquid in rivers is XYZ instead of $\text{H}_2\text{O}$), what puzzle does externalism pose for the LLM’s word `"water"`?',
+    stem: 'If an exact token-for-token twin of an LLM trained solely on English web text were duplicated inside a simulation on Putnam’s *Twin Earth* (where liquid in rivers is XYZ instead of `H₂O`), what puzzle does externalism pose for the LLM’s word `"water"`?',
     options: [
       'If meaning depends partly on causal-historical chains anchoring a community’s language to real environmental kinds (*semantic externalism*), a pure text LLM’s token `"water"` either inherits *deferential external grounding* parasitical on its terrestrial human authors or hangs completely unanchored—not fixed solely by internal vector weights',
-      'Twin Earth proves that silicon computers physically turn liquid XYZ back into $\text{H}_2\text{O}$ during inference',
+      'Twin Earth proves that silicon computers physically turn liquid XYZ back into `H₂O` during inference',
       'Putnam argued internal transformer cosine similarity completely overrides external chemical reality',
       'Because text models never see physical liquids, the word `"water"` ceases to obey grammatical syntax on Twin Earth',
     ],
     correctIndex: 0,
     correctExplanation:
-      'Applying Putnam’s 1975 Twin Earth ("meanings just ain’t in the head") to LLMs illuminates *parasitic/deferential grounding* (explored by Cappelen & Dever, Coelho Mollo & Millière): two internally weight-identical LLMs can have different truth conditions only if anchored externally through their *human training-data causal lineage*—or else internal vector geometry alone leaves reference indeterminate between $\text{H}_2\text{O}$ and XYZ.',
+      'Applying Putnam’s 1975 Twin Earth ("meanings just ain’t in the head") to LLMs illuminates *parasitic/deferential grounding* (explored by Cappelen & Dever, Coelho Mollo & Millière): two internally weight-identical LLMs can have different truth conditions only if anchored externally through their *human training-data causal lineage*—or else internal vector geometry alone leaves reference indeterminate between `H₂O` and XYZ.',
     teachingTakeaway:
       'Does an LLM inherit *derivative historical reference* from human authors who coined its training corpus, or remain unanchored without its own worldly causal links?',
     distractorAnalysis: {
       1: {
         trapName: 'Alchemical Hardware Joke',
-        whyTempting: 'Plays on $\text{H}_2\text{O}$/XYZ.',
+        whyTempting: 'Plays on `H₂O`/XYZ.',
         refutation: 'Semantics concerns reference and truth conditions, never physical alchemy.',
       },
       2: {

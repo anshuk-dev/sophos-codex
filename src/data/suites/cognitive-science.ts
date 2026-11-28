@@ -1775,7 +1775,7 @@ const cognitiveScienceSuite: PhilosophySuite = {
       sourceAnchor: 'Karl Friston, "The Free-Energy Principle: A Unified Brain Theory?" (2010)',
       stem: 'In Friston’s mathematical formulation of the Free Energy Principle, why must an adaptive agent minimize *variational free energy* rather than minimizing *sensory surprisal* directly?',
       options: [
-        'Because computing exact sensory surprisal ($-\\ln P(y|m)$) requires marginalizing over all hidden world states, which is analytically intractable, whereas variational free energy provides a computable upper bound',
+        'Because computing exact sensory surprisal (`-ln P(y|m)`) requires marginalizing over all hidden world states, which is analytically intractable, whereas variational free energy provides a computable upper bound',
         'Because sensory surprisal is always zero for living organisms',
         'Because free energy measures thermodynamic calories burned by skeletal muscles exclusively',
         'Because minimizing surprisal forces organisms into sensory deprivation ("Dark Room Problem") with no upper bound',

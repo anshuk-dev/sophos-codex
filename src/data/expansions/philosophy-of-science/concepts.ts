@@ -411,7 +411,7 @@ export const addedConcepts: CoreConcept[] = [
     intuitiveAnalogy:
       'Trying to measure how impressed a detective should be that a new suspect’s boots fit muddy footprints discovered a century earlier when the detective already assigns probability 1 to those footprints existing.',
     mechanism:
-      'Under strict conditionalization, P(H|E) = P(H) * P(E|H) / P(E); if Mercury’s perihelion anomaly E was already known with P(E) = 1 before General Relativity (H) was formulated, then P(E|H) = 1 too, forcing P(H|E) = P(H) and yielding zero confirmation boost.',
+      'Under strict conditionalization, P(H|E) = P(H) × P(E|H) / P(E); if Mercury’s perihelion anomaly E was already known with P(E) = 1 before General Relativity (H) was formulated, then P(E|H) = 1 too, forcing P(H|E) = P(H) and yielding zero confirmation boost.',
     nuanceAndEdgeCases:
       'Bayesians respond either via counterfactual priors (what P(E) *would* have been before learning E, criticized by Earman as arbitrary) or via Garber’s logical-learning move: what newly gets confirmed is the logical discovery that H *entails* E, whose probability wasn’t yet 1.',
     argueAndTeachPlaybook:

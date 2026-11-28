@@ -118,7 +118,7 @@ export const addedPatterns: RecurringPattern[] = [
       'Poldrack’s Bayesian critique of insula, ACC, and amygdala reverse inference',
       'NeuroSynth meta-analytic selectivity correction vs. single-study blobology',
     ],
-    recognitionCue: 'Reversing conditional direction from $P(\\text{Brain} \\mid \\text{Mind})$ to $P(\\text{Mind} \\mid \\text{Brain})$ without base-rate priors.',
+    recognitionCue: 'Reversing conditional direction from `P(Brain | Mind)` to `P(Mind | Brain)` without base-rate priors.',
     teachingHook: 'Test student intuition with the rain-vs-sprinkler wet sidewalk Bayes calculation before showing insula activation tables.',
     linkedConceptIds: ['neuro-reverse-inference', 'neuro-neural-reuse'],
   },
@@ -408,7 +408,7 @@ export const addedDistractors: KeyDistractor[] = [
     whySmartLearnersFallForIt:
       'Both models explain how an older higher-level science relates to a newer lower-level fundamental theory.',
     exactDistinction:
-      'Nagel derives the *unrevised* laws of $T_R$ directly from $T_B$ via biconditional bridge laws; New Wave constructs a revised analog image $T_R^*$ *inside* $T_B$ and compares how closely $T_R^*$ matches $T_R$ along a retention-to-replacement spectrum.',
+      'Nagel derives the *unrevised* laws of `T_R` directly from `T_B` via biconditional bridge laws; New Wave constructs a revised analog image `T_R*` *inside* `T_B` and compares how closely `T_R*` matches `T_R` along a retention-to-replacement spectrum.',
     primarySourceDisproof: 'John Bickle, Psychoneural Reduction: The New Wave (1998); Clifford Hooker (1981).',
     quickDiagnosticTest: 'Check whether the target theory is logically deduced intact (Nagel) or reconstructed as an approximate model inside neurobiology (New Wave).',
     argueToExposeIt: 'Remember that Newtonian optics wasn’t deduced untouched from Maxwell—it survived as an approximate limiting image.',

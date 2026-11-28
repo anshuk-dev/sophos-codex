@@ -8,6 +8,51 @@ import type {
 
 export type ThemeId = 'bodleian' | 'clarendon' | 'lexicon';
 
+export type ReadingFontId = 'newsreader' | 'garamond' | 'spectral' | 'sans';
+export type ReadingSizeId = 'compact' | 'standard' | 'comfortable' | 'large';
+export type ReadingLeadingId = 'snug' | 'balanced' | 'airy';
+export type ReadingMeasureId = 'focused' | 'standard' | 'wide';
+
+export interface TypographySettings {
+  font: ReadingFontId;
+  size: ReadingSizeId;
+  leading: ReadingLeadingId;
+  measure: ReadingMeasureId;
+}
+
+export const DEFAULT_TYPOGRAPHY: TypographySettings = {
+  font: 'newsreader',
+  size: 'standard',
+  leading: 'balanced',
+  measure: 'standard',
+};
+
+export const READING_FONT_VALUES: Record<ReadingFontId, string> = {
+  newsreader: "'Newsreader', 'EB Garamond', Georgia, serif",
+  garamond: "'EB Garamond', 'Newsreader', Georgia, serif",
+  spectral: "'Spectral', 'Newsreader', Georgia, serif",
+  sans: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+};
+
+export const READING_SIZE_VALUES: Record<ReadingSizeId, string> = {
+  compact: '0.93',
+  standard: '1',
+  comfortable: '1.09',
+  large: '1.18',
+};
+
+export const READING_LEADING_VALUES: Record<ReadingLeadingId, string> = {
+  snug: '1.46',
+  balanced: '1.6',
+  airy: '1.78',
+};
+
+export const READING_MEASURE_VALUES: Record<ReadingMeasureId, string> = {
+  focused: '56ch',
+  standard: '66ch',
+  wide: '76ch',
+};
+
 export type WorkspaceTab =
   | 'concepts'
   | 'chains'
@@ -31,6 +76,7 @@ export interface SuiteProgress {
 export type ProgressMap = Record<string, SuiteProgress>;
 
 const THEME_STORAGE_KEY = 'sophos-codex-theme';
+const TYPOGRAPHY_STORAGE_KEY = 'sophos-codex-typography-v1';
 const PROGRESS_STORAGE_KEY = 'sophos-codex-progress-v1';
 const ACTIVE_SUITE_KEY = 'sophos-codex-active-suite';
 
@@ -72,6 +118,43 @@ export function loadTheme(): ThemeId {
 export function saveTheme(theme: ThemeId): void {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // ignore
+  }
+}
+
+export function loadTypography(): TypographySettings {
+  try {
+    const raw = localStorage.getItem(TYPOGRAPHY_STORAGE_KEY);
+    if (!raw) return DEFAULT_TYPOGRAPHY;
+    const parsed = JSON.parse(raw) as Partial<TypographySettings> | null;
+    if (!parsed || typeof parsed !== 'object') return DEFAULT_TYPOGRAPHY;
+    return {
+      font:
+        parsed.font && parsed.font in READING_FONT_VALUES
+          ? parsed.font
+          : DEFAULT_TYPOGRAPHY.font,
+      size:
+        parsed.size && parsed.size in READING_SIZE_VALUES
+          ? parsed.size
+          : DEFAULT_TYPOGRAPHY.size,
+      leading:
+        parsed.leading && parsed.leading in READING_LEADING_VALUES
+          ? parsed.leading
+          : DEFAULT_TYPOGRAPHY.leading,
+      measure:
+        parsed.measure && parsed.measure in READING_MEASURE_VALUES
+          ? parsed.measure
+          : DEFAULT_TYPOGRAPHY.measure,
+    };
+  } catch {
+    return DEFAULT_TYPOGRAPHY;
+  }
+}
+
+export function saveTypography(settings: TypographySettings): void {
+  try {
+    localStorage.setItem(TYPOGRAPHY_STORAGE_KEY, JSON.stringify(settings));
   } catch {
     // ignore
   }

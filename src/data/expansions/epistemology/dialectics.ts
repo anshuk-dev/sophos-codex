@@ -525,9 +525,9 @@ export const addedArguments: ArgumentReconstruction[] = [
       'P3 (Geometric Projection Theorem): In Euclidean truth-value space, the set of coherent probability functions forms a closed convex polytope whose vertices are the logically possible binary truth-assignments.',
     ],
     bridgeRule:
-      'Strict Dominance Principle: if credence function c* has strictly lower inaccuracy than c in *every* logically possible world, then holding c is epistemically irrational.',
+      'Strict Dominance Principle: if credence function `c*` has strictly lower inaccuracy than c in *every* logically possible world, then holding c is epistemically irrational.',
     conclusion:
-      'For any non-probabilistic credence function c violating Kolmogorov axioms, its orthogonal projection c* onto the probability polytope is strictly closer to truth in *every* possible world; thus rationality epistemically requires Probabilism.',
+      'For any non-probabilistic credence function c violating Kolmogorov axioms, its orthogonal projection `c*` onto the probability polytope is strictly closer to truth in *every* possible world; thus rationality epistemically requires Probabilism.',
     steelmanVersion:
       'Even an agent who refuses all bets on moral grounds remains epistemically irrational if incoherent, because her credences needlessly sabotage pure truth-tracking geometry.',
     classicObjection:

@@ -238,7 +238,7 @@ export const addedChains: ConceptualChain[] = [
         label: 'The Exclusion Squeeze',
         thinkerOrText: 'Jaegwon Kim, Mind in a Physical World (1998)',
         claim:
-          'If P is already a sufficient physical cause of P* and M supervenes on P, irreducible M is excluded into epiphenomenalism.',
+          'If P is already a sufficient physical cause of `P*` and M supervenes on P, irreducible M is excluded into epiphenomenalism.',
         transitionWhy:
           'Critics show the exact same exclusion reasoning threatens chemistry and biology too.',
       },
@@ -817,7 +817,7 @@ export const addedProtocols: OperationalProtocol[] = [
       {
         phase: '2. Map Davidson’s Trilemma vs. Kim’s Property Worry',
         operation:
-          'Check whether mental causation is defended solely at the *extensional event level* (Davidson: same concrete event has both mental and physical descriptions) vs. *property-efficacy* ("causing P* *qua* mental property M").',
+          'Check whether mental causation is defended solely at the *extensional event level* (Davidson: same concrete event has both mental and physical descriptions) vs. *property-efficacy* ("causing `P*` *qua* mental property M").',
         edgeCaseFailure:
           'Missing that Davidson explicitly saves *token event* causation while exposing *mental property* irrelevance unless further defended.',
       },
@@ -847,7 +847,7 @@ export const addedProtocols: OperationalProtocol[] = [
       scenario:
         'A philosopher claims: "Davidson proved mental properties don’t follow strict laws, and strong local supervenience proves mental properties cause actions independently of brain neurons without reducing to physics or risking epiphenomenalism."',
       diagnosis:
-        'Four critical flaws surface under the protocol: (1) Davidson’s *Mental Events* defends token-event causation via extensional physical laws—not independent causal efficacy of irreducible mental *properties* (which Kim targets); (2) Strong *local* supervenience clashes with Putnam/Burge semantic externalism (forcing global supervenience for wide content); (3) Invoking supervenience does *not* escape Kim’s Exclusion Argument—it directly triggers the dilemma that P already suffices for P*, pushing irreducible M toward epiphenomenalism; (4) Securing irreducible mental efficacy requires an explicit anti-exclusion bridge such as Shoemaker’s Subset View or Yablo’s Proportionality.',
+        'Four critical flaws surface under the protocol: (1) Davidson’s *Mental Events* defends token-event causation via extensional physical laws—not independent causal efficacy of irreducible mental *properties* (which Kim targets); (2) Strong *local* supervenience clashes with Putnam/Burge semantic externalism (forcing global supervenience for wide content); (3) Invoking supervenience does *not* escape Kim’s Exclusion Argument—it directly triggers the dilemma that P already suffices for `P*`, pushing irreducible M toward epiphenomenalism; (4) Securing irreducible mental efficacy requires an explicit anti-exclusion bridge such as Shoemaker’s Subset View or Yablo’s Proportionality.',
     },
     applyInDebateOrTeaching:
       'Print Kim’s 4-premise Exclusion Quartet on a slide and ask every speaker claiming to be a "non-reductive physicalist": "Which exact premise (Closure, Exclusion, Irreducibility, or Supervenience) are you reinterpreting, and why?"',

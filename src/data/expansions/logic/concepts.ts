@@ -502,7 +502,7 @@ export const addedConcepts: CoreConcept[] = [
     mechanism:
       'Via Gödel’s Completeness Theorem, Γ is unsatisfiable iff Γ ⊢ ⊥; because every formal proof is a finite sequence of formulas, Γ ⊢ ⊥ uses only finitely many premises Γ₀ ⊆ Γ, so no inconsistent Γ can have every finite subset consistent. (Maltsev and Robinson also gave purely model-theoretic ultraproduct proofs.) Consequence: no single FOL sentence or set of sentences can be true in *all and only finite* structures—add sentences λₙ ("there exist at least n elements") to any theory satisfied by arbitrarily large finite models, and every finite subset is satisfiable, yielding an infinite model!',
     nuanceAndEdgeCases:
-      'Compactness entails that "well-foundedness," "connectedness of graphs," "torsion groups," and "standard natural numbers" (excluding non-standard infinite integers c > 0, 1, 2...) cannot be pinned down in FOL—non-standard arithmetic and Robinson’s Non-Standard Analysis (*ℝ with infinitesimals) exist directly by Compactness!',
+      'Compactness entails that "well-foundedness," "connectedness of graphs," "torsion groups," and "standard natural numbers" (excluding non-standard infinite integers c > 0, 1, 2...) cannot be pinned down in FOL—non-standard arithmetic and Robinson’s Non-Standard Analysis (`ℝ*` with infinitesimals) exist directly by Compactness!',
     argueAndTeachPlaybook:
       'Walk learners through adding a new constant `c` plus axioms `c > 0`, `c > 1`, `c > 2`, ... to Peano Arithmetic: any finite batch is satisfied in standard ℕ by setting `c = max + 1`, so Compactness forces a full non-standard model containing an infinite integer `c`.',
     linkedConceptIds: ['lowenheim-skolem-paradox', 'tennenbaums-theorem', 'lindstroms-theorem'],
@@ -726,7 +726,7 @@ export const addedConcepts: CoreConcept[] = [
     mechanism:
       'Prior’s minimal tense logic K_t pairs forward/backward mirror axioms (p → GPp and p → HFp: if p holds now, it will always have held, and always was going to hold!). To handle Aristotle’s Sea Battle without fatalism, Prior contrasted *Peircean* tense logic (Fφ means "true on ALL future branches"—making Fφ ∨ F¬φ false, dropping Excluded Middle for future contingents) with *Ockhamist* semantics (evaluating formulas relative to a moment–history pair (m, h), where Fφ means true later along *this* history h, keeping Fφ ∨ F¬φ true while settledness □φ checks all histories passing through m).',
     nuanceAndEdgeCases:
-      'Linear Temporal Logic (LTL) and Computation Tree Logic (CTL/CTL* in computer verification) descend directly from Prior’s branching-time distinction between linear paths and quantified path operators (A□, E◇).',
+      'Linear Temporal Logic (LTL) and Computation Tree Logic (`CTL`/`CTL*` in computer verification) descend directly from Prior’s branching-time distinction between linear paths and quantified path operators (A□, E◇).',
     argueAndTeachPlaybook:
       'Tie Prior directly back to the Sea Battle: Ockhamism keeps Excluded Middle ("There will be a sea battle or there won’t") valid on every history h, yet explains why neither branch is *historically necessary* (settled) prior to decision.',
     linkedConceptIds: ['kripke-modal-semantics', 'vagueness-supervaluationism-epistemicism'],
@@ -912,7 +912,7 @@ export const addedConcepts: CoreConcept[] = [
     intuitiveAnalogy:
       'Classical validity acts like a careless detective who accepts "2+2=4, therefore the butler either stole the diamond or didn’t"; Relevance logic demands the evidence actually share topical DNA with the verdict.',
     mechanism:
-      'To enforce *Variable-Sharing* (if ⊢ A → B, then A and B share at least one propositional letter), relevance systems R and E drop the structural rule of *Weakening* (thinning arbitrary unused assumptions) and restrict Disjunctive Syllogism (blocking C. I. Lewis’s explosion proof while preserving extensional vs. intensional conjunction/disjunction splits). Richard Routley and Robert K. Meyer (1972) supplied complete possible-world semantics using a *ternary* accessibility relation Rabc for conditionals (w ⊨ A → B iff ∀b,c (Rwbc ∧ b ⊨ A ⇒ c ⊨ B)) plus the *Routley Star* operation a* for negation (a ⊨ ¬A iff a* ⊭ A), allowing non-classical worlds where both A and ¬A hold.',
+      'To enforce *Variable-Sharing* (if ⊢ A → B, then A and B share at least one propositional letter), relevance systems R and E drop the structural rule of *Weakening* (thinning arbitrary unused assumptions) and restrict Disjunctive Syllogism (blocking C. I. Lewis’s explosion proof while preserving extensional vs. intensional conjunction/disjunction splits). Richard Routley and Robert K. Meyer (1972) supplied complete possible-world semantics using a *ternary* accessibility relation Rabc for conditionals (w ⊨ A → B iff ∀b,c (Rwbc ∧ b ⊨ A ⇒ c ⊨ B)) plus the *Routley Star* operation `a*` for negation (a ⊨ ¬A iff `a*` ⊭ A), allowing non-classical worlds where both A and ¬A hold.',
     nuanceAndEdgeCases:
       'Crucial subtlety: Relevance logic R strictly blocks both Explosion (`A ∧ ¬A ⊢ B`) and unrelated theorem weakening (`A ⊢ B → B`); Belnap’s Variable-Sharing Property guarantees every valid R-entailment `A → B` shares at least one propositional atom, so `(A ∧ ¬A) → (B ∨ ¬B)` fails even though `B ∨ ¬B` is a theorem.',
     argueAndTeachPlaybook:
@@ -920,7 +920,7 @@ export const addedConcepts: CoreConcept[] = [
     linkedConceptIds: ['paraconsistency-dialetheism', 'substructural-linear-logic', 'fde-belnap-dunn-four-valued'],
     linkedSuiteIds: ['philosophy-of-ai', 'epistemology'],
     primarySource: 'Alan Ross Anderson & Nuel Belnap, Entailment Vol. I (1975); Routley & Meyer (1972); Edwin Mares, Relevant Logic (2004)',
-    recallAnchor: 'Relevance drops Weakening + DS; enforces Variable-Sharing Property; Routley–Meyer uses ternary Rabc + Routley star a*.',
+    recallAnchor: 'Relevance drops Weakening + DS; enforces Variable-Sharing Property; Routley–Meyer uses ternary Rabc + Routley star `a*`.',
   },
   {
     id: 'substructural-linear-logic',
@@ -1076,7 +1076,7 @@ export const addedConcepts: CoreConcept[] = [
     intuitiveAnalogy:
       'You trap the Liar inside a third box labeled "Neither True nor False"—and the Liar immediately writes on the box: "This sentence is False OR inside the Neither box!"',
     mechanism:
-      'Suppose a paracomplete theorist declares the classic Liar λ ("λ is false") *neither true nor false* (gappy). Now form the Strengthened Liar λ*: "λ* is either false or gappy" (equivalently, "λ* is NOT true," using *exclusion negation* that returns True on gaps rather than Kleene *choice negation*). If λ* is true, it is false or gappy—contradiction; if λ* is false, it isn’t true—making what it says true! If λ* is gappy, then since it literally says it is false or gappy, it is TRUE! Thus Kripke famously concluded that the "ghost of the Tarski hierarchy is still with us": while Kripke’s object language cannot express its own gappy status ("is not true"), describing that semantics forces ascending to a strictly classical metalanguage!',
+      'Suppose a paracomplete theorist declares the classic Liar λ ("λ is false") *neither true nor false* (gappy). Now form the Strengthened Liar λ*: "λ* is either false or gappy" (equivalently, "`λ*` is NOT true," using *exclusion negation* that returns True on gaps rather than Kleene *choice negation*). If `λ*` is true, it is false or gappy—contradiction; if `λ*` is false, it isn’t true—making what it says true! If `λ*` is gappy, then since it literally says it is false or gappy, it is TRUE! Thus Kripke famously concluded that the "ghost of the Tarski hierarchy is still with us": while Kripke’s object language cannot express its own gappy status ("is not true"), describing that semantics forces ascending to a strictly classical metalanguage!',
     nuanceAndEdgeCases:
       'Revenge hits *dialetheism* equally: if Priest introduces a "just false" (false-only, NOT both) predicate to express what classical theories falsely believe, "This sentence is just false" explodes unless "just false" itself becomes a dialetheia—rendering the dialetheist unable to coherently *reject* non-dialetheias!',
     argueAndTeachPlaybook:

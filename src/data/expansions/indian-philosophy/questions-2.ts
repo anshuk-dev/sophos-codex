@@ -1661,7 +1661,7 @@ export const questionsPart2: ExamQuestion[] = [
       "Because Madhyamaka’s fourfold *catuṣkoṭi* plus three Vedic hymns equals seven",
     ],
     correctIndex: 1,
-    correctExplanation: "Jain logicians (*Malliṣeṇa, Prabhācandra, Vādideva Sūri*) establish why seven is *mathematically complete and minimal*: starting from three basic modes—(1) *syād asti*, (2) *syān nāsti*, and (4) *syād avaktavyaḥ* (where *avaktavya* = simultaneous *asti + nāsti* beyond single utterance)—combining 1, 2, or all 3 yields $\binom{3}{1}+\binom{3}{2}+\binom{3}{3} = 3+3+1 = 7$ distinct non-redundant predications (sequential *asti-nāsti* [3], *asti-avaktavya* [5], *nāsti-avaktavya* [6], *asti-nāsti-avaktavya* [7]).",
+    correctExplanation: "Jain logicians (*Malliṣeṇa, Prabhācandra, Vādideva Sūri*) establish why seven is *mathematically complete and minimal*: starting from three basic modes—(1) *syād asti*, (2) *syān nāsti*, and (4) *syād avaktavyaḥ* (where *avaktavya* = simultaneous *asti + nāsti* beyond single utterance)—combining 1, 2, or all 3 yields `C(3,1)+C(3,2)+C(3,3) = 3+3+1 = 7` distinct non-redundant predications (sequential *asti-nāsti* [3], *asti-avaktavya* [5], *nāsti-avaktavya* [6], *asti-nāsti-avaktavya* [7]).",
     teachingTakeaway: "Combinatorial beauty: 3 primitive modes (*asti, nāsti, avaktavya*) -> 2³ − 1 = **7** non-empty combinations = *saptabhaṅgī*!",
     distractorAnalysis: {
       0: {

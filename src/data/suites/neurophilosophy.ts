@@ -750,12 +750,12 @@ const neurophilosophySuite: PhilosophySuite = {
       tier: 'Basic',
       topic: 'Nagelian Reduction Model',
       sourceAnchor: 'Ernest Nagel, The Structure of Science (1961)',
-      stem: 'Under Ernest Nagel’s classical model of intertheoretic reduction, what is required to reduce psychological theory $T_P$ to neurobiological theory $T_N$?',
+      stem: 'Under Ernest Nagel’s classical model of intertheoretic reduction, what is required to reduce psychological theory `T_P` to neurobiological theory `T_N`?',
       options: [
-        'Bridge laws connecting theoretical terms of $T_P$ with terms of $T_N$, enabling the laws of $T_P$ to be logically deduced from $T_N$ (plus boundary conditions)',
-        'Proof that $T_P$ is completely false and meaningless',
+        'Bridge laws connecting theoretical terms of `T_P` with terms of `T_N`, enabling the laws of `T_P` to be logically deduced from `T_N` (plus boundary conditions)',
+        'Proof that `T_P` is completely false and meaningless',
         'A democratic vote among practicing psychiatrists',
-        'Showing that $T_P$ contains no testable predictions',
+        'Showing that `T_P` contains no testable predictions',
       ],
       correctIndex: 0,
       correctExplanation:
@@ -924,14 +924,14 @@ const neurophilosophySuite: PhilosophySuite = {
       sourceAnchor: 'Clifford Hooker (1981); John Bickle, Psychoneural Reduction (1998)',
       stem: 'How does Hooker and Bickle’s "New Wave Reductionism" modify Nagel’s classical reduction model to accommodate messy empirical science?',
       options: [
-        'Instead of deducing the unrevised higher-level theory $T_R$, it constructs an analog "equipotent image" $T_R^*$ inside the lower-level theory $T_B$ and places the case on a spectrum from smooth retention to elimination',
+        'Instead of deducing the unrevised higher-level theory `T_R`, it constructs an analog "equipotent image" `T_R*` inside the lower-level theory `T_B` and places the case on a spectrum from smooth retention to elimination',
         'It demands direct one-to-one translation of unrevised folk terms into physics',
         'It abandons neuroscience in favor of phenomenology',
         'It insists that every mental state must be identical across all alien species',
       ],
       correctIndex: 0,
       correctExplanation:
-        'New Wave reductionism avoids strict Nagelian bridge laws: neurobiology builds an isomorphic model ($T_R^*$) mimicking the causal relations of psychology, letting researchers evaluate how closely the old theory survives (retention vs. revision vs. elimination).',
+        'New Wave reductionism avoids strict Nagelian bridge laws: neurobiology builds an isomorphic model (`T_R*`) mimicking the causal relations of psychology, letting researchers evaluate how closely the old theory survives (retention vs. revision vs. elimination).',
       distractorAnalysis: {
         1: {
           trapName: 'Nagelian Regression',

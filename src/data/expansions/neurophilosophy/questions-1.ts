@@ -786,7 +786,7 @@ export const questionsPart1: ExamQuestion[] = [
       "View that psychological properties are identical across all physical realizers regardless of substrate",
     ],
     correctIndex: 1,
-    correctExplanation: "Kim's Causal Inheritance Principle holds that whenever a mental property $M$ is realized by physical property $P_i$ on a given occasion, its causal powers on that occasion are entirely inherited from $P_i$. So cross-substrate causal unity among heterogeneous realizers is illusory—forcing local reduction to each realizer.",
+    correctExplanation: "Kim's Causal Inheritance Principle holds that whenever a mental property `M` is realized by physical property `Pᵢ` on a given occasion, its causal powers on that occasion are entirely inherited from `Pᵢ`. So cross-substrate causal unity among heterogeneous realizers is illusory—forcing local reduction to each realizer.",
     teachingTakeaway: "If causal powers belong to physical realizers, there's no residual causal work left for a global multi-realizer mental kind to do—it must split locally.",
     distractorAnalysis: {
       0: {
@@ -1618,15 +1618,15 @@ export const questionsPart1: ExamQuestion[] = [
     subfield: "Intertheoretic Reduction & Mechanistic Explanation",
     topic: "Hooker's New Wave Spectrum",
     sourceAnchor: "Clifford Hooker (1981); John Bickle, Psychoneural Reduction (1998)",
-    stem: "In Hooker and Bickle's New Wave reductionism, the \"image\" $T_R^*$ of a higher-level theory $T_R$ inside the reducing theory $T_B$ can fall at different points on a spectrum. Identify the correct characterization of the spectrum:",
+    stem: "In Hooker and Bickle's New Wave reductionism, the \"image\" `T_R*` of a higher-level theory `T_R` inside the reducing theory `T_B` can fall at different points on a spectrum. Identify the correct characterization of the spectrum:",
     options: [
-      "From perfect deductive identity (classical Nagelian) to complete physical elimination (Churchlandian) depending on how well $T_R^*$ approximates $T_R$",
+      "From perfect deductive identity (classical Nagelian) to complete physical elimination (Churchlandian) depending on how well `T_R*` approximates `T_R`",
       "From local to global reduction depending on how many species are covered by the bridge law",
       "From synchronic to diachronic explanation depending on whether the target is a state or a process",
       "From quantitative to qualitative explanation depending on whether the phenomenon has measurable properties",
     ],
     correctIndex: 0,
-    correctExplanation: "New Wave reductionism places the relationship between $T_R$ and $T_R^*$ on a spectrum: when $T_R^*$ closely matches $T_R$, the reduction is smooth and the original theory is largely retained; as approximation worsens, the original theory is progressively revised; when $T_R^*$ differs dramatically, the original theory approaches elimination.",
+    correctExplanation: "New Wave reductionism places the relationship between `T_R` and `T_R*` on a spectrum: when `T_R*` closely matches `T_R`, the reduction is smooth and the original theory is largely retained; as approximation worsens, the original theory is progressively revised; when `T_R*` differs dramatically, the original theory approaches elimination.",
     teachingTakeaway: "New Wave reductionism dissolves the binary elimination/retention dichotomy into a gradable continuous spectrum.",
     distractorAnalysis: {
       1: {

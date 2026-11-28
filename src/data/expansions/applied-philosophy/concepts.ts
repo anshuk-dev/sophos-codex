@@ -846,11 +846,11 @@ export const addedConcepts: CoreConcept[] = [
     intuitiveAnalogy:
       'Setting an interest rate on your grandchildren’s lungs: a high pure time discount treats agony in 2120 as morally trivial compared to minor comfort today.',
     mechanism:
-      'In the Ramsey equation ($r = \\delta + \\eta g$), economic discounting combines growth-adjusted diminishing marginal utility ($\\eta g$) with pure time preference ($\\delta$). Nicholas Stern and John Broome argue $\\delta$ must be near zero (aside from tiny extinction risk) because mere calendar date does not reduce a person’s moral worth, whereas William Nordhaus uses higher market-calibrated rates. Broome also frames emitting greenhouse gases as an *injustice* (harming others) rather than mere suboptimal charity, while Henry Shue distinguishes *subsistence* from *luxury* emissions.',
+      'In the Ramsey equation (`r = δ + η g`), economic discounting combines growth-adjusted diminishing marginal utility (`η g`) with pure time preference (`δ`). Nicholas Stern and John Broome argue `δ` must be near zero (aside from tiny extinction risk) because mere calendar date does not reduce a person’s moral worth, whereas William Nordhaus uses higher market-calibrated rates. Broome also frames emitting greenhouse gases as an *injustice* (harming others) rather than mere suboptimal charity, while Henry Shue distinguishes *subsistence* from *luxury* emissions.',
     nuanceAndEdgeCases:
       'Philosophers distinguish *individual causal inefficacy* objections (Sinnott-Armstrong: my Sunday drive causes no detectable harm alone) from Broome’s expected-harm and aggregate-justice reply (average lifetime emissions inflict statistical years of lost life, generating strict duties to cut or genuinely offset).',
     argueAndTeachPlaybook:
-      'Always separate $\\eta g$ (discounting *commodities* because future people may be wealthier) from $\\delta$ (discounting *well-being itself* just for occurring later—ethically indefensible impartiality failure).',
+      'Always separate `η g` (discounting *commodities* because future people may be wealthier) from `δ` (discounting *well-being itself* just for occurring later—ethically indefensible impartiality failure).',
     linkedConceptIds: [
       'gardiner-perfect-moral-storm',
       'guha-environmentalism-of-poor',

@@ -1206,8 +1206,8 @@ export const questionsPart1: ExamQuestion[] = [
       "Non-physical Cartesian soul illumination",
     ],
     correctIndex: 0,
-    correctExplanation: "Dretske grounded natural meaning in lawful informational covariance (if state $R$ indicates $F$, conditional probability $P(F|R)$ approaches 1 under channel conditions), later adding teleological functions to allow misrepresentation.",
-    teachingTakeaway: "Dretske’s problem: pure lawful indication cannot be *false* (if $R$ fires without $F$, $R$ didn’t carry information about $F$)—forcing him to add learning periods and functions.",
+    correctExplanation: "Dretske grounded natural meaning in lawful informational covariance (if state `R` indicates `F`, conditional probability `P(F|R)` approaches 1 under channel conditions), later adding teleological functions to allow misrepresentation.",
+    teachingTakeaway: "Dretske’s problem: pure lawful indication cannot be *false* (if `R` fires without `F`, `R` didn’t carry information about `F`)—forcing him to add learning periods and functions.",
     distractorAnalysis: {
       1: {
         trapName: "Social Conventionalism",
@@ -1343,7 +1343,7 @@ export const questionsPart1: ExamQuestion[] = [
       "Children memorize every possible 10-word English question individually from dictionaries",
       "Children initially test the linearly simpler rule (\"move the first *is*\") before parents punish them",
       "Adults routinely use both linear and hierarchical question forms interchangeably",
-      "Children never systematically produce \"*Is the man who tall is happy?\", leaping straight to moving the structurally dominant main-clause *is* despite sparse positive evidence",
+      "Children never systematically produce `*Is the man who tall is happy?`, leaping straight to moving the structurally dominant main-clause *is* despite sparse positive evidence",
     ],
     correctIndex: 3,
     correctExplanation: "Despite encountering few complex relative-clause questions in early speech, children systematically respect hierarchical phrase structure (fronting the matrix auxiliary) and virtually never hypothesize linear-first movement.",
@@ -1521,7 +1521,7 @@ export const questionsPart1: ExamQuestion[] = [
       "By taking outer products of distinct structural role vectors (Agent, Patient) with filler vectors (John, Mary) and summing them into one high-dimensional distributed pattern",
     ],
     correctIndex: 3,
-    correctExplanation: "Outer tensor products bind $Role_1 \\otimes Filler_1 + Role_2 \\otimes Filler_2$ algebraically inside continuous vector space, preserving distinct structural bindings ($Agent \\otimes John + Patient \\otimes Mary \\neq Agent \\otimes Mary + Patient \\otimes John$).",
+    correctExplanation: "Outer tensor products bind `Role₁ ⊗ Filler₁ + Role₂ ⊗ Filler₂` algebraically inside continuous vector space, preserving distinct structural bindings (`Agent ⊗ John + Patient ⊗ Mary ≠ Agent ⊗ Mary + Patient ⊗ John`).",
     teachingTakeaway: "Tensor products refute the claim that distributed vectors are merely unstructured \"bags of features.\"",
     distractorAnalysis: {
       0: {
@@ -1548,7 +1548,7 @@ export const questionsPart1: ExamQuestion[] = [
     subfield: "Connectionism, Neural Networks & Dynamical Systems",
     topic: "Marcus’s Training-Space Extrapolation Test",
     sourceAnchor: "Gary F. Marcus, The Algebraic Mind (2001)",
-    stem: "Why does Gary Marcus conclude standard feed-forward multilayer perceptrons fail to learn universal algebraic rules (like identity $f(x)=x$ or ABA patterns)?",
+    stem: "Why does Gary Marcus conclude standard feed-forward multilayer perceptrons fail to learn universal algebraic rules (like identity `f(x)=x` or ABA patterns)?",
     options: [
       "Because digital computers cannot multiply floating-point numbers",
       "Because weights attach to specific input nodes rather than abstract variables, trained networks fail to extrapolate relations to novel inputs lying outside the training space",
@@ -1626,7 +1626,7 @@ export const questionsPart1: ExamQuestion[] = [
       "Because neither pets nor fish exist as biological categories",
     ],
     correctIndex: 2,
-    correctExplanation: "Under fuzzy set intersection ($\\min$) or prototype feature averaging, a guppy (atypical pet, atypical fish) cannot end up MORE typical of PET FISH than of PET or FISH—directly contradicting human judgments.",
+    correctExplanation: "Under fuzzy set intersection (`min`) or prototype feature averaging, a guppy (atypical pet, atypical fish) cannot end up MORE typical of PET FISH than of PET or FISH—directly contradicting human judgments.",
     teachingTakeaway: "Remember Fodor & Lepore’s follow-up: emergent features (like \"lives in a glass bowl\") come from *world knowledge* about pet fish, not composing prototype vectors.",
     distractorAnalysis: {
       0: {
@@ -3446,7 +3446,7 @@ export const questionsPart1: ExamQuestion[] = [
       "By choosing purely random actions without updating generative beliefs",
     ],
     correctIndex: 1,
-    correctExplanation: "Because active inference evaluates future policies under *expected* free energy $G(\\pi)$, actions maximize both expected preferred outcomes (pragmatic utility) and mutual information gain reducing posterior ambiguity (epistemic foraging)—naturally driving exploration before sitting passively.",
+    correctExplanation: "Because active inference evaluates future policies under *expected* free energy `G(π)`, actions maximize both expected preferred outcomes (pragmatic utility) and mutual information gain reducing posterior ambiguity (epistemic foraging)—naturally driving exploration before sitting passively.",
     teachingTakeaway: "Expected Free Energy = Epistemic Gain (curiosity/uncertainty reduction) + Pragmatic Value (expected goal realization).",
     distractorAnalysis: {
       0: {

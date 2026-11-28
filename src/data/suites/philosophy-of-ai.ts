@@ -294,14 +294,14 @@ const philosophyOfAiSuite: PhilosophySuite = {
       proponent: 'J. R. Lucas & Roger Penrose',
       sourceWork: 'Lucas, "Minds, Machines and Gödel" (1961); Penrose, Shadows of the Mind (1994)',
       premises: [
-        'Suppose human mathematical reasoning is completely equivalent to a formal algorithmic Turing machine $M$ (corresponding to a sound formal system $F$ containing arithmetic).',
-        'By Gödel’s First Incompleteness Theorem, if $F$ is consistent, $F$ cannot prove its own Gödel sentence $G(F)$ ("This sentence is not provable in $F$").',
-        'Yet a human mathematician, recognizing $F$’s soundness, can immediately "see" that $G(F)$ must be true—contradicting the assumption that human mathematical insight equals $M$.',
+        'Suppose human mathematical reasoning is completely equivalent to a formal algorithmic Turing machine `M` (corresponding to a sound formal system `F` containing arithmetic).',
+        'By Gödel’s First Incompleteness Theorem, if `F` is consistent, `F` cannot prove its own Gödel sentence `G(F)` ("This sentence is not provable in `F`").',
+        'Yet a human mathematician, recognizing `F`’s soundness, can immediately "see" that `G(F)` must be true—contradicting the assumption that human mathematical insight equals `M`.',
       ],
       conclusion:
         'Therefore, human mathematical understanding is non-algorithmic and cannot be captured by any classical Turing machine.',
       classicObjection:
-        'Hilary Putnam (1960), George Boolos, and David Chalmers (1995) point out the *consistency/identification loophole*: to deduce $G(F)$ is true, the mathematician must know *both* that $M$ is their exact formal system *and* that $M$ is consistent/sound—which Gödel’s Second Incompleteness Theorem proves $M$ itself cannot prove! Moreover, humans are fallible and inconsistent rather than idealized sound Turing machines.',
+        'Hilary Putnam (1960), George Boolos, and David Chalmers (1995) point out the *consistency/identification loophole*: to deduce `G(F)` is true, the mathematician must know *both* that `M` is their exact formal system *and* that `M` is consistent/sound—which Gödel’s Second Incompleteness Theorem proves `M` itself cannot prove! Moreover, humans are fallible and inconsistent rather than idealized sound Turing machines.',
       counterReply:
         'Penrose (1994) invokes *idealized* unassailable mathematical consensus and introduces "non-computational" quantum-gravity objective reduction (Orch-OR) in microtubules; logicians respond that even idealized human arithmetic consistency remains an unprovable faith-leap rather than an algorithmic refutation.',
     },
@@ -466,7 +466,7 @@ const philosophyOfAiSuite: PhilosophySuite = {
       whySmartLearnersFallForIt:
         'Humans intuitively feel they "step outside" formal axioms to see Gödel sentences are true.',
       exactDistinction:
-        'Seeing $G(F)$ is true *if $F$ is consistent* is trivial even for a machine—the catch is proving $F$ *is* consistent and knowing which formal system $F$ describes your own mind, neither of which humans can rigorously establish.',
+        'Seeing `G(F)` is true *if `F` is consistent* is trivial even for a machine—the catch is proving `F` *is* consistent and knowing which formal system `F` describes your own mind, neither of which humans can rigorously establish.',
     },
   ],
   questions: [
@@ -1403,12 +1403,12 @@ const philosophyOfAiSuite: PhilosophySuite = {
       options: [
         'Penrose forgot what a Turing machine tape is',
         'Gödel’s theorem applies only to geometry, not arithmetic',
-        'Penrose assumes we can *know* human mathematical belief is consistent and sound ($F$ is sound), yet any formal proof of $G(F)$ requires proving/knowing $F$’s soundness—and an AI system can equally assert "if I am sound, $G(F)$ holds," leaving human and machine epistemically symmetrical',
+        'Penrose assumes we can *know* human mathematical belief is consistent and sound (`F` is sound), yet any formal proof of `G(F)` requires proving/knowing `F`’s soundness—and an AI system can equally assert "if I am sound, `G(F)` holds," leaving human and machine epistemically symmetrical',
         'Microtubules do not exist inside eukaryotic neurons',
       ],
       correctIndex: 2,
       correctExplanation:
-        'As Putnam (1960) and Chalmers (1995) showed, we have no infallible mathematical guarantee of our *own* idealized soundness/consistency; an AI could equally recognize $Sound(F) \\to G(F)$, and human conviction of our soundness is neither formal proof nor superior to an AI’s self-trust.',
+        'As Putnam (1960) and Chalmers (1995) showed, we have no infallible mathematical guarantee of our *own* idealized soundness/consistency; an AI could equally recognize `Sound(F) → G(F)`, and human conviction of our soundness is neither formal proof nor superior to an AI’s self-trust.',
       distractorAnalysis: {
         0: {
           trapName: 'Competence Insult',

@@ -1349,7 +1349,7 @@ export const questions1: ExamQuestion[] = [
     ],
     correctIndex: 0,
     correctExplanation:
-      'Strict conditionalization updates via P_new(H) = P_old(H|E) only when P_new(E) = 1. Jeffrey recognized that uncertain sensory impressions shift our credence across a partition {E_i} (e.g., Blue=0.7, Green=0.2, Violet=0.1) without reaching 1. His rule updates P_new(H) = sum_i P_old(H|E_i) * P_new(E_i), preserving "rigidity" of conditional probabilities P(H|E_i).',
+      'Strict conditionalization updates via P_new(H) = P_old(H|E) only when P_new(E) = 1. Jeffrey recognized that uncertain sensory impressions shift our credence across a partition {E_i} (e.g., Blue=0.7, Green=0.2, Violet=0.1) without reaching 1. His rule updates P_new(H) = sum_i P_old(H|E_i) × P_new(E_i), preserving "rigidity" of conditional probabilities P(H|E_i).',
     teachingTakeaway:
       'Jeffrey Conditionalization lets Bayesians learn from uncertain sensory evidence without pretending perception grants credence 1.0.',
     distractorAnalysis: {
@@ -3347,7 +3347,7 @@ export const questions1: ExamQuestion[] = [
     ],
     correctIndex: 3,
     correctExplanation:
-      'If P(E) = 1 already, then standard Bayes’s theorem yields P(T|E) = P(T)*P(E|T)/P(E) = P(T)*1/1 = P(T)—zero confirmation! Counterfactual solutions ("imagine subtracting E") run into coherence issues. Garber famously localized the learning in *bounded rationality*: physicists didn’t learn E (old evidence); they learned the *deductive derivation* "T entails E" (which previously had credence < 1), updating P_new(T) = P_old(T | "T ⊢ E").',
+      'If P(E) = 1 already, then standard Bayes’s theorem yields P(T|E) = P(T)·P(E|T)/P(E) = P(T)·1/1 = P(T)—zero confirmation! Counterfactual solutions ("imagine subtracting E") run into coherence issues. Garber famously localized the learning in *bounded rationality*: physicists didn’t learn E (old evidence); they learned the *deductive derivation* "T entails E" (which previously had credence < 1), updating P_new(T) = P_old(T | "T ⊢ E").',
     teachingTakeaway:
       'Garber resolves Old Evidence by relaxing ideal logical omniscience: discovering a deductive link between theory and known data IS genuinely new evidence!',
     distractorAnalysis: {

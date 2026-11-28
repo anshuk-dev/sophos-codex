@@ -179,7 +179,7 @@ export const addedPatterns: RecurringPattern[] = [
       'Moral hazards multiply when actors capture concentrated near-term benefits while dispersing irreversible harms across borders and unborn centuries lacking retaliatory power.',
     canonicalExamples: [
       'Gardiner’s Perfect Moral Storm (global, intergenerational, theoretical storms)',
-      'Broome & Stern vs. Nordhaus on pure time preference ($\delta$) in climate discounting',
+      'Broome & Stern vs. Nordhaus on pure time preference (`δ`) in climate discounting',
     ],
     recognitionCue:
       'Look for asymmetric time horizons where victims are unborn and models justify delay via steep discount rates.',
@@ -408,7 +408,7 @@ export const addedCrossConnections: CrossConnection[] = [
     keyContrast:
       'Axiology analyzes formal value structures (organic unities, fitting attitudes, parity) abstractly, whereas applied philosophy turns them into life-or-death triage and climate discount rules.',
     teachingBridge:
-      'Use QALYs vs. Fair Innings and pure time preference ($\delta$) to show students why abstract axiological commensurability immediately changes hospital beds and carbon budgets.',
+      'Use QALYs vs. Fair Innings and pure time preference (`δ`) to show students why abstract axiological commensurability immediately changes hospital beds and carbon budgets.',
   },
   {
     targetSuiteId: 'social-philosophy',
@@ -474,7 +474,7 @@ export const addedCrossConnections: CrossConnection[] = [
     keyContrast:
       'Emerging fields surveys cutting-edge frontiers (X-phi, digital reality+, longtermism), whereas applied philosophy binds those insights to legal, environmental, and data-governance duties today.',
     teachingBridge:
-      'Use Floridi’s four laws of the infosphere and Broome’s climate discounting ($\delta \approx 0$) to link long-term global ethics to immediate policy rules.',
+      'Use Floridi’s four laws of the infosphere and Broome’s climate discounting (`δ ≈ 0`) to link long-term global ethics to immediate policy rules.',
   },
   {
     targetSuiteId: 'recent-philosophy',
@@ -715,17 +715,17 @@ export const addedDistractors: KeyDistractor[] = [
     trapName: 'Climate Discounting = Pure Time Discount Confusion',
     subfield: 'Environmental & Climate Ethics',
     severity: 'Lethal',
-    confusedPair: 'Diminishing marginal utility of richer future wealth ($\\eta g$) vs. Pure time preference ($\\delta$)',
+    confusedPair: 'Diminishing marginal utility of richer future wealth (`η g`) vs. Pure time preference (`δ`)',
     whySmartLearnersFallForIt:
       'Economic climate models quote one headline social discount rate (e.g., 1.4% vs. 5%), hiding the ethical difference between its two terms.',
     exactDistinction:
-      'Discounting future *dollars* ($\eta g$) assumes future societies are wealthier and value an extra dollar less; discounting future *well-being itself* ($\delta$) treats agony in 2100 as morally inferior solely because it happens later—which Broome and Stern reject as ethically indefensible.',
+      'Discounting future *dollars* (`η g`) assumes future societies are wealthier and value an extra dollar less; discounting future *well-being itself* (`δ`) treats agony in 2100 as morally inferior solely because it happens later—which Broome and Stern reject as ethically indefensible.',
     primarySourceDisproof:
-      'John Broome, Climate Matters (2012), Ch. 8; Stern Review (2007): $\\delta$ represents pure time preference on well-being and must stay near zero except for tiny existential-extinction hazards.',
+      'John Broome, Climate Matters (2012), Ch. 8; Stern Review (2007): `δ` represents pure time preference on well-being and must stay near zero except for tiny existential-extinction hazards.',
     quickDiagnosticTest:
-      'Decompose $r = \\delta + \\eta g$: if an argument treats distant future *suffering/deaths* (not merely rich consumers’ luxury dollars) as less weighty by date alone, that’s pure time preference bias.',
+      'Decompose `r = δ + η g`: if an argument treats distant future *suffering/deaths* (not merely rich consumers’ luxury dollars) as less weighty by date alone, that’s pure time preference bias.',
     argueToExposeIt:
-      'Ask an economist using a 3% $\\delta$: "Would saving one child from choking today outweigh letting 100 children choke fifty years from now purely because of the calendar?"',
+      'Ask an economist using a 3% `δ`: "Would saving one child from choking today outweigh letting 100 children choke fifty years from now purely because of the calendar?"',
   },
   {
     id: 'dist-raz-authority-moral-truth',
