@@ -1,4 +1,10 @@
-import type { DifficultyTier, ExamQuestion, SuiteGroup } from '../types/philosophy';
+import type {
+  DifficultyTier,
+  ExamQuestion,
+  PhilosophySuite,
+  SubfieldOverview,
+  SuiteGroup,
+} from '../types/philosophy';
 
 export type ThemeId = 'bodleian' | 'clarendon' | 'lexicon';
 
@@ -7,6 +13,7 @@ export type WorkspaceTab =
   | 'chains'
   | 'operational'
   | 'patterns'
+  | 'argue'
   | 'exam';
 
 export type ExamMode = 'study' | 'exam';
@@ -218,4 +225,108 @@ export function getTierPillClass(tier: DifficultyTier): string {
     case 'Expert':
       return 'ledger-pill is-danger';
   }
+}
+
+export function getSeverityPillClass(
+  severity?: 'Classic' | 'Subtle' | 'Lethal',
+): string {
+  switch (severity) {
+    case 'Lethal':
+      return 'ledger-pill is-danger';
+    case 'Subtle':
+      return 'ledger-pill is-warn';
+    case 'Classic':
+    default:
+      return 'ledger-pill is-accent';
+  }
+}
+
+function normalizeSubfieldToken(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export interface SubfieldFilterOption {
+  id: string;
+  name: string;
+  overview?: SubfieldOverview;
+}
+
+export function buildSubfieldOptions(
+  suite: PhilosophySuite,
+): SubfieldFilterOption[] {
+  const options: SubfieldFilterOption[] = [];
+  const seenTokens = new Set<string>();
+
+  for (const sf of suite.subfields ?? []) {
+    options.push({ id: sf.id, name: sf.name, overview: sf });
+    seenTokens.add(normalizeSubfieldToken(sf.id));
+    seenTokens.add(normalizeSubfieldToken(sf.name));
+  }
+
+  const candidateTags: (string | undefined)[] = [
+    ...suite.coreConcepts.map((c) => c.subfield),
+    ...suite.conceptualChains.map((c) => c.subfield),
+    ...suite.argumentReconstructions.map((a) => a.subfield),
+    ...suite.connectionsAndPatterns.recurringPatterns.map((p) => p.subfield),
+    ...suite.keyDistractors.map((d) => d.subfield),
+    ...(suite.teachingScripts ?? []).map((t) => t.subfield),
+    ...suite.questions.map((q) => q.subfield),
+  ];
+
+  for (const tag of candidateTags) {
+    if (!tag) continue;
+    const tok = normalizeSubfieldToken(tag);
+    if (!tok || seenTokens.has(tok)) continue;
+    seenTokens.add(tok);
+    options.push({ id: tag, name: tag });
+  }
+
+  return options;
+}
+
+export function matchesSubfield(
+  selectedSubfieldId: string,
+  itemSubfield: string | undefined,
+  subfields?: SubfieldOverview[],
+): boolean {
+  if (selectedSubfieldId === 'All') return true;
+  if (!itemSubfield) return false;
+  if (itemSubfield === selectedSubfieldId) return true;
+
+  const selectedTok = normalizeSubfieldToken(selectedSubfieldId);
+  const itemTok = normalizeSubfieldToken(itemSubfield);
+  if (selectedTok === itemTok) return true;
+
+  const matchOverview = (subfields ?? []).find(
+    (sf) =>
+      sf.id === selectedSubfieldId ||
+      normalizeSubfieldToken(sf.id) === selectedTok ||
+      normalizeSubfieldToken(sf.name) === selectedTok,
+  );
+  if (!matchOverview) return false;
+
+  return (
+    itemTok === normalizeSubfieldToken(matchOverview.id) ||
+    itemTok === normalizeSubfieldToken(matchOverview.name)
+  );
+}
+
+export function resolveSubfieldLabel(
+  itemSubfield: string | undefined,
+  subfields?: SubfieldOverview[],
+): string | null {
+  if (!itemSubfield) return null;
+  const tok = normalizeSubfieldToken(itemSubfield);
+  const match = (subfields ?? []).find(
+    (sf) =>
+      sf.id === itemSubfield ||
+      normalizeSubfieldToken(sf.id) === tok ||
+      normalizeSubfieldToken(sf.name) === tok,
+  );
+  return match ? match.name : itemSubfield;
 }

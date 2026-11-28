@@ -2,32 +2,101 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  ArrowUpRight,
   BookMarked,
   CheckCircle2,
+  ChevronDown,
+  Compass,
+  Link2,
+  Search,
+  X,
   XCircle,
 } from 'lucide-react';
-import type { DifficultyTier, PhilosophySuite } from '../../types/philosophy';
-import { TIERS, getTierPillClass } from '../../utils/storage';
+import { SUITE_CATALOG } from '../../data/registry';
+import type {
+  CoreConcept,
+  DifficultyTier,
+  PhilosophySuite,
+} from '../../types/philosophy';
+import {
+  TIERS,
+  buildSubfieldOptions,
+  getTierPillClass,
+  matchesSubfield,
+  resolveSubfieldLabel,
+} from '../../utils/storage';
 
 interface ConceptsLadderViewProps {
   suite: PhilosophySuite;
+  focusConceptTarget?: { id: string; nonce: number } | null;
   onPracticeTier: (tier: DifficultyTier) => void;
   onJumpToExam: () => void;
+  onJumpToSuite: (suiteId: string) => void;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
 export function ConceptsLadderView({
   suite,
+  focusConceptTarget = null,
   onPracticeTier,
   onJumpToExam,
+  onJumpToSuite,
 }: ConceptsLadderViewProps) {
   const [selectedTier, setSelectedTier] = useState<'All' | DifficultyTier>('All');
+  const [selectedSubfield, setSelectedSubfield] = useState<string>('All');
+  const [conceptQuery, setConceptQuery] = useState('');
+  const [dossierOpen, setDossierOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1100 : true,
+  );
+  const [inspectedSubfieldId, setInspectedSubfieldId] = useState<string | null>(
+    null,
+  );
+  const [highlightedConceptId, setHighlightedConceptId] = useState<
+    string | null
+  >(null);
   const [specimenChoice, setSpecimenChoice] = useState<number | null>(null);
 
   useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 1100) {
+        setDossierOpen(true);
+      }
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
     setSpecimenChoice(null);
-  }, [suite.id]);
+    setSelectedTier('All');
+    setSelectedSubfield('All');
+    setConceptQuery('');
+    setDossierOpen(
+      typeof window !== 'undefined' ? window.innerWidth >= 1100 : true,
+    );
+    setInspectedSubfieldId(suite.subfields?.[0]?.id ?? null);
+    setHighlightedConceptId(null);
+  }, [suite.id, suite.subfields]);
+
+  const subfieldOptions = useMemo(() => buildSubfieldOptions(suite), [suite]);
+  const hasAtlas = (suite.subfields?.length ?? 0) > 0;
+
+  const conceptMap = useMemo(() => {
+    const map = new Map<string, CoreConcept>();
+    for (const c of suite.coreConcepts) {
+      map.set(c.id, c);
+    }
+    return map;
+  }, [suite.coreConcepts]);
+
+  const suiteMetaMap = useMemo(() => {
+    const map = new Map<string, { code: string; title: string }>();
+    for (const meta of SUITE_CATALOG) {
+      map.set(meta.id, { code: meta.code, title: meta.title });
+    }
+    return map;
+  }, []);
 
   const specimenQuestion = useMemo(() => {
     return (
@@ -37,10 +106,79 @@ export function ConceptsLadderView({
     );
   }, [suite.questions]);
 
+  const conceptsInSubfield = useMemo(() => {
+    if (selectedSubfield === 'All') return suite.coreConcepts;
+    return suite.coreConcepts.filter((c) =>
+      matchesSubfield(selectedSubfield, c.subfield, suite.subfields),
+    );
+  }, [suite.coreConcepts, selectedSubfield, suite.subfields]);
+
   const filteredConcepts = useMemo(() => {
-    if (selectedTier === 'All') return suite.coreConcepts;
-    return suite.coreConcepts.filter((c) => c.tier === selectedTier);
-  }, [suite.coreConcepts, selectedTier]);
+    const q = conceptQuery.trim().toLowerCase();
+    return conceptsInSubfield.filter((c) => {
+      if (selectedTier !== 'All' && c.tier !== selectedTier) return false;
+      if (!q) return true;
+      return (
+        c.name.toLowerCase().includes(q) ||
+        c.definition.toLowerCase().includes(q) ||
+        c.mechanism.toLowerCase().includes(q) ||
+        (c.intuitiveAnalogy?.toLowerCase().includes(q) ?? false) ||
+        (c.nuanceAndEdgeCases?.toLowerCase().includes(q) ?? false) ||
+        (c.argueAndTeachPlaybook?.toLowerCase().includes(q) ?? false) ||
+        c.primarySource.toLowerCase().includes(q) ||
+        c.recallAnchor.toLowerCase().includes(q) ||
+        (c.subfield?.toLowerCase().includes(q) ?? false)
+      );
+    });
+  }, [conceptsInSubfield, selectedTier, conceptQuery]);
+
+  const scrollAndHighlightConcept = (conceptId: string) => {
+    const isCurrentlyVisible = filteredConcepts.some((c) => c.id === conceptId);
+    if (!isCurrentlyVisible) {
+      setSelectedSubfield('All');
+      setSelectedTier('All');
+      setConceptQuery('');
+    }
+    setHighlightedConceptId(conceptId);
+    window.setTimeout(() => {
+      const el = document.getElementById(`concept-${conceptId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 60);
+  };
+
+  useEffect(() => {
+    if (!focusConceptTarget) return;
+    if (conceptMap.has(focusConceptTarget.id)) {
+      scrollAndHighlightConcept(focusConceptTarget.id);
+    }
+  }, [focusConceptTarget, conceptMap]);
+
+  useEffect(() => {
+    if (!highlightedConceptId) return;
+    const timer = window.setTimeout(() => {
+      setHighlightedConceptId(null);
+    }, 3200);
+    return () => window.clearTimeout(timer);
+  }, [highlightedConceptId]);
+
+  const activeSubfieldOverview = useMemo(() => {
+    if (!suite.subfields || suite.subfields.length === 0) return null;
+    if (selectedSubfield !== 'All') {
+      return (
+        suite.subfields.find((sf) => sf.id === selectedSubfield) ??
+        suite.subfields[0]
+      );
+    }
+    if (inspectedSubfieldId) {
+      return (
+        suite.subfields.find((sf) => sf.id === inspectedSubfieldId) ??
+        suite.subfields[0]
+      );
+    }
+    return suite.subfields[0];
+  }, [suite.subfields, selectedSubfield, inspectedSubfieldId]);
 
   const specimenSelectedTrap =
     specimenQuestion &&
@@ -51,16 +189,21 @@ export function ConceptsLadderView({
         ? Object.values(specimenQuestion.distractorAnalysis)[0]
         : undefined;
 
+  const hasActiveFilters =
+    selectedSubfield !== 'All' ||
+    selectedTier !== 'All' ||
+    conceptQuery.trim().length > 0;
+
   return (
     <div>
       {/* Basic-to-Expert Progression Ladder (2x2 Grid) */}
       <section className="section-block" aria-labelledby="ladder-heading">
-        <div className="section-head" style={{ marginBottom: 7 }}>
+        <div className="section-head" style={{ marginBottom: 6 }}>
           <div>
             <h2
               id="ladder-heading"
               className="section-title"
-              style={{ fontSize: '1.22rem' }}
+              style={{ fontSize: '1.2rem' }}
             >
               Basic-to-Expert Progression Ladder
             </h2>
@@ -102,14 +245,14 @@ export function ConceptsLadderView({
         <section
           className="section-block"
           aria-labelledby="specimen-heading"
-          style={{ marginTop: 12 }}
+          style={{ marginTop: 16 }}
         >
           <article className="surface-panel specimen-panel">
-            <div className="concept-head" style={{ marginBottom: 6 }}>
+            <div className="concept-head" style={{ marginBottom: 5 }}>
               <h2
                 id="specimen-heading"
                 className="section-title"
-                style={{ fontSize: '1.12rem' }}
+                style={{ fontSize: '1.1rem' }}
               >
                 Live Diagnostic Specimen
               </h2>
@@ -121,6 +264,14 @@ export function ConceptsLadderView({
                   Q{String(specimenQuestion.number).padStart(2, '0')} ·{' '}
                   {specimenQuestion.topic}
                 </span>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={onJumpToExam}
+                >
+                  <span>Full {suite.questions.length}-Q Bank</span>
+                  <ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" />
+                </button>
               </div>
             </div>
 
@@ -176,7 +327,7 @@ export function ConceptsLadderView({
               })}
             </div>
 
-            {specimenChoice !== null ? (
+            {specimenChoice !== null && (
               <div className="specimen-feedback">
                 <div className="specimen-feedback-correct">
                   <strong>
@@ -215,53 +366,59 @@ export function ConceptsLadderView({
                     className="btn btn-primary btn-sm"
                     onClick={onJumpToExam}
                   >
-                    <span>Continue in Full 50-Q Exam</span>
+                    <span>
+                      Continue in Full {suite.questions.length}-Q Exam
+                    </span>
                     <ArrowRight size={13} strokeWidth={1.8} aria-hidden="true" />
                   </button>
                 </div>
-              </div>
-            ) : (
-              <div
-                style={{
-                  marginTop: 10,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 10,
-                  fontSize: '0.78rem',
-                  color: 'var(--ink-muted)',
-                }}
-              >
-                <span>
-                  Select an option above to reveal primary-source justification
-                  and distractor trap analysis.
-                </span>
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  onClick={onJumpToExam}
-                  style={{ flexShrink: 0 }}
-                >
-                  <span>Full 50-Q Bank</span>
-                  <ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" />
-                </button>
               </div>
             )}
           </article>
         </section>
       )}
 
-      {/* Core Concepts & Technical Mechanics */}
+      {/* Core Concepts & Subfield Atlas */}
       <section className="section-block" aria-labelledby="concepts-heading">
         <div className="section-head">
           <div>
             <h2 id="concepts-heading" className="section-title">
-              Core Concepts &amp; Mechanics
+              Core Concepts &amp; Subfield Atlas ({suite.coreConcepts.length})
             </h2>
             <p className="section-desc">
-              Each concept states its canonical definition, operational
-              mechanism, primary-source anchor, and recall cue.
+              Explore subfields, canonical definitions, intuitive analogies,
+              operational mechanisms, edge-case nuances, and seminar playbooks.
             </p>
+          </div>
+        </div>
+
+        {/* Concept Search + Tier Filter Bar */}
+        <div className="workbench-filter-bar">
+          <div className="workbench-search-wrap">
+            <Search
+              size={14}
+              strokeWidth={1.8}
+              className="workbench-search-icon"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={conceptQuery}
+              onChange={(e) => setConceptQuery(e.target.value)}
+              placeholder={`Search ${suite.coreConcepts.length} concepts, analogies, nuances, or sources...`}
+              aria-label="Search concepts"
+              className="workbench-search-input"
+            />
+            {conceptQuery && (
+              <button
+                type="button"
+                className="workbench-search-clear"
+                onClick={() => setConceptQuery('')}
+                aria-label="Clear concept search"
+              >
+                <X size={13} strokeWidth={1.8} />
+              </button>
+            )}
           </div>
 
           <div
@@ -271,13 +428,13 @@ export function ConceptsLadderView({
           >
             <button
               type="button"
-              className={`filter-pill ${selectedTier === 'All' ? 'is-active' : ''}`}
+              className={`filter-pill tabular ${selectedTier === 'All' ? 'is-active' : ''}`}
               onClick={() => setSelectedTier('All')}
             >
-              All ({suite.coreConcepts.length})
+              All Tiers ({conceptsInSubfield.length})
             </button>
             {TIERS.map((tier) => {
-              const count = suite.coreConcepts.filter(
+              const count = conceptsInSubfield.filter(
                 (c) => c.tier === tier,
               ).length;
               return (
@@ -294,53 +451,328 @@ export function ConceptsLadderView({
           </div>
         </div>
 
-        <div className="surface-stack">
-          {filteredConcepts.map((concept) => (
-            <article key={concept.id} className="surface-panel">
-              <div className="concept-head">
-                <h3 className="concept-title">{concept.name}</h3>
-                <span className={getTierPillClass(concept.tier)}>
-                  {concept.tier}
+        <div
+          className={
+            hasAtlas ? 'concepts-atlas-layout' : 'concepts-single-layout'
+          }
+        >
+          {/* Unified Subfield Atlas Menu/Column (2-col on >= 1100px, pill strip on < 1100px) */}
+          {hasAtlas && suite.subfields && (
+            <aside
+              className="subfield-atlas surface-panel"
+              aria-label="Subfield Atlas"
+            >
+              <div className="atlas-desktop-head">
+                <div className="atlas-title-row">
+                  <Compass
+                    size={15}
+                    strokeWidth={1.8}
+                    style={{ color: 'var(--accent-primary)' }}
+                    aria-hidden="true"
+                  />
+                  <h3 className="atlas-heading">Subfield Atlas</h3>
+                </div>
+                <span className="ledger-pill font-mono tabular">
+                  {suite.subfields.length}
                 </span>
               </div>
 
-              <p className="concept-def">{concept.definition}</p>
+              <div
+                className="atlas-nav-list"
+                role="group"
+                aria-label="Filter concepts by subfield"
+              >
+                <button
+                  type="button"
+                  className={`atlas-nav-item ${selectedSubfield === 'All' ? 'is-active' : ''}`}
+                  onClick={() => setSelectedSubfield('All')}
+                >
+                  <span className="atlas-nav-title">All Subfields</span>
+                  <span className="atlas-nav-count tabular">
+                    {suite.coreConcepts.length}
+                  </span>
+                </button>
 
-              <div className="concept-meta-grid">
-                <div>
-                  <div className="field-label">Operational Mechanism</div>
-                  <p className="field-value">{concept.mechanism}</p>
-                </div>
+                {(subfieldOptions.length > 0
+                  ? suite.subfields
+                  : []
+                ).map((sf) => {
+                  const count = suite.coreConcepts.filter((c) =>
+                    matchesSubfield(sf.id, c.subfield, suite.subfields),
+                  ).length;
+                  const active = selectedSubfield === sf.id;
+                  return (
+                    <button
+                      key={sf.id}
+                      type="button"
+                      data-subfield={sf.id}
+                      className={`atlas-nav-item ${active ? 'is-active' : ''}`}
+                      onClick={() => {
+                        setSelectedSubfield(sf.id);
+                        setInspectedSubfieldId(sf.id);
+                        setDossierOpen(true);
+                      }}
+                    >
+                      <span className="atlas-nav-main">
+                        <span className="atlas-nav-title">{sf.name}</span>
+                        <span className="atlas-nav-summary">{sf.summary}</span>
+                      </span>
+                      <span className="atlas-nav-count tabular">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
-                <div>
-                  <div className="field-label">Recall Anchor</div>
-                  <p className="field-value">{concept.recallAnchor}</p>
-                </div>
+              {activeSubfieldOverview && (
+                <details
+                  className="atlas-dossier-details"
+                  open={dossierOpen}
+                  onToggle={(e) =>
+                    setDossierOpen((e.currentTarget as HTMLDetailsElement).open)
+                  }
+                >
+                  <summary className="atlas-dossier-summary">
+                    <span>
+                      {selectedSubfield === 'All'
+                        ? `Subfield Preview: ${activeSubfieldOverview.name}`
+                        : `${activeSubfieldOverview.name} Dossier`}
+                    </span>
+                    <ChevronDown
+                      size={14}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <div className="atlas-dossier">
+                    <div
+                      className="field-label"
+                      style={{ color: 'var(--accent-primary)' }}
+                    >
+                      {selectedSubfield === 'All'
+                        ? `Subfield Preview · ${activeSubfieldOverview.name}`
+                        : activeSubfieldOverview.name}
+                    </div>
+                    <p className="atlas-dossier-text">
+                      {activeSubfieldOverview.summary}
+                    </p>
+                    <div className="atlas-dossier-field">
+                      <div className="field-label">Core Tension</div>
+                      <p className="atlas-dossier-text">
+                        {activeSubfieldOverview.coreTension}
+                      </p>
+                    </div>
+                    <div className="atlas-dossier-field">
+                      <div className="field-label">Why Often Overlooked</div>
+                      <p className="atlas-dossier-text">
+                        {activeSubfieldOverview.whyOftenOverlooked}
+                      </p>
+                    </div>
+                  </div>
+                </details>
+              )}
+            </aside>
+          )}
 
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    fontSize: '0.8rem',
-                    color: 'var(--accent-primary)',
-                    fontWeight: 500,
+          {/* Concepts Content Column */}
+          <div className="concepts-content-col">
+            <div className="concepts-status-bar">
+              <span className="font-mono tabular">
+                Showing {filteredConcepts.length} of {suite.coreConcepts.length}{' '}
+                concepts
+              </span>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  className="scholia-inline-toggle"
+                  onClick={() => {
+                    setSelectedSubfield('All');
+                    setSelectedTier('All');
+                    setConceptQuery('');
                   }}
                 >
-                  <BookMarked size={13} strokeWidth={1.8} aria-hidden="true" />
-                  <span>{concept.primarySource}</span>
-                </div>
-              </div>
-            </article>
-          ))}
-
-          {filteredConcepts.length === 0 && (
-            <div className="surface-panel">
-              <p className="section-desc">
-                No concepts tagged at the {selectedTier} tier in this suite.
-              </p>
+                  Clear filters
+                </button>
+              )}
             </div>
-          )}
+
+            <div className="surface-stack">
+              {filteredConcepts.map((concept) => {
+                const subfieldName = resolveSubfieldLabel(
+                  concept.subfield,
+                  suite.subfields,
+                );
+                const isHighlighted = highlightedConceptId === concept.id;
+
+                return (
+                  <article
+                    key={concept.id}
+                    id={`concept-${concept.id}`}
+                    className={`surface-panel ${isHighlighted ? 'is-linked-highlight' : ''}`}
+                  >
+                    <div className="concept-head">
+                      <h3 className="concept-title">{concept.name}</h3>
+                      <div className="suite-meta-row">
+                        {subfieldName && (
+                          <span className="ledger-pill">{subfieldName}</span>
+                        )}
+                        <span className={getTierPillClass(concept.tier)}>
+                          {concept.tier}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="concept-def">{concept.definition}</p>
+
+                    <div className="concept-meta-grid">
+                      {concept.intuitiveAnalogy && (
+                        <div>
+                          <div className="field-label">Intuitive Analogy</div>
+                          <p className="field-value">
+                            {concept.intuitiveAnalogy}
+                          </p>
+                        </div>
+                      )}
+
+                      <div>
+                        <div className="field-label">Operational Mechanism</div>
+                        <p className="field-value">{concept.mechanism}</p>
+                      </div>
+
+                      {concept.nuanceAndEdgeCases && (
+                        <div>
+                          <div className="field-label">
+                            Nuance &amp; Edge Cases
+                          </div>
+                          <p className="field-value">
+                            {concept.nuanceAndEdgeCases}
+                          </p>
+                        </div>
+                      )}
+
+                      {concept.argueAndTeachPlaybook && (
+                        <div>
+                          <div
+                            className="field-label"
+                            style={{ color: 'var(--accent-primary)' }}
+                          >
+                            Argue &amp; Teach Playbook
+                          </div>
+                          <p
+                            className="field-value"
+                            style={{ color: 'var(--ink-primary)' }}
+                          >
+                            {concept.argueAndTeachPlaybook}
+                          </p>
+                        </div>
+                      )}
+
+                      <div>
+                        <div className="field-label">Recall Anchor</div>
+                        <p className="field-value">{concept.recallAnchor}</p>
+                      </div>
+
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 6,
+                          fontSize: '0.8rem',
+                          color: 'var(--accent-primary)',
+                          fontWeight: 500,
+                        }}
+                      >
+                        <BookMarked
+                          size={13}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                        <span>{concept.primarySource}</span>
+                      </div>
+
+                      {((concept.linkedConceptIds?.length ?? 0) > 0 ||
+                        (concept.linkedSuiteIds?.length ?? 0) > 0) && (
+                        <div className="concept-links-footer">
+                          {concept.linkedConceptIds &&
+                            concept.linkedConceptIds.length > 0 && (
+                              <div className="concept-link-group">
+                                <span className="field-label">
+                                  Linked Concepts
+                                </span>
+                                <div className="filter-row">
+                                  {concept.linkedConceptIds.map((targetId) => {
+                                    const target = conceptMap.get(targetId);
+                                    if (!target) return null;
+                                    return (
+                                      <button
+                                        key={targetId}
+                                        type="button"
+                                        className="concept-link-pill"
+                                        onClick={() =>
+                                          scrollAndHighlightConcept(targetId)
+                                        }
+                                      >
+                                        <Link2
+                                          size={11}
+                                          strokeWidth={1.8}
+                                          aria-hidden="true"
+                                        />
+                                        <span>{target.name}</span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            )}
+
+                          {concept.linkedSuiteIds &&
+                            concept.linkedSuiteIds.length > 0 && (
+                              <div className="concept-link-group">
+                                <span className="field-label">
+                                  Cross-Suite Jumps
+                                </span>
+                                <div className="filter-row">
+                                  {concept.linkedSuiteIds.map((suiteId) => {
+                                    const meta = suiteMetaMap.get(suiteId);
+                                    if (!meta) return null;
+                                    return (
+                                      <button
+                                        key={suiteId}
+                                        type="button"
+                                        className="suite-jump-pill"
+                                        onClick={() => onJumpToSuite(suiteId)}
+                                      >
+                                        <span className="font-mono tabular">
+                                          {meta.code}
+                                        </span>
+                                        <span>{meta.title}</span>
+                                        <ArrowUpRight
+                                          size={11}
+                                          strokeWidth={1.8}
+                                          aria-hidden="true"
+                                        />
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            )}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+
+              {filteredConcepts.length === 0 && (
+                <div className="surface-panel">
+                  <p className="section-desc">
+                    No concepts match the active subfield, tier, or search
+                    filter.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </section>
     </div>

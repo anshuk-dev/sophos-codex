@@ -29,7 +29,8 @@ export function SuiteLoadingView({ suiteMeta }: { suiteMeta: SuiteMeta }) {
       </div>
       <p className="section-desc">
         Fetching primary-source conceptual architecture, formal argument
-        reconstructions, and the 50-question diagnostic bank ({suiteMeta.guideWords}).
+        reconstructions, and the {suiteMeta.questionCount}-question diagnostic
+        bank ({suiteMeta.guideWords}).
       </p>
     </div>
   );

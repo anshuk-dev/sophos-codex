@@ -1,4 +1,5 @@
 import type { PhilosophySuite, SuiteMeta } from '../types/philosophy';
+import type { SuiteExpansion } from './expansions/types';
 
 export const SUITE_CATALOG: SuiteMeta[] = [
   {
@@ -8,7 +9,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Being, Substance, Modality, Identity & Grounding',
     group: 'Core Foundations',
     guideWords: 'OUSIA — GROUNDING',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'ethics',
@@ -17,7 +18,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Normative Theories, Moral Realism & Practical Reason',
     group: 'Core Foundations',
     guideWords: 'EUDAIMONIA — NON-NATURALISM',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'epistemology',
@@ -26,7 +27,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Justification, Gettier Cases, Reliabilism & Skepticism',
     group: 'Core Foundations',
     guideWords: 'PRAMA — CONTEXTUALISM',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'logic',
@@ -35,7 +36,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Deductive, Modal, Paraconsistent & Nyaya-Buddhist Inference',
     group: 'Core Foundations',
     guideWords: 'MODUS PONENS — VYAPTI',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'aesthetics',
@@ -44,7 +45,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Mimesis, Sublime, Disinterested Judgment & Rasa Theory',
     group: 'Core Foundations',
     guideWords: 'KATHARSIS — DHVANI',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'axiology',
@@ -53,7 +54,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Intrinsic vs. Instrumental Value, Fitting Attitudes & Incommensurability',
     group: 'Core Foundations',
     guideWords: 'SUMMUM BONUM — PARITY',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'indian-philosophy',
@@ -62,7 +63,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Astika & Nastika Darshanas, Pramana & Moksha Dialectics',
     group: 'Traditions & Schools',
     guideWords: 'NYAYA — MADHYAMAKA',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'western-philosophy',
@@ -71,7 +72,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Pre-Socratic Archē through Modern Idealism & Analytic Turn',
     group: 'Traditions & Schools',
     guideWords: 'ARCHĒ — TRANSCENDENTAL',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'philosophical-schools',
@@ -80,7 +81,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Stoicism, Rationalism, Empiricism, Pragmatism & Existentialism',
     group: 'Traditions & Schools',
     guideWords: 'ATARAXIA — DIFFERANCE',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'philosophy-of-mind',
@@ -89,7 +90,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Dualism, Functionalism, Intentionality & Mental Causation',
     group: 'Mind, Brain & Phenomenology',
     guideWords: 'INTENTIONALITY — SUPERVENIENCE',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'consciousness-studies',
@@ -98,7 +99,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Hard Problem, Qualia, Panpsychism, IIT & Global Workspace',
     group: 'Mind, Brain & Phenomenology',
     guideWords: 'QUALIA — ILLUSIONISM',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'phenomenology',
@@ -107,7 +108,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Epoché, Noesis-Noema, Dasein & Embodied Perception',
     group: 'Mind, Brain & Phenomenology',
     guideWords: 'EPOCHĒ — LEBENSWELT',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'cognitive-science',
@@ -116,7 +117,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Computation, Predictive Processing, 4E Cognition & Modularity',
     group: 'Mind, Brain & Phenomenology',
     guideWords: 'LOT — ENACTIVISM',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'neurophilosophy',
@@ -125,7 +126,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Eliminative Materialism, Neural Mechanisms & Free Will Timing',
     group: 'Mind, Brain & Phenomenology',
     guideWords: 'REDUCTION — NEUROPLASTICITY',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'philosophy-of-science',
@@ -134,7 +135,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Demarcation, Paradigms, Realism & Underdetermination',
     group: 'Science, Tech & AI',
     guideWords: 'FALSIFICATION — STRUCTURALISM',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'philosophy-of-technology',
@@ -143,7 +144,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Enframing, Technics, Mediation Theory & Sociotechnical Agency',
     group: 'Science, Tech & AI',
     guideWords: 'GESTELL — MEDIATION',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'philosophy-of-ai',
@@ -152,7 +153,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Turing Test, Chinese Room, Symbol Grounding & Agency',
     group: 'Science, Tech & AI',
     guideWords: 'SYNTAX — GROUNDING',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'ai-ethics',
@@ -161,7 +162,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Value Alignment, Algorithmic Fairness, Opacity & Moral Status',
     group: 'Science, Tech & AI',
     guideWords: 'ALIGNMENT — ACCOUNTABILITY',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'political-philosophy',
@@ -170,7 +171,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Social Contract, Justice as Fairness, Liberty & Legitimacy',
     group: 'Society, Applied & Emerging',
     guideWords: 'LEVIATHAN — CAPABILITIES',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'social-philosophy',
@@ -179,7 +180,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Social Ontology, Epistemic Injustice, Recognition & Institutions',
     group: 'Society, Applied & Emerging',
     guideWords: 'WE-INTENTIONALITY — INJUSTICE',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'applied-philosophy',
@@ -188,7 +189,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Bioethics, Environmental Ethics, Jurisprudence & Moral Dilemmas',
     group: 'Society, Applied & Emerging',
     guideWords: 'AUTONOMY — DEEP ECOLOGY',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'recent-philosophy',
@@ -197,7 +198,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Quinean Naturalism, Kripkean Semantics, Parfit & Critical Theory',
     group: 'Society, Applied & Emerging',
     guideWords: 'TWO DOGMAS — NON-IDENTITY',
-    questionCount: 50,
+    questionCount: 250,
   },
   {
     id: 'emerging-philosophy',
@@ -206,7 +207,7 @@ export const SUITE_CATALOG: SuiteMeta[] = [
     subtitle: 'Experimental Philosophy, Philosophy of Information, Metametaphysics & X-Risk',
     group: 'Society, Applied & Emerging',
     guideWords: 'X-PHI — INFOSPHERE',
-    questionCount: 50,
+    questionCount: 250,
   },
 ];
 
@@ -236,6 +237,52 @@ const suiteModules: Record<string, () => Promise<{ default: PhilosophySuite }>> 
   'emerging-philosophy': () => import('./suites/emerging-philosophy'),
 };
 
+const expansionModules = import.meta.glob<{ default: SuiteExpansion }>(
+  './expansions/*/index.ts',
+);
+
+function mergeSuiteExpansion(
+  base: PhilosophySuite,
+  exp: SuiteExpansion,
+): PhilosophySuite {
+  const seenSources = new Set(base.primarySources);
+  const mergedSources = [...base.primarySources];
+  for (const s of exp.addedPrimarySources ?? []) {
+    if (!seenSources.has(s)) {
+      seenSources.add(s);
+      mergedSources.push(s);
+    }
+  }
+
+  return {
+    ...base,
+    primarySources: mergedSources,
+    subfields: exp.subfields,
+    etymologyLexicon: [...base.etymologyLexicon, ...exp.addedLexicon],
+    coreConcepts: [...base.coreConcepts, ...exp.addedConcepts],
+    conceptualChains: [...base.conceptualChains, ...exp.addedChains],
+    argumentReconstructions: [
+      ...base.argumentReconstructions,
+      ...exp.addedArguments,
+    ],
+    additionalProtocols: exp.addedProtocols,
+    wisdomOutline: [...base.wisdomOutline, ...exp.addedWisdom],
+    teachingScripts: exp.teachingScripts,
+    connectionsAndPatterns: {
+      recurringPatterns: [
+        ...base.connectionsAndPatterns.recurringPatterns,
+        ...exp.addedPatterns,
+      ],
+      crossConnections: [
+        ...base.connectionsAndPatterns.crossConnections,
+        ...exp.addedCrossConnections,
+      ],
+    },
+    keyDistractors: [...base.keyDistractors, ...exp.addedDistractors],
+    questions: [...base.questions, ...exp.addedQuestions],
+  };
+}
+
 const suiteCache = new Map<string, PhilosophySuite>();
 
 export async function loadSuite(id: string): Promise<PhilosophySuite> {
@@ -245,7 +292,12 @@ export async function loadSuite(id: string): Promise<PhilosophySuite> {
   if (!loader) {
     throw new Error(`Unknown suite ID: ${id}`);
   }
-  const mod = await loader();
-  suiteCache.set(id, mod.default);
-  return mod.default;
+  const expansionLoader = expansionModules[`./expansions/${id}/index.ts`];
+  const [mod, expMod] = await Promise.all([
+    loader(),
+    expansionLoader ? expansionLoader() : Promise.resolve(null),
+  ]);
+  const merged = expMod ? mergeSuiteExpansion(mod.default, expMod.default) : mod.default;
+  suiteCache.set(id, merged);
+  return merged;
 }

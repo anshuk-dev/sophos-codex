@@ -4,6 +4,7 @@ import {
   CheckSquare,
   Cpu,
   GitBranch,
+  GraduationCap,
   Layers,
   Menu,
   PanelRight,
@@ -13,6 +14,7 @@ import type { WorkspaceTab } from '../utils/storage';
 
 interface TopBarProps {
   suiteMeta: SuiteMeta;
+  questionTotal: number;
   activeTab: WorkspaceTab;
   answeredCount: number;
   onSelectTab: (tab: WorkspaceTab) => void;
@@ -26,14 +28,16 @@ const TABS: {
   Icon: typeof Layers;
 }[] = [
   { id: 'concepts', label: 'Concepts & Ladder', Icon: Layers },
-  { id: 'chains', label: 'Chains & Arguments', Icon: GitBranch },
-  { id: 'operational', label: 'Operational Deep-Dive', Icon: Cpu },
-  { id: 'patterns', label: 'Patterns & Distractors', Icon: AlertTriangle },
-  { id: 'exam', label: '50-Q Mastery Exam', Icon: CheckSquare },
+  { id: 'chains', label: 'Chains & Args', Icon: GitBranch },
+  { id: 'operational', label: 'Deep-Dive', Icon: Cpu },
+  { id: 'patterns', label: 'Patterns & Traps', Icon: AlertTriangle },
+  { id: 'argue', label: 'Argue & Teach', Icon: GraduationCap },
+  { id: 'exam', label: 'Exam', Icon: CheckSquare },
 ];
 
 export function TopBar({
   suiteMeta,
+  questionTotal,
   activeTab,
   answeredCount,
   onSelectTab,
@@ -83,14 +87,8 @@ export function TopBar({
               <Icon size={13} strokeWidth={1.8} aria-hidden="true" />
               <span>{label}</span>
               {id === 'exam' && (
-                <span
-                  className="font-mono tabular"
-                  style={{
-                    fontSize: '0.68rem',
-                    opacity: 0.85,
-                  }}
-                >
-                  {answeredCount}/{suiteMeta.questionCount}
+                <span className="font-mono tabular topbar-exam-count">
+                  {answeredCount}/{questionTotal}
                 </span>
               )}
             </button>

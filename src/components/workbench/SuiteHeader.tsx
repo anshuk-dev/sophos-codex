@@ -46,7 +46,7 @@ export function SuiteHeader({
               onClick={onJumpToExam}
             >
               <CheckSquare size={14} strokeWidth={1.8} aria-hidden="true" />
-              <span>Open 50-Q Mastery Exam</span>
+              <span>Open {suite.questions.length}-Q Exam</span>
               <ArrowRight size={13} strokeWidth={1.8} aria-hidden="true" />
             </button>
           )}

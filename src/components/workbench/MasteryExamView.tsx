@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  GraduationCap,
   Pause,
   Play,
   RotateCcw,
@@ -18,8 +19,11 @@ import type {
 } from '../../types/philosophy';
 import {
   TIERS,
+  buildSubfieldOptions,
   formatElapsed,
   getTierPillClass,
+  matchesSubfield,
+  resolveSubfieldLabel,
   type ExamMode,
   type SuiteProgress,
 } from '../../utils/storage';
@@ -39,8 +43,23 @@ interface MasteryExamViewProps {
 
 type StatusFilter = 'all' | 'unanswered' | 'missed';
 type DisplayLayout = 'focus' | 'ledger';
+type ExamSetId = 'set-1' | 'set-2' | 'set-3' | 'set-4' | 'set-5' | 'all';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
+
+const EXAM_SET_DEFS: {
+  id: ExamSetId;
+  label: string;
+  min: number;
+  max: number;
+}[] = [
+  { id: 'set-1', label: 'Set I: 1–50', min: 1, max: 50 },
+  { id: 'set-2', label: 'Set II: 51–100', min: 51, max: 100 },
+  { id: 'set-3', label: 'Set III: 101–150', min: 101, max: 150 },
+  { id: 'set-4', label: 'Set IV: 151–200', min: 151, max: 200 },
+  { id: 'set-5', label: 'Set V: 201–250', min: 201, max: 250 },
+  { id: 'all', label: 'All 250', min: 1, max: 9999 },
+];
 
 export function MasteryExamView({
   suite,
@@ -54,21 +73,47 @@ export function MasteryExamView({
   onResetAttempt,
   onActiveQuestionChange,
 }: MasteryExamViewProps) {
+  const [examSet, setExamSet] = useState<ExamSetId>('set-1');
+  const [subfieldFilter, setSubfieldFilter] = useState<string>('All');
   const [tierFilter, setTierFilter] = useState<'All' | DifficultyTier>(
     initialTierFilter,
   );
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [layout, setLayout] = useState<DisplayLayout>('focus');
+  const [ledgerLimit, setLedgerLimit] = useState(50);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [timerRunning, setTimerRunning] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+
+  const subfieldOptions = useMemo(() => buildSubfieldOptions(suite), [suite]);
+
+  const availableSets = useMemo(() => {
+    const total = suite.questions.length;
+    if (total <= 50) {
+      return [
+        { id: 'set-1' as const, label: `Set I: 1–${total}`, min: 1, max: 50 },
+      ];
+    }
+    return EXAM_SET_DEFS.filter(
+      (s) => s.id === 'all' || s.min <= total,
+    ).map((s) =>
+      s.id === 'all' ? { ...s, label: `All ${total}` } : s,
+    );
+  }, [suite.questions.length]);
 
   // Sync external tier filter trigger (e.g., from Progression Ladder "Drill Basic")
   useEffect(() => {
     setTierFilter(initialTierFilter);
     setStatusFilter('all');
+    setSubfieldFilter('All');
+    setExamSet(
+      initialTierFilter !== 'All' && suite.questions.length > 50
+        ? 'all'
+        : 'set-1',
+    );
+    setLedgerLimit(50);
     setCurrentIdx(0);
-  }, [initialTierFilter, suite.id]);
+  }, [initialTierFilter, suite.id, suite.questions.length]);
 
   // Auto-start timer when entering Timed Exam mode if not yet submitted
   useEffect(() => {
@@ -93,8 +138,27 @@ export function MasteryExamView({
     progress.answers[q.id] !== undefined &&
     (progress.examSubmitted || Boolean(progress.checkedIds[q.id]));
 
+  const activeSetRange = useMemo(
+    () =>
+      availableSets.find((s) => s.id === examSet) ?? availableSets[0],
+    [availableSets, examSet],
+  );
+
+  const questionsInSet = useMemo(() => {
+    if (!activeSetRange || activeSetRange.id === 'all') return suite.questions;
+    return suite.questions.filter(
+      (q) => q.number >= activeSetRange.min && q.number <= activeSetRange.max,
+    );
+  }, [suite.questions, activeSetRange]);
+
   const filteredQuestions = useMemo(() => {
-    return suite.questions.filter((q) => {
+    return questionsInSet.filter((q) => {
+      if (
+        subfieldFilter !== 'All' &&
+        !matchesSubfield(subfieldFilter, q.subfield, suite.subfields)
+      ) {
+        return false;
+      }
       if (tierFilter !== 'All' && q.tier !== tierFilter) return false;
       const ans = progress.answers[q.id];
       const graded = isQuestionGraded(q);
@@ -104,29 +168,41 @@ export function MasteryExamView({
       }
       return true;
     });
-  }, [suite.questions, tierFilter, statusFilter, progress]);
+  }, [
+    questionsInSet,
+    suite.subfields,
+    subfieldFilter,
+    tierFilter,
+    statusFilter,
+    progress,
+  ]);
 
   // Handle jump from ScholiaRail missed items
   useEffect(() => {
     if (!focusQuestionTarget) return;
-    const foundIdx = filteredQuestions.findIndex(
+    const targetQuestion = suite.questions.find(
       (q) => q.id === focusQuestionTarget.id,
     );
-    if (foundIdx >= 0) {
-      setCurrentIdx(foundIdx);
-      setLayout('focus');
-    } else {
-      const allIdx = suite.questions.findIndex(
-        (q) => q.id === focusQuestionTarget.id,
-      );
-      if (allIdx >= 0) {
-        setTierFilter('All');
-        setStatusFilter('all');
-        setCurrentIdx(allIdx);
-        setLayout('focus');
-      }
-    }
-  }, [focusQuestionTarget]);
+    if (!targetQuestion) return;
+
+    const targetSet =
+      availableSets.find(
+        (s) =>
+          s.id !== 'all' &&
+          targetQuestion.number >= s.min &&
+          targetQuestion.number <= s.max,
+      ) ?? availableSets[0];
+
+    setExamSet(targetSet.id);
+    setSubfieldFilter('All');
+    setTierFilter('All');
+    setStatusFilter('all');
+    const indexInSet = suite.questions
+      .filter((q) => q.number >= targetSet.min && q.number <= targetSet.max)
+      .findIndex((q) => q.id === focusQuestionTarget.id);
+    setCurrentIdx(Math.max(0, indexInSet));
+    setLayout('focus');
+  }, [focusQuestionTarget, availableSets, suite.questions]);
 
   const clampedIdx = Math.min(
     currentIdx,
@@ -179,7 +255,7 @@ export function MasteryExamView({
     onSelectAnswer,
   ]);
 
-  // Compute telemetry & per-tier stats
+  // Compute telemetry & per-tier stats scoped to active set (+ suite-wide totals)
   const stats = useMemo(() => {
     let answered = 0;
     let graded = 0;
@@ -195,7 +271,7 @@ export function MasteryExamView({
       Expert: { total: 0, graded: 0, correct: 0 },
     };
 
-    for (const q of suite.questions) {
+    for (const q of questionsInSet) {
       byTier[q.tier].total += 1;
       const ans = progress.answers[q.id];
       if (ans !== undefined) answered += 1;
@@ -210,23 +286,55 @@ export function MasteryExamView({
         }
       }
     }
-    return { answered, graded, correct, missed, byTier };
-  }, [suite.questions, progress]);
+
+    let suiteAnswered = 0;
+    let suiteMissed = 0;
+    for (const q of suite.questions) {
+      const ans = progress.answers[q.id];
+      if (ans !== undefined) {
+        suiteAnswered += 1;
+        if (isQuestionGraded(q) && ans !== q.correctIndex) {
+          suiteMissed += 1;
+        }
+      }
+    }
+
+    return {
+      answered,
+      graded,
+      correct,
+      missed,
+      byTier,
+      suiteAnswered,
+      suiteMissed,
+    };
+  }, [questionsInSet, suite.questions, progress]);
 
   const renderQuestionBlock = (q: ExamQuestion) => {
     const selected = progress.answers[q.id];
     const graded = isQuestionGraded(q);
     const isCorrect = graded && selected === q.correctIndex;
     const locked = progress.examMode === 'exam' && progress.examSubmitted;
+    const subfieldName = resolveSubfieldLabel(q.subfield, suite.subfields);
 
     return (
       <article key={q.id} className="question-panel">
         <div className="question-meta">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              gap: 8,
+            }}
+          >
             <span className="ledger-pill font-mono tabular">
               Q{String(q.number).padStart(2, '0')} / {suite.questions.length}
             </span>
             <span className={getTierPillClass(q.tier)}>{q.tier}</span>
+            {subfieldName && (
+              <span className="ledger-pill">{subfieldName}</span>
+            )}
             <span
               style={{
                 fontSize: '0.8125rem',
@@ -259,7 +367,11 @@ export function MasteryExamView({
 
         <p className="question-stem">{q.stem}</p>
 
-        <div className="options-list" role="radiogroup" aria-label={`Options for question ${q.number}`}>
+        <div
+          className="options-list"
+          role="radiogroup"
+          aria-label={`Options for question ${q.number}`}
+        >
           {q.options.map((optText, optIdx) => {
             const isSelected = selected === optIdx;
             const isOptionCorrect = optIdx === q.correctIndex;
@@ -280,6 +392,7 @@ export function MasteryExamView({
                 key={optIdx}
                 type="button"
                 role="radio"
+                data-option-index={optIdx}
                 aria-checked={isSelected}
                 disabled={locked}
                 className={`option-btn ${stateClass}`}
@@ -338,6 +451,29 @@ export function MasteryExamView({
               >
                 <strong>Source anchor:</strong> {q.sourceAnchor}
               </div>
+
+              {q.teachingTakeaway && (
+                <div className="teaching-takeaway-block">
+                  <div className="teaching-takeaway-head">
+                    <GraduationCap
+                      size={13}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                    <span>How to Explain &amp; Remember</span>
+                  </div>
+                  <p
+                    className="measure"
+                    style={{
+                      fontSize: '0.84rem',
+                      lineHeight: 1.54,
+                      color: 'var(--ink-primary)',
+                    }}
+                  >
+                    {q.teachingTakeaway}
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="field-label" style={{ marginBottom: 8 }}>
@@ -354,6 +490,7 @@ export function MasteryExamView({
                   return (
                     <div
                       key={wrongIdx}
+                      data-distractor-index={wrongIdx}
                       className={`distractor-row ${wasChosen ? 'is-chosen-trap' : ''}`}
                     >
                       <div className="distractor-row-head">
@@ -421,6 +558,11 @@ export function MasteryExamView({
   const accuracyPct =
     stats.graded > 0 ? Math.round((stats.correct / stats.graded) * 100) : null;
 
+  const visibleLedgerQuestions =
+    layout === 'ledger'
+      ? filteredQuestions.slice(0, ledgerLimit)
+      : filteredQuestions;
+
   return (
     <div>
       {/* Exam Controls Toolbar */}
@@ -475,7 +617,9 @@ export function MasteryExamView({
                       disabled={stats.answered === 0}
                     >
                       <Send size={13} strokeWidth={1.8} aria-hidden="true" />
-                      <span>Submit Exam ({stats.answered}/50)</span>
+                      <span>
+                        Submit Exam ({stats.answered}/{suite.questions.length})
+                      </span>
                     </button>
                   </>
                 )}
@@ -517,6 +661,69 @@ export function MasteryExamView({
           </div>
         </div>
 
+        {/* Exam Set Selector (5 Sets x 50 Qs + All 250) */}
+        {availableSets.length > 1 && (
+          <div className="exam-toolbar-row">
+            <div
+              className="filter-row"
+              role="group"
+              aria-label="Select exam question set"
+            >
+              {availableSets.map((setDef) => (
+                <button
+                  key={setDef.id}
+                  type="button"
+                  className={`filter-pill tabular ${examSet === setDef.id ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setExamSet(setDef.id);
+                    setCurrentIdx(0);
+                    setLedgerLimit(50);
+                  }}
+                >
+                  {setDef.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Subfield Filter */}
+        {subfieldOptions.length > 0 && (
+          <div className="exam-toolbar-row">
+            <div
+              className="filter-row"
+              role="group"
+              aria-label="Filter questions by subfield"
+            >
+              <button
+                type="button"
+                className={`filter-pill ${subfieldFilter === 'All' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setSubfieldFilter('All');
+                  setCurrentIdx(0);
+                  setLedgerLimit(50);
+                }}
+              >
+                All Subfields
+              </button>
+              {subfieldOptions.map((sf) => (
+                <button
+                  key={sf.id}
+                  type="button"
+                  className={`filter-pill ${subfieldFilter === sf.id ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setSubfieldFilter(sf.id);
+                    setCurrentIdx(0);
+                    setLedgerLimit(50);
+                  }}
+                >
+                  {sf.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="exam-toolbar-row">
           <div
             className="filter-row"
@@ -529,9 +736,10 @@ export function MasteryExamView({
               onClick={() => {
                 setTierFilter('All');
                 setCurrentIdx(0);
+                setLedgerLimit(50);
               }}
             >
-              All Tiers ({suite.questions.length})
+              All Tiers ({questionsInSet.length})
             </button>
             {TIERS.map((tier) => (
               <button
@@ -541,6 +749,7 @@ export function MasteryExamView({
                 onClick={() => {
                   setTierFilter(tier);
                   setCurrentIdx(0);
+                  setLedgerLimit(50);
                 }}
               >
                 {tier} ({stats.byTier[tier].total})
@@ -559,6 +768,7 @@ export function MasteryExamView({
               onClick={() => {
                 setStatusFilter('all');
                 setCurrentIdx(0);
+                setLedgerLimit(50);
               }}
             >
               All
@@ -569,16 +779,21 @@ export function MasteryExamView({
               onClick={() => {
                 setStatusFilter('unanswered');
                 setCurrentIdx(0);
+                setLedgerLimit(50);
               }}
             >
-              Unanswered ({suite.questions.length - stats.answered})
+              Unanswered ({questionsInSet.length - stats.answered})
             </button>
             <button
               type="button"
               className={`filter-pill tabular ${statusFilter === 'missed' ? 'is-active' : ''}`}
               onClick={() => {
+                if (stats.missed === 0 && stats.suiteMissed > 0) {
+                  setExamSet('all');
+                }
                 setStatusFilter('missed');
                 setCurrentIdx(0);
+                setLedgerLimit(50);
               }}
             >
               Missed Review ({stats.missed})
@@ -589,16 +804,24 @@ export function MasteryExamView({
         <div className="exam-toolbar-row">
           <div className="exam-telemetry tabular">
             <span>
-              <strong>Answered:</strong> {stats.answered}/{suite.questions.length}
+              <strong>Set Answered:</strong> {stats.answered}/
+              {questionsInSet.length}
             </span>
             <span>
-              <strong>Graded:</strong> {stats.graded}/{suite.questions.length}
+              <strong>Suite:</strong> {stats.suiteAnswered}/
+              {suite.questions.length}
+            </span>
+            <span>
+              <strong>Graded:</strong> {stats.graded}/{questionsInSet.length}
             </span>
             <span>
               <strong>Score:</strong>{' '}
               {accuracyPct !== null
                 ? `${stats.correct}/${stats.graded} (${accuracyPct}%)`
                 : 'Pending'}
+            </span>
+            <span>
+              <strong>In View:</strong> {filteredQuestions.length}
             </span>
           </div>
 
@@ -640,7 +863,7 @@ export function MasteryExamView({
         })}
       </div>
 
-      {/* 50-Cell Navigator Matrix */}
+      {/* 50-Cell Navigator Matrix (per active set) */}
       {filteredQuestions.length > 0 && layout === 'focus' && (
         <div
           className="question-matrix"
@@ -682,7 +905,7 @@ export function MasteryExamView({
           <p className="section-desc">
             {statusFilter === 'missed'
               ? 'You currently have zero missed graded questions in this view.'
-              : 'Adjust the difficulty or status filter above to continue.'}
+              : 'Adjust the set, subfield, difficulty, or status filter above to continue.'}
           </p>
         </div>
       ) : layout === 'focus' && currentQuestion ? (
@@ -695,6 +918,8 @@ export function MasteryExamView({
               alignItems: 'center',
               justifyContent: 'space-between',
               marginTop: 14,
+              gap: 10,
+              flexWrap: 'wrap',
             }}
           >
             <button
@@ -732,7 +957,20 @@ export function MasteryExamView({
         </div>
       ) : (
         <div className="surface-stack">
-          {filteredQuestions.map((q) => renderQuestionBlock(q))}
+          {visibleLedgerQuestions.map((q) => renderQuestionBlock(q))}
+
+          {visibleLedgerQuestions.length < filteredQuestions.length && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 6 }}>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setLedgerLimit((n) => n + 50)}
+              >
+                Load 50 More ({visibleLedgerQuestions.length} of{' '}
+                {filteredQuestions.length} shown)
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

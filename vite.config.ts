@@ -13,6 +13,10 @@ export default defineConfig({
             const match = id.match(/\/src\/data\/suites\/([^/.]+)/);
             if (match) return `suite-${match[1]}`;
           }
+          if (id.includes('/src/data/expansions/')) {
+            const match = id.match(/\/src\/data\/expansions\/([^/]+)\//);
+            if (match) return `expansion-${match[1]}`;
+          }
           if (id.includes('node_modules')) return 'vendor';
         }
       }

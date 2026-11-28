@@ -31,6 +31,7 @@ import { ConceptsLadderView } from './components/workbench/ConceptsLadderView';
 import { ChainsArgumentsView } from './components/workbench/ChainsArgumentsView';
 import { OperationalDeepDiveView } from './components/workbench/OperationalDeepDiveView';
 import { PatternsDistractorsView } from './components/workbench/PatternsDistractorsView';
+import { ArgueTeachView } from './components/workbench/ArgueTeachView';
 import { MasteryExamView } from './components/workbench/MasteryExamView';
 
 export function App() {
@@ -56,6 +57,10 @@ export function App() {
     'All',
   );
   const [focusQuestionTarget, setFocusQuestionTarget] = useState<{
+    id: string;
+    nonce: number;
+  } | null>(null);
+  const [focusConceptTarget, setFocusConceptTarget] = useState<{
     id: string;
     nonce: number;
   } | null>(null);
@@ -187,6 +192,7 @@ export function App() {
   const handleSelectSuite = useCallback((id: string) => {
     setActiveSuiteId(id);
     setFocusQuestionTarget(null);
+    setFocusConceptTarget(null);
     setActiveQuestion(null);
     setExamTierFilter('All');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -287,6 +293,11 @@ export function App() {
     setActiveTab('exam');
   }, []);
 
+  const handleJumpToConcept = useCallback((conceptId: string) => {
+    setFocusConceptTarget({ id: conceptId, nonce: Date.now() });
+    setActiveTab('concepts');
+  }, []);
+
   const isDrawerBackdropOpen = suiteDrawerOpen || scholiaDrawerOpen;
 
   return (
@@ -315,6 +326,7 @@ export function App() {
       <div className="codex-main-column">
         <TopBar
           suiteMeta={activeMeta}
+          questionTotal={activeSuite?.questions.length ?? activeMeta.questionCount}
           activeTab={activeTab}
           answeredCount={activeSummary.answeredCount}
           onSelectTab={setActiveTab}
@@ -345,13 +357,18 @@ export function App() {
               {activeTab === 'concepts' && (
                 <ConceptsLadderView
                   suite={activeSuite}
+                  focusConceptTarget={focusConceptTarget}
                   onPracticeTier={handlePracticeTier}
                   onJumpToExam={() => setActiveTab('exam')}
+                  onJumpToSuite={handleSelectSuite}
                 />
               )}
 
               {activeTab === 'chains' && (
-                <ChainsArgumentsView suite={activeSuite} />
+                <ChainsArgumentsView
+                  suite={activeSuite}
+                  onJumpToConcept={handleJumpToConcept}
+                />
               )}
 
               {activeTab === 'operational' && (
@@ -362,7 +379,12 @@ export function App() {
                 <PatternsDistractorsView
                   suite={activeSuite}
                   onJumpToSuite={handleSelectSuite}
+                  onJumpToConcept={handleJumpToConcept}
                 />
+              )}
+
+              {activeTab === 'argue' && (
+                <ArgueTeachView suite={activeSuite} />
               )}
 
               {activeTab === 'exam' && (

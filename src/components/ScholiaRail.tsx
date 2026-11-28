@@ -8,7 +8,12 @@ import {
   X,
 } from 'lucide-react';
 import type { ExamQuestion, PhilosophySuite } from '../types/philosophy';
-import type { SuiteProgress, WorkspaceTab } from '../utils/storage';
+import {
+  getSeverityPillClass,
+  resolveSubfieldLabel,
+  type SuiteProgress,
+  type WorkspaceTab,
+} from '../utils/storage';
 
 interface ScholiaRailProps {
   suite: PhilosophySuite | null;
@@ -46,7 +51,10 @@ export function ScholiaRail({
         entry.term.toLowerCase().includes(q) ||
         (entry.transliteration?.toLowerCase().includes(q) ?? false) ||
         entry.tradition.toLowerCase().includes(q) ||
-        entry.meaning.toLowerCase().includes(q),
+        entry.meaning.toLowerCase().includes(q) ||
+        (entry.contrastTerm?.toLowerCase().includes(q) ?? false) ||
+        (entry.teachingCue?.toLowerCase().includes(q) ?? false) ||
+        entry.source.toLowerCase().includes(q),
     );
   }, [suite, lexiconQuery]);
 
@@ -73,6 +81,10 @@ export function ScholiaRail({
   }, [suite, showAllSources]);
 
   const featuredTrap = suite?.keyDistractors[0] ?? null;
+
+  const activeQuestionSubfield = activeQuestion
+    ? resolveSubfieldLabel(activeQuestion.subfield, suite?.subfields)
+    : null;
 
   return (
     <aside
@@ -120,7 +132,9 @@ export function ScholiaRail({
                     ? 'Edge-Case Failure Notes'
                     : activeTab === 'patterns'
                       ? 'Trap Quick-Reference'
-                      : 'Recall Anchors & Trap'}
+                      : activeTab === 'argue'
+                        ? 'Seminar & Teaching Cues'
+                        : 'Recall Anchors & Trap'}
               </span>
             </h2>
 
@@ -136,7 +150,9 @@ export function ScholiaRail({
                   <strong className="font-mono tabular">
                     Q{String(activeQuestion.number).padStart(2, '0')}
                   </strong>{' '}
-                  · {activeQuestion.tier} · {activeQuestion.topic}
+                  · {activeQuestion.tier}
+                  {activeQuestionSubfield ? ` · ${activeQuestionSubfield}` : ''} ·{' '}
+                  {activeQuestion.topic}
                 </div>
 
                 {activeQuestionGraded ? (
@@ -195,6 +211,8 @@ export function ScholiaRail({
                         flexWrap: 'wrap',
                         gap: 4,
                         marginTop: 6,
+                        maxHeight: 130,
+                        overflowY: 'auto',
                       }}
                     >
                       {missedQuestions.map((mq) => (
@@ -202,7 +220,7 @@ export function ScholiaRail({
                           key={mq.id}
                           type="button"
                           className="q-cell is-wrong"
-                          style={{ width: 32, height: 26 }}
+                          style={{ width: 34, height: 26 }}
                           onClick={() => {
                             onJumpToQuestion(mq.id);
                             onClose();
@@ -218,7 +236,7 @@ export function ScholiaRail({
               </div>
             ) : activeTab === 'operational' ? (
               <ul className="scholia-list">
-                {suite.operationalAnalysis.steps.map((step, i) => (
+                {suite.operationalAnalysis.steps.slice(0, 4).map((step, i) => (
                   <li key={i} className="scholia-source-item">
                     <div
                       style={{
@@ -243,19 +261,37 @@ export function ScholiaRail({
                       style={{
                         display: 'flex',
                         alignItems: 'center',
-                        gap: 5,
-                        fontWeight: 600,
-                        color: 'var(--ink-primary)',
+                        justifyContent: 'space-between',
+                        gap: 6,
                         marginBottom: 2,
                       }}
                     >
-                      <AlertCircle
-                        size={12}
-                        strokeWidth={1.8}
-                        style={{ color: 'var(--accent-danger)', flexShrink: 0 }}
-                        aria-hidden="true"
-                      />
-                      <span>{d.trapName}</span>
+                      <span
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 5,
+                          fontWeight: 600,
+                          color: 'var(--ink-primary)',
+                          minWidth: 0,
+                        }}
+                      >
+                        <AlertCircle
+                          size={12}
+                          strokeWidth={1.8}
+                          style={{ color: 'var(--accent-danger)', flexShrink: 0 }}
+                          aria-hidden="true"
+                        />
+                        <span>{d.trapName}</span>
+                      </span>
+                      {d.severity && (
+                        <span
+                          className={getSeverityPillClass(d.severity)}
+                          style={{ padding: '1px 7px', fontSize: '0.67rem' }}
+                        >
+                          {d.severity}
+                        </span>
+                      )}
                     </div>
                     <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
                       {d.confusedPair}
@@ -263,6 +299,57 @@ export function ScholiaRail({
                   </li>
                 ))}
               </ul>
+            ) : activeTab === 'argue' ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {suite.teachingScripts && suite.teachingScripts.length > 0 ? (
+                  <ul className="scholia-list">
+                    {suite.teachingScripts.slice(0, 2).map((script) => (
+                      <li key={script.id} className="scholia-source-item">
+                        <div
+                          style={{
+                            fontWeight: 600,
+                            color: 'var(--ink-primary)',
+                            marginBottom: 2,
+                          }}
+                        >
+                          {script.topic}
+                        </div>
+                        <div style={{ fontSize: '0.76rem', color: 'var(--accent-danger)' }}>
+                          Audience trap: {script.commonAudienceTrap}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul className="scholia-list">
+                    {suite.wisdomOutline.slice(0, 2).map((anchor, idx) => (
+                      <li key={idx} className="scholia-source-item">
+                        {anchor}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {featuredTrap && (
+                  <div className="scholia-trap-box">
+                    <div className="scholia-trap-head">
+                      <AlertCircle
+                        size={12}
+                        strokeWidth={1.8}
+                        style={{ color: 'var(--accent-danger)', flexShrink: 0 }}
+                        aria-hidden="true"
+                      />
+                      <span>{featuredTrap.trapName}</span>
+                    </div>
+                    <div className="scholia-trap-pair">
+                      {featuredTrap.confusedPair}
+                    </div>
+                    <p className="scholia-trap-distinction">
+                      {featuredTrap.exactDistinction}
+                    </p>
+                  </div>
+                )}
+              </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <ul className="scholia-list">
@@ -327,16 +414,33 @@ export function ScholiaRail({
 
           {/* Technical & Etymological Lexicon (above the 900px fold) */}
           <section className="scholia-section" aria-label="Etymology Lexicon">
-            <h2 className="scholia-section-title">
-              <BookText size={14} strokeWidth={1.8} aria-hidden="true" />
-              <span>Technical Lexicon ({suite.etymologyLexicon.length})</span>
-            </h2>
+            <div className="scholia-section-head">
+              <h2 className="scholia-section-title" style={{ marginBottom: 0 }}>
+                <BookText size={14} strokeWidth={1.8} aria-hidden="true" />
+                <span>
+                  Technical Lexicon (
+                  {lexiconQuery.trim()
+                    ? `${filteredLexicon.length}/${suite.etymologyLexicon.length}`
+                    : suite.etymologyLexicon.length}
+                  )
+                </span>
+              </h2>
+              {lexiconQuery && (
+                <button
+                  type="button"
+                  className="scholia-inline-toggle"
+                  onClick={() => setLexiconQuery('')}
+                >
+                  Clear
+                </button>
+              )}
+            </div>
 
             <input
               type="search"
               value={lexiconQuery}
               onChange={(e) => setLexiconQuery(e.target.value)}
-              placeholder="Search terms or traditions..."
+              placeholder="Search terms, contrasts, cues..."
               aria-label="Filter lexicon terms"
               className="lexicon-search"
             />
@@ -354,6 +458,16 @@ export function ScholiaRail({
                     </div>
                   )}
                   <div className="lexicon-meaning">{entry.meaning}</div>
+                  {entry.contrastTerm && (
+                    <div className="lexicon-extra">
+                      <strong>Contrast:</strong> {entry.contrastTerm}
+                    </div>
+                  )}
+                  {entry.teachingCue && (
+                    <div className="lexicon-extra is-cue">
+                      <strong>Teaching cue:</strong> {entry.teachingCue}
+                    </div>
+                  )}
                   <div className="lexicon-source">{entry.source}</div>
                 </div>
               ))}

@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Vite + React + TypeScript static single-page application deployed to GitHub Pages under a public repository on the `anshuk-dev` GitHub account, with per-suite lazy-loaded TypeScript/JSON data modules so 23 suites and 1,150 deeply authored items stay fast and responsive.
+Vite + React + TypeScript static single-page application deployed to GitHub Pages under a public repository on the `anshuk-dev` GitHub account, with per-suite lazy-loaded base + v2.0 expansion TypeScript modules so 23 suites and 5,750 deeply authored items stay fast and responsive.
 
 ## Users
 
@@ -55,7 +55,7 @@ Unlike generic flashcard apps or superficial philosophy summaries, every suite p
 
 ## Capabilities and Constraints
 
-- **23 Complete Philosophical Suites (1,150 verified questions total):**
+- **23 Complete Philosophical Suites (v2.0: 5,750 verified questions, 1,162 deep concepts, 518 structural patterns, 633 conceptual distractors):**
   1. Metaphysics (`01`)
   2. Ethics & Metaethics (`02`)
   3. Epistemology (`03`)
