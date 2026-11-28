@@ -15,9 +15,14 @@
 
   /* Live Reading Typography Controls */
   --reading-font: var(--font-serif);
+  --heading-font: var(--font-serif);
+  --ui-font: var(--font-sans);
   --reading-scale: 1;
+  --reading-weight: 400;
+  --reading-tracking: 0em;
   --reading-leading: 1.6;
   --reading-measure: 66ch;
+  --reading-align: left;
 
   /* Rag Paper & Ink Surfaces */
   --bg-ground: #F7F6F9;

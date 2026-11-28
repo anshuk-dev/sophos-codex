@@ -8,37 +8,110 @@ import type {
 
 export type ThemeId = 'bodleian' | 'clarendon' | 'lexicon';
 
-export type ReadingFontId = 'newsreader' | 'garamond' | 'spectral' | 'sans';
-export type ReadingSizeId = 'compact' | 'standard' | 'comfortable' | 'large';
+export type ReadingFontId =
+  | 'newsreader'
+  | 'garamond'
+  | 'spectral'
+  | 'lora'
+  | 'baskerville'
+  | 'cormorant'
+  | 'merriweather'
+  | 'sans'
+  | 'inter'
+  | 'atkinson'
+  | 'mono';
+
+export type HeadingFontId =
+  | 'match'
+  | 'newsreader'
+  | 'playfair'
+  | 'cormorant'
+  | 'baskerville'
+  | 'garamond'
+  | 'merriweather'
+  | 'sans';
+
+export type ReadingSizeId =
+  | 'compact'
+  | 'standard'
+  | 'comfortable'
+  | 'large'
+  | 'xlarge';
+
 export type ReadingLeadingId = 'snug' | 'balanced' | 'airy';
 export type ReadingMeasureId = 'focused' | 'standard' | 'wide';
+export type ReadingWeightId = 'regular' | 'medium' | 'semibold';
+export type ReadingTrackingId = 'tight' | 'normal' | 'open' | 'wide';
+export type ReadingAlignId = 'left' | 'justify';
+export type TypographyScopeId = 'prose' | 'global';
 
 export interface TypographySettings {
   font: ReadingFontId;
+  headingFont: HeadingFontId;
+  scope: TypographyScopeId;
   size: ReadingSizeId;
+  weight: ReadingWeightId;
+  tracking: ReadingTrackingId;
   leading: ReadingLeadingId;
   measure: ReadingMeasureId;
+  align: ReadingAlignId;
 }
 
 export const DEFAULT_TYPOGRAPHY: TypographySettings = {
   font: 'newsreader',
+  headingFont: 'match',
+  scope: 'prose',
   size: 'standard',
+  weight: 'regular',
+  tracking: 'normal',
   leading: 'balanced',
   measure: 'standard',
+  align: 'left',
 };
 
 export const READING_FONT_VALUES: Record<ReadingFontId, string> = {
   newsreader: "'Newsreader', 'EB Garamond', Georgia, serif",
   garamond: "'EB Garamond', 'Newsreader', Georgia, serif",
   spectral: "'Spectral', 'Newsreader', Georgia, serif",
+  lora: "'Lora', Georgia, serif",
+  baskerville: "'Libre Baskerville', Georgia, serif",
+  cormorant: "'Cormorant Garamond', Georgia, serif",
+  merriweather: "'Merriweather', Georgia, serif",
   sans: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  inter: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  atkinson: "'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif",
+  mono: "'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace",
+};
+
+export const HEADING_FONT_VALUES: Record<Exclude<HeadingFontId, 'match'>, string> = {
+  newsreader: "'Newsreader', 'EB Garamond', Georgia, serif",
+  playfair: "'Playfair Display', 'Newsreader', Georgia, serif",
+  cormorant: "'Cormorant Garamond', Georgia, serif",
+  baskerville: "'Libre Baskerville', Georgia, serif",
+  garamond: "'EB Garamond', Georgia, serif",
+  merriweather: "'Merriweather', Georgia, serif",
+  sans: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
 };
 
 export const READING_SIZE_VALUES: Record<ReadingSizeId, string> = {
   compact: '0.93',
   standard: '1',
-  comfortable: '1.09',
-  large: '1.18',
+  comfortable: '1.08',
+  large: '1.16',
+  xlarge: '1.25',
+};
+
+export const READING_WEIGHT_VALUES: Record<ReadingWeightId, string> = {
+  regular: '400',
+  medium: '500',
+  semibold: '600',
+};
+
+export const READING_TRACKING_VALUES: Record<ReadingTrackingId, string> = {
+  tight: '-0.015em',
+  normal: '0em',
+  open: '0.02em',
+  wide: '0.04em',
 };
 
 export const READING_LEADING_VALUES: Record<ReadingLeadingId, string> = {
@@ -134,10 +207,24 @@ export function loadTypography(): TypographySettings {
         parsed.font && parsed.font in READING_FONT_VALUES
           ? parsed.font
           : DEFAULT_TYPOGRAPHY.font,
+      headingFont:
+        parsed.headingFont === 'match' ||
+        (parsed.headingFont && parsed.headingFont in HEADING_FONT_VALUES)
+          ? parsed.headingFont
+          : DEFAULT_TYPOGRAPHY.headingFont,
+      scope: parsed.scope === 'global' ? 'global' : 'prose',
       size:
         parsed.size && parsed.size in READING_SIZE_VALUES
           ? parsed.size
           : DEFAULT_TYPOGRAPHY.size,
+      weight:
+        parsed.weight && parsed.weight in READING_WEIGHT_VALUES
+          ? parsed.weight
+          : DEFAULT_TYPOGRAPHY.weight,
+      tracking:
+        parsed.tracking && parsed.tracking in READING_TRACKING_VALUES
+          ? parsed.tracking
+          : DEFAULT_TYPOGRAPHY.tracking,
       leading:
         parsed.leading && parsed.leading in READING_LEADING_VALUES
           ? parsed.leading
@@ -146,6 +233,7 @@ export function loadTypography(): TypographySettings {
         parsed.measure && parsed.measure in READING_MEASURE_VALUES
           ? parsed.measure
           : DEFAULT_TYPOGRAPHY.measure,
+      align: parsed.align === 'justify' ? 'justify' : 'left',
     };
   } catch {
     return DEFAULT_TYPOGRAPHY;

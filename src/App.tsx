@@ -6,10 +6,13 @@ import type {
   PhilosophySuite,
 } from './types/philosophy';
 import {
+  HEADING_FONT_VALUES,
   READING_FONT_VALUES,
   READING_LEADING_VALUES,
   READING_MEASURE_VALUES,
   READING_SIZE_VALUES,
+  READING_TRACKING_VALUES,
+  READING_WEIGHT_VALUES,
   computeSuiteSummary,
   getSuiteProgress,
   loadActiveSuiteId,
@@ -90,8 +93,28 @@ export function App() {
   // Apply reading typography CSS tokens to root html element
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty('--reading-font', READING_FONT_VALUES[typography.font]);
+    const proseFont = READING_FONT_VALUES[typography.font];
+    const headingFont =
+      typography.headingFont === 'match'
+        ? proseFont
+        : HEADING_FONT_VALUES[typography.headingFont];
+    const uiFont =
+      typography.scope === 'global'
+        ? proseFont
+        : "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+
+    root.style.setProperty('--reading-font', proseFont);
+    root.style.setProperty('--heading-font', headingFont);
+    root.style.setProperty('--ui-font', uiFont);
     root.style.setProperty('--reading-scale', READING_SIZE_VALUES[typography.size]);
+    root.style.setProperty(
+      '--reading-weight',
+      READING_WEIGHT_VALUES[typography.weight],
+    );
+    root.style.setProperty(
+      '--reading-tracking',
+      READING_TRACKING_VALUES[typography.tracking],
+    );
     root.style.setProperty(
       '--reading-leading',
       READING_LEADING_VALUES[typography.leading],
@@ -100,10 +123,17 @@ export function App() {
       '--reading-measure',
       READING_MEASURE_VALUES[typography.measure],
     );
+    root.style.setProperty('--reading-align', typography.align);
+
     root.setAttribute('data-typo-font', typography.font);
+    root.setAttribute('data-typo-heading', typography.headingFont);
+    root.setAttribute('data-typo-scope', typography.scope);
     root.setAttribute('data-typo-size', typography.size);
+    root.setAttribute('data-typo-weight', typography.weight);
+    root.setAttribute('data-typo-tracking', typography.tracking);
     root.setAttribute('data-typo-leading', typography.leading);
     root.setAttribute('data-typo-measure', typography.measure);
+    root.setAttribute('data-typo-align', typography.align);
     saveTypography(typography);
   }, [typography]);
 

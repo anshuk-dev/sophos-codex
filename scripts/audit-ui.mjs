@@ -570,14 +570,27 @@ with sync_playwright() as p:
     typo_btn.click()
     page.wait_for_timeout(200)
     dialog_open = page.locator("header.topbar [role='dialog']").count() > 0
-    page.locator(".typo-popover button:has-text('Garamond')").click()
-    page.locator(".typo-popover button:has-text('XL')").click()
-    page.locator(".typo-popover button:has-text('Airy')").click()
-    page.locator(".typo-popover button:has-text('Wide')").click()
+    page.locator(".typo-popover [aria-label='Typography scope'] button:has-text('Whole Studio UI')").click()
+    page.locator(".typo-popover [aria-label='Reading typeface'] button:has-text('Lora')").click()
+    page.locator(".typo-popover [aria-label='Heading typeface'] button:has-text('Playfair')").click()
+    page.locator(".typo-popover [aria-label='Reading text size'] button:text-is('XXL')").click()
+    page.locator(".typo-popover [aria-label='Font weight'] button:text-is('500')").click()
+    page.locator(".typo-popover [aria-label='Prose alignment'] button:has-text('Justify')").click()
+    page.locator(".typo-popover [aria-label='Letter spacing'] button:has-text('Open')").click()
+    page.locator(".typo-popover [aria-label='Line spacing'] button:has-text('Airy')").click()
+    page.locator(".typo-popover [aria-label='Reading column width'] button:has-text('Wide')").click()
     page.wait_for_timeout(150)
+    typo_shot = os.path.join(REVIEW_DIR, "typo.png")
+    page.screenshot(path=typo_shot, full_page=False)
+    results["screenshots"]["typo"] = typo_shot
     typo_attrs = page.evaluate("""() => ({
         font: document.documentElement.getAttribute('data-typo-font'),
+        heading: document.documentElement.getAttribute('data-typo-heading'),
+        scope: document.documentElement.getAttribute('data-typo-scope'),
         size: document.documentElement.getAttribute('data-typo-size'),
+        weight: document.documentElement.getAttribute('data-typo-weight'),
+        align: document.documentElement.getAttribute('data-typo-align'),
+        tracking: document.documentElement.getAttribute('data-typo-tracking'),
         leading: document.documentElement.getAttribute('data-typo-leading'),
         measure: document.documentElement.getAttribute('data-typo-measure'),
     })""")
@@ -591,8 +604,13 @@ with sync_playwright() as p:
         "resetSize": typo_reset_size,
         "ok": (
             dialog_open
-            and typo_attrs["font"] == "garamond"
-            and typo_attrs["size"] == "large"
+            and typo_attrs["font"] == "lora"
+            and typo_attrs["heading"] == "playfair"
+            and typo_attrs["scope"] == "global"
+            and typo_attrs["size"] == "xlarge"
+            and typo_attrs["weight"] == "medium"
+            and typo_attrs["align"] == "justify"
+            and typo_attrs["tracking"] == "open"
             and typo_attrs["leading"] == "airy"
             and typo_attrs["measure"] == "wide"
             and typo_reset_size == "standard"

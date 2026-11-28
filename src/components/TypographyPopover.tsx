@@ -1,15 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { RotateCcw, Type, X } from 'lucide-react';
 import {
   DEFAULT_TYPOGRAPHY,
+  HEADING_FONT_VALUES,
   READING_FONT_VALUES,
   READING_LEADING_VALUES,
   READING_MEASURE_VALUES,
   READING_SIZE_VALUES,
+  READING_TRACKING_VALUES,
+  READING_WEIGHT_VALUES,
+  type HeadingFontId,
+  type ReadingAlignId,
   type ReadingFontId,
   type ReadingLeadingId,
   type ReadingMeasureId,
   type ReadingSizeId,
+  type ReadingTrackingId,
+  type ReadingWeightId,
+  type TypographyScopeId,
   type TypographySettings,
 } from '../utils/storage';
 import { RichText } from './RichText';
@@ -19,18 +27,62 @@ interface TypographyPopoverProps {
   onChange: (next: TypographySettings) => void;
 }
 
-const FONT_OPTIONS: { id: ReadingFontId; label: string; sample: string }[] = [
-  { id: 'newsreader', label: 'Newsreader', sample: 'Editorial Serif' },
-  { id: 'garamond', label: 'Garamond', sample: 'Classical Book' },
-  { id: 'spectral', label: 'Spectral', sample: 'Sharp Serif' },
-  { id: 'sans', label: 'Jakarta Sans', sample: 'Modern Sans' },
+type FontCategory = 'all' | 'serif' | 'sans' | 'mono';
+
+const FONT_OPTIONS: {
+  id: ReadingFontId;
+  label: string;
+  sample: string;
+  category: Exclude<FontCategory, 'all'>;
+}[] = [
+  { id: 'newsreader', label: 'Newsreader', sample: 'Editorial Serif', category: 'serif' },
+  { id: 'garamond', label: 'EB Garamond', sample: 'Classical Book', category: 'serif' },
+  { id: 'spectral', label: 'Spectral', sample: 'Screen Serif', category: 'serif' },
+  { id: 'lora', label: 'Lora', sample: 'Literary Warm', category: 'serif' },
+  { id: 'baskerville', label: 'Baskerville', sample: 'Oxford Press', category: 'serif' },
+  { id: 'cormorant', label: 'Cormorant', sample: 'Archival Display', category: 'serif' },
+  { id: 'merriweather', label: 'Merriweather', sample: 'Book Slab', category: 'serif' },
+  { id: 'sans', label: 'Jakarta Sans', sample: 'Clean Studio', category: 'sans' },
+  { id: 'inter', label: 'Inter', sample: 'Analytic Neutral', category: 'sans' },
+  { id: 'atkinson', label: 'Atkinson', sample: 'Hyperlegible', category: 'sans' },
+  { id: 'mono', label: 'IBM Plex Mono', sample: 'Formal Logic', category: 'mono' },
+];
+
+const HEADING_OPTIONS: { id: HeadingFontId; label: string }[] = [
+  { id: 'match', label: 'Match Body' },
+  { id: 'newsreader', label: 'Newsreader' },
+  { id: 'playfair', label: 'Playfair' },
+  { id: 'cormorant', label: 'Cormorant' },
+  { id: 'baskerville', label: 'Baskerville' },
+  { id: 'garamond', label: 'Garamond' },
+  { id: 'merriweather', label: 'Merriweather' },
+  { id: 'sans', label: 'Jakarta Sans' },
+];
+
+const SCOPE_OPTIONS: { id: TypographyScopeId; label: string }[] = [
+  { id: 'prose', label: 'Reading & Concepts' },
+  { id: 'global', label: 'Whole Studio UI' },
 ];
 
 const SIZE_OPTIONS: { id: ReadingSizeId; label: string; pct: string }[] = [
   { id: 'compact', label: 'S', pct: '93%' },
   { id: 'standard', label: 'M', pct: '100%' },
-  { id: 'comfortable', label: 'L', pct: '109%' },
-  { id: 'large', label: 'XL', pct: '118%' },
+  { id: 'comfortable', label: 'L', pct: '108%' },
+  { id: 'large', label: 'XL', pct: '116%' },
+  { id: 'xlarge', label: 'XXL', pct: '125%' },
+];
+
+const WEIGHT_OPTIONS: { id: ReadingWeightId; label: string }[] = [
+  { id: 'regular', label: '400 Regular' },
+  { id: 'medium', label: '500 Medium' },
+  { id: 'semibold', label: '600 Bold' },
+];
+
+const TRACKING_OPTIONS: { id: ReadingTrackingId; label: string }[] = [
+  { id: 'tight', label: 'Tight' },
+  { id: 'normal', label: 'Normal' },
+  { id: 'open', label: 'Open' },
+  { id: 'wide', label: 'Wide' },
 ];
 
 const LEADING_OPTIONS: { id: ReadingLeadingId; label: string }[] = [
@@ -45,11 +97,17 @@ const MEASURE_OPTIONS: { id: ReadingMeasureId; label: string }[] = [
   { id: 'wide', label: 'Wide' },
 ];
 
+const ALIGN_OPTIONS: { id: ReadingAlignId; label: string }[] = [
+  { id: 'left', label: 'Left Align' },
+  { id: 'justify', label: 'Justified Book' },
+];
+
 export function TypographyPopover({
   settings,
   onChange,
 }: TypographyPopoverProps) {
   const [open, setOpen] = useState(false);
+  const [fontCategory, setFontCategory] = useState<FontCategory>('all');
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -70,11 +128,24 @@ export function TypographyPopover({
     };
   }, [open]);
 
+  const visibleFonts = useMemo(() => {
+    if (fontCategory === 'all') return FONT_OPTIONS;
+    return FONT_OPTIONS.filter((f) => f.category === fontCategory);
+  }, [fontCategory]);
+
   const isModified =
     settings.font !== DEFAULT_TYPOGRAPHY.font ||
+    settings.headingFont !== DEFAULT_TYPOGRAPHY.headingFont ||
+    settings.scope !== DEFAULT_TYPOGRAPHY.scope ||
     settings.size !== DEFAULT_TYPOGRAPHY.size ||
+    settings.weight !== DEFAULT_TYPOGRAPHY.weight ||
+    settings.tracking !== DEFAULT_TYPOGRAPHY.tracking ||
     settings.leading !== DEFAULT_TYPOGRAPHY.leading ||
-    settings.measure !== DEFAULT_TYPOGRAPHY.measure;
+    settings.measure !== DEFAULT_TYPOGRAPHY.measure ||
+    settings.align !== DEFAULT_TYPOGRAPHY.align;
+
+  const activeFontLabel =
+    FONT_OPTIONS.find((f) => f.id === settings.font)?.label ?? settings.font;
 
   return (
     <div ref={wrapRef} className="typo-wrap">
@@ -85,7 +156,7 @@ export function TypographyPopover({
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label="Typography controls"
-        title="Customize reading typeface, size, spacing, and width"
+        title={`Typography: ${activeFontLabel} · ${Math.round(Number(READING_SIZE_VALUES[settings.size]) * 100)}%`}
       >
         <Type size={13} strokeWidth={1.9} aria-hidden="true" />
         <span>Aa</span>
@@ -98,7 +169,9 @@ export function TypographyPopover({
           aria-label="Reading Typography Controls"
         >
           <div className="typo-popover-head">
-            <span className="typo-popover-title">Reading Typography</span>
+            <div>
+              <span className="typo-popover-title">Typography Studio</span>
+            </div>
             <div className="typo-popover-actions">
               {isModified && (
                 <button
@@ -121,14 +194,69 @@ export function TypographyPopover({
             </div>
           </div>
 
+          <div className="typo-preview-box">
+            <div className="typo-preview-heading">Metaphysics · Essence</div>
+            <p className="typo-preview-text">
+              <RichText text="Quine’s *criterion* states: **To be** is to be the value of a bound variable `∃x Fx`." />
+            </p>
+          </div>
+
+          {/* 1. Apply Scope */}
           <div className="typo-group">
-            <div className="typo-group-label">Typeface</div>
+            <div className="typo-group-label">Apply Typeface To</div>
+            <div
+              className="typo-segmented"
+              role="group"
+              aria-label="Typography scope"
+            >
+              {SCOPE_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`typo-seg-btn ${settings.scope === opt.id ? 'is-active' : ''}`}
+                  onClick={() => onChange({ ...settings, scope: opt.id })}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. Prose / Body Typeface (11 families) */}
+          <div className="typo-group">
+            <div className="typo-group-head">
+              <span className="typo-group-label">
+                Body &amp; Concept Typeface ({FONT_OPTIONS.length})
+              </span>
+              <div
+                className="typo-cat-pills"
+                role="group"
+                aria-label="Filter typefaces by family"
+              >
+                {(['all', 'serif', 'sans', 'mono'] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    className={`typo-cat-pill ${fontCategory === cat ? 'is-active' : ''}`}
+                    onClick={() => setFontCategory(cat)}
+                  >
+                    {cat === 'all'
+                      ? 'All'
+                      : cat === 'serif'
+                        ? 'Serif'
+                        : cat === 'sans'
+                          ? 'Sans'
+                          : 'Mono'}
+                  </button>
+                ))}
+              </div>
+            </div>
             <div
               className="typo-font-grid"
               role="group"
               aria-label="Reading typeface"
             >
-              {FONT_OPTIONS.map((opt) => (
+              {visibleFonts.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
@@ -143,6 +271,34 @@ export function TypographyPopover({
             </div>
           </div>
 
+          {/* 3. Heading Font Pairing */}
+          <div className="typo-group">
+            <div className="typo-group-label">Heading &amp; Title Font</div>
+            <div
+              className="typo-chip-grid"
+              role="group"
+              aria-label="Heading typeface"
+            >
+              {HEADING_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`typo-chip-btn ${settings.headingFont === opt.id ? 'is-active' : ''}`}
+                  onClick={() => onChange({ ...settings, headingFont: opt.id })}
+                  style={{
+                    fontFamily:
+                      opt.id === 'match'
+                        ? READING_FONT_VALUES[settings.font]
+                        : HEADING_FONT_VALUES[opt.id],
+                  }}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 4. Text Size */}
           <div className="typo-group">
             <div className="typo-group-head">
               <span className="typo-group-label">Text Size</span>
@@ -163,12 +319,93 @@ export function TypographyPopover({
                   onClick={() => onChange({ ...settings, size: opt.id })}
                   title={`${opt.pct} reading scale`}
                 >
-                  <span>{opt.label}</span>
+                  {opt.label}
                 </button>
               ))}
             </div>
           </div>
 
+          {/* 5. Weight & Alignment */}
+          <div className="typo-split">
+            <div className="typo-group">
+              <div className="typo-group-head">
+                <span className="typo-group-label">Weight</span>
+                <span className="typo-group-val font-mono tabular">
+                  {READING_WEIGHT_VALUES[settings.weight]}
+                </span>
+              </div>
+              <div
+                className="typo-segmented"
+                role="group"
+                aria-label="Font weight"
+              >
+                {WEIGHT_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`typo-seg-btn ${settings.weight === opt.id ? 'is-active' : ''}`}
+                    onClick={() => onChange({ ...settings, weight: opt.id })}
+                  >
+                    {opt.id === 'regular'
+                      ? '400'
+                      : opt.id === 'medium'
+                        ? '500'
+                        : '600'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="typo-group">
+              <div className="typo-group-head">
+                <span className="typo-group-label">Alignment</span>
+              </div>
+              <div
+                className="typo-segmented"
+                role="group"
+                aria-label="Prose alignment"
+              >
+                {ALIGN_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`typo-seg-btn ${settings.align === opt.id ? 'is-active' : ''}`}
+                    onClick={() => onChange({ ...settings, align: opt.id })}
+                  >
+                    {opt.id === 'left' ? 'Left' : 'Justify'}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* 6. Letter Spacing / Tracking */}
+          <div className="typo-group">
+            <div className="typo-group-head">
+              <span className="typo-group-label">Letter Spacing</span>
+              <span className="typo-group-val font-mono tabular">
+                {READING_TRACKING_VALUES[settings.tracking]}
+              </span>
+            </div>
+            <div
+              className="typo-segmented"
+              role="group"
+              aria-label="Letter spacing"
+            >
+              {TRACKING_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`typo-seg-btn ${settings.tracking === opt.id ? 'is-active' : ''}`}
+                  onClick={() => onChange({ ...settings, tracking: opt.id })}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 7. Line Rhythm & Column Measure */}
           <div className="typo-split">
             <div className="typo-group">
               <div className="typo-group-head">
@@ -219,15 +456,6 @@ export function TypographyPopover({
                 ))}
               </div>
             </div>
-          </div>
-
-          <div className="typo-preview-box">
-            <div className="typo-group-label" style={{ marginBottom: 4 }}>
-              Live Specimen
-            </div>
-            <p className="typo-preview-text">
-              <RichText text="Quine’s *criterion of commitment* states: **To be** is to be the value of a bound variable `∃x Fx`." />
-            </p>
           </div>
         </div>
       )}
