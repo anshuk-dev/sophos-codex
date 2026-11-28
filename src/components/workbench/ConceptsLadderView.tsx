@@ -61,6 +61,8 @@ export function ConceptsLadderView({
   const [highlightedConceptId, setHighlightedConceptId] = useState<
     string | null
   >(null);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const [expandAllConcepts, setExpandAllConcepts] = useState(false);
   const [specimenChoice, setSpecimenChoice] = useState<number | null>(null);
 
   useEffect(() => {
@@ -78,6 +80,8 @@ export function ConceptsLadderView({
     setSelectedTier('All');
     setSelectedSubfield('All');
     setConceptQuery('');
+    setExpandedIds({});
+    setExpandAllConcepts(false);
     setDossierOpen(
       typeof window !== 'undefined' ? window.innerWidth >= 1100 : true,
     );
@@ -145,6 +149,7 @@ export function ConceptsLadderView({
       setSelectedTier('All');
       setConceptQuery('');
     }
+    setExpandedIds((prev) => ({ ...prev, [conceptId]: true }));
     setHighlightedConceptId(conceptId);
     window.setTimeout(() => {
       const el = document.getElementById(`concept-${conceptId}`);
@@ -202,52 +207,58 @@ export function ConceptsLadderView({
 
   return (
     <div>
-      {/* Basic-to-Expert Progression Ladder (2x2 Grid) */}
+      {/* 4-Column Apple Bento Progression Grid */}
       <section className="section-block" aria-labelledby="ladder-heading">
-        <div className="section-head" style={{ marginBottom: 6 }}>
+        <div className="section-head" style={{ marginBottom: 10 }}>
           <div>
             <h2
               id="ladder-heading"
               className="section-title"
-              style={{ fontSize: '1.2rem' }}
+              style={{ fontSize: '1.18rem' }}
             >
-              Basic-to-Expert Progression Ladder
+              Basic-to-Expert Progression
             </h2>
           </div>
         </div>
 
         <div className="ladder-list">
-          {suite.progressionLadder.map((stage) => (
-            <div key={stage.tier} className="ladder-row">
-              <div className="ladder-tier-col">
-                <span className={getTierPillClass(stage.tier)}>
-                  {stage.tier}
-                </span>
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  onClick={() => onPracticeTier(stage.tier)}
-                  title={`Drill ${stage.tier} exam questions`}
-                >
-                  <span>Drill {stage.tier}</span>
-                  <ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" />
-                </button>
-              </div>
-
-              <div className="ladder-body">
-                <div className="ladder-focus">
-                  <RichText text={stage.focus} />
+          {suite.progressionLadder.map((stage) => {
+            const isSpotlight = stage.tier === 'Expert';
+            return (
+              <div
+                key={stage.tier}
+                className={`ladder-row ${isSpotlight ? 'is-spotlight' : ''}`}
+              >
+                <div className="ladder-tier-col">
+                  <span className={getTierPillClass(stage.tier)}>
+                    {stage.tier}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => onPracticeTier(stage.tier)}
+                    title={`Drill ${stage.tier} exam questions`}
+                  >
+                    <span>Drill {stage.tier}</span>
+                    <ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" />
+                  </button>
                 </div>
-                <p className="ladder-competency">
-                  <RichText text={stage.competency} />
-                </p>
-                <p className="ladder-check">
-                  <strong>Diagnostic:</strong>{' '}
-                  <RichText text={stage.diagnosticCheck} />
-                </p>
+
+                <div className="ladder-body">
+                  <div className="ladder-focus">
+                    <RichText text={stage.focus} />
+                  </div>
+                  <p className="ladder-competency">
+                    <RichText text={stage.competency} />
+                  </p>
+                  <p className="ladder-check">
+                    <strong>Diagnostic:</strong>{' '}
+                    <RichText text={stage.diagnosticCheck} />
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -256,14 +267,14 @@ export function ConceptsLadderView({
         <section
           className="section-block"
           aria-labelledby="specimen-heading"
-          style={{ marginTop: 16 }}
+          style={{ marginTop: 12 }}
         >
           <article className="surface-panel specimen-panel">
-            <div className="concept-head" style={{ marginBottom: 5 }}>
+            <div className="concept-head" style={{ marginBottom: 6 }}>
               <h2
                 id="specimen-heading"
                 className="section-title"
-                style={{ fontSize: '1.1rem' }}
+                style={{ fontSize: '1.08rem' }}
               >
                 Live Diagnostic Specimen
               </h2>
@@ -597,28 +608,43 @@ export function ConceptsLadderView({
                 Showing {filteredConcepts.length} of {suite.coreConcepts.length}{' '}
                 concepts
               </span>
-              {hasActiveFilters && (
+              <div className="suite-meta-row">
                 <button
                   type="button"
                   className="scholia-inline-toggle"
                   onClick={() => {
-                    setSelectedSubfield('All');
-                    setSelectedTier('All');
-                    setConceptQuery('');
+                    const next = !expandAllConcepts;
+                    setExpandAllConcepts(next);
+                    if (!next) setExpandedIds({});
                   }}
                 >
-                  Clear filters
+                  {expandAllConcepts ? 'Collapse Deep Analysis' : 'Expand All Analysis'}
                 </button>
-              )}
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    className="scholia-inline-toggle"
+                    onClick={() => {
+                      setSelectedSubfield('All');
+                      setSelectedTier('All');
+                      setConceptQuery('');
+                    }}
+                  >
+                    Clear filters
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="surface-stack">
-              {filteredConcepts.map((concept) => {
+              {filteredConcepts.map((concept, idx) => {
                 const subfieldName = resolveSubfieldLabel(
                   concept.subfield,
                   suite.subfields,
                 );
                 const isHighlighted = highlightedConceptId === concept.id;
+                const isExpanded =
+                  expandAllConcepts || (expandedIds[concept.id] ?? idx === 0);
 
                 return (
                   <article
@@ -642,83 +668,18 @@ export function ConceptsLadderView({
                       <RichText text={concept.definition} />
                     </p>
 
-                    <div className="concept-meta-grid">
-                      {concept.intuitiveAnalogy && (
-                        <div className="concept-slot is-analogy">
-                          <div className="field-label">
-                            <Lightbulb
-                              size={12}
-                              strokeWidth={1.8}
-                              aria-hidden="true"
-                            />
-                            <span>Intuitive Analogy</span>
-                          </div>
-                          <p className="field-value">
-                            <RichText text={concept.intuitiveAnalogy} />
-                          </p>
-                        </div>
-                      )}
-
-                      <div className="concept-slot">
-                        <div className="field-label">
-                          <Cpu size={12} strokeWidth={1.8} aria-hidden="true" />
-                          <span>Operational Mechanism</span>
-                        </div>
-                        <p className="field-value">
-                          <RichText text={concept.mechanism} />
-                        </p>
-                      </div>
-
-                      {concept.nuanceAndEdgeCases && (
-                        <div className="concept-slot is-nuance">
-                          <div className="field-label">
-                            <AlertCircle
-                              size={12}
-                              strokeWidth={1.8}
-                              aria-hidden="true"
-                            />
-                            <span>Nuance &amp; Edge Cases</span>
-                          </div>
-                          <p className="field-value">
-                            <RichText text={concept.nuanceAndEdgeCases} />
-                          </p>
-                        </div>
-                      )}
-
-                      {concept.argueAndTeachPlaybook && (
-                        <div className="concept-slot is-playbook">
-                          <div className="field-label">
-                            <GraduationCap
-                              size={12}
-                              strokeWidth={1.8}
-                              aria-hidden="true"
-                            />
-                            <span>Argue &amp; Teach Playbook</span>
-                          </div>
-                          <p
-                            className="field-value"
-                            style={{ color: 'var(--ink-primary)' }}
-                          >
-                            <RichText text={concept.argueAndTeachPlaybook} />
-                          </p>
-                        </div>
-                      )}
-
-                      <div className="concept-slot">
-                        <div className="field-label">
-                          <Bookmark
-                            size={12}
-                            strokeWidth={1.8}
-                            aria-hidden="true"
-                          />
-                          <span>Recall Anchor</span>
-                        </div>
-                        <p
-                          className="field-value"
-                          style={{ color: 'var(--ink-primary)' }}
-                        >
+                    <div className="concept-summary-strip">
+                      <div className="concept-anchor-inline">
+                        <Bookmark
+                          size={13}
+                          strokeWidth={1.8}
+                          style={{ color: 'var(--accent-primary)', flexShrink: 0 }}
+                          aria-hidden="true"
+                        />
+                        <span>
+                          <strong>Recall:</strong>{' '}
                           <RichText text={concept.recallAnchor} />
-                        </p>
+                        </span>
                       </div>
 
                       <div className="source-citation-row">
@@ -731,77 +692,168 @@ export function ConceptsLadderView({
                           <RichText text={concept.primarySource} />
                         </span>
                       </div>
-
-                      {((concept.linkedConceptIds?.length ?? 0) > 0 ||
-                        (concept.linkedSuiteIds?.length ?? 0) > 0) && (
-                        <div className="concept-links-footer">
-                          {concept.linkedConceptIds &&
-                            concept.linkedConceptIds.length > 0 && (
-                              <div className="concept-link-group">
-                                <span className="field-label">
-                                  Linked Concepts
-                                </span>
-                                <div className="filter-row">
-                                  {concept.linkedConceptIds.map((targetId) => {
-                                    const target = conceptMap.get(targetId);
-                                    if (!target) return null;
-                                    return (
-                                      <button
-                                        key={targetId}
-                                        type="button"
-                                        className="concept-link-pill"
-                                        onClick={() =>
-                                          scrollAndHighlightConcept(targetId)
-                                        }
-                                      >
-                                        <Link2
-                                          size={11}
-                                          strokeWidth={1.8}
-                                          aria-hidden="true"
-                                        />
-                                        <span>{target.name}</span>
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            )}
-
-                          {concept.linkedSuiteIds &&
-                            concept.linkedSuiteIds.length > 0 && (
-                              <div className="concept-link-group">
-                                <span className="field-label">
-                                  Cross-Suite Jumps
-                                </span>
-                                <div className="filter-row">
-                                  {concept.linkedSuiteIds.map((suiteId) => {
-                                    const meta = suiteMetaMap.get(suiteId);
-                                    if (!meta) return null;
-                                    return (
-                                      <button
-                                        key={suiteId}
-                                        type="button"
-                                        className="suite-jump-pill"
-                                        onClick={() => onJumpToSuite(suiteId)}
-                                      >
-                                        <span className="font-mono tabular">
-                                          {meta.code}
-                                        </span>
-                                        <span>{meta.title}</span>
-                                        <ArrowUpRight
-                                          size={11}
-                                          strokeWidth={1.8}
-                                          aria-hidden="true"
-                                        />
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            )}
-                        </div>
-                      )}
                     </div>
+
+                    <div className="concept-disclosure-bar">
+                      <button
+                        type="button"
+                        className="concept-disclosure-btn"
+                        aria-expanded={isExpanded}
+                        onClick={() =>
+                          setExpandedIds((prev) => ({
+                            ...prev,
+                            [concept.id]: !isExpanded,
+                          }))
+                        }
+                      >
+                        <span>
+                          {isExpanded
+                            ? 'Hide Deep Analysis'
+                            : 'Inspect Deep Analysis · Mechanism, Analogy & Playbook'}
+                        </span>
+                        <ChevronDown
+                          size={14}
+                          strokeWidth={1.8}
+                          className={isExpanded ? 'is-rotated' : ''}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+
+                    {isExpanded && (
+                      <div className="concept-meta-grid">
+                        {concept.intuitiveAnalogy && (
+                          <div className="concept-slot is-analogy">
+                            <div className="field-label">
+                              <Lightbulb
+                                size={12}
+                                strokeWidth={1.8}
+                                aria-hidden="true"
+                              />
+                              <span>Intuitive Analogy</span>
+                            </div>
+                            <p className="field-value">
+                              <RichText text={concept.intuitiveAnalogy} />
+                            </p>
+                          </div>
+                        )}
+
+                        <div className="concept-slot">
+                          <div className="field-label">
+                            <Cpu size={12} strokeWidth={1.8} aria-hidden="true" />
+                            <span>Operational Mechanism</span>
+                          </div>
+                          <p className="field-value">
+                            <RichText text={concept.mechanism} />
+                          </p>
+                        </div>
+
+                        {concept.nuanceAndEdgeCases && (
+                          <div className="concept-slot is-nuance">
+                            <div className="field-label">
+                              <AlertCircle
+                                size={12}
+                                strokeWidth={1.8}
+                                aria-hidden="true"
+                              />
+                              <span>Nuance &amp; Edge Cases</span>
+                            </div>
+                            <p className="field-value">
+                              <RichText text={concept.nuanceAndEdgeCases} />
+                            </p>
+                          </div>
+                        )}
+
+                        {concept.argueAndTeachPlaybook && (
+                          <div className="concept-slot is-playbook">
+                            <div className="field-label">
+                              <GraduationCap
+                                size={12}
+                                strokeWidth={1.8}
+                                aria-hidden="true"
+                              />
+                              <span>Argue &amp; Teach Playbook</span>
+                            </div>
+                            <p
+                              className="field-value"
+                              style={{ color: 'var(--ink-primary)' }}
+                            >
+                              <RichText text={concept.argueAndTeachPlaybook} />
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {((concept.linkedConceptIds?.length ?? 0) > 0 ||
+                      (concept.linkedSuiteIds?.length ?? 0) > 0) && (
+                      <div className="concept-links-footer" style={{ marginTop: 12 }}>
+                        {concept.linkedConceptIds &&
+                          concept.linkedConceptIds.length > 0 && (
+                            <div className="concept-link-group">
+                              <span className="field-label">
+                                Linked Concepts
+                              </span>
+                              <div className="filter-row">
+                                {concept.linkedConceptIds.map((targetId) => {
+                                  const target = conceptMap.get(targetId);
+                                  if (!target) return null;
+                                  return (
+                                    <button
+                                      key={targetId}
+                                      type="button"
+                                      className="concept-link-pill"
+                                      onClick={() =>
+                                        scrollAndHighlightConcept(targetId)
+                                      }
+                                    >
+                                      <Link2
+                                        size={11}
+                                        strokeWidth={1.8}
+                                        aria-hidden="true"
+                                      />
+                                      <span>{target.name}</span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                        {concept.linkedSuiteIds &&
+                          concept.linkedSuiteIds.length > 0 && (
+                            <div className="concept-link-group">
+                              <span className="field-label">
+                                Cross-Suite Jumps
+                              </span>
+                              <div className="filter-row">
+                                {concept.linkedSuiteIds.map((suiteId) => {
+                                  const meta = suiteMetaMap.get(suiteId);
+                                  if (!meta) return null;
+                                  return (
+                                    <button
+                                      key={suiteId}
+                                      type="button"
+                                      className="suite-jump-pill"
+                                      onClick={() => onJumpToSuite(suiteId)}
+                                    >
+                                      <span className="font-mono tabular">
+                                        {meta.code}
+                                      </span>
+                                      <span>{meta.title}</span>
+                                      <ArrowUpRight
+                                        size={11}
+                                        strokeWidth={1.8}
+                                        aria-hidden="true"
+                                      />
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+                      </div>
+                    )}
                   </article>
                 );
               })}

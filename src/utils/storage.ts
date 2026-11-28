@@ -6,7 +6,7 @@ import type {
   SuiteGroup,
 } from '../types/philosophy';
 
-export type ThemeId = 'bodleian' | 'clarendon' | 'lexicon';
+export type ThemeId = 'titanium' | 'obsidian' | 'vellum';
 
 export type ReadingFontId =
   | 'newsreader'
@@ -59,7 +59,7 @@ export interface TypographySettings {
 
 export const DEFAULT_TYPOGRAPHY: TypographySettings = {
   font: 'newsreader',
-  headingFont: 'match',
+  headingFont: 'sans',
   scope: 'prose',
   size: 'standard',
   weight: 'regular',
@@ -179,13 +179,16 @@ export const DEFAULT_SUITE_PROGRESS: SuiteProgress = {
 export function loadTheme(): ThemeId {
   try {
     const raw = localStorage.getItem(THEME_STORAGE_KEY);
-    if (raw === 'bodleian' || raw === 'clarendon' || raw === 'lexicon') {
+    if (raw === 'titanium' || raw === 'obsidian' || raw === 'vellum') {
       return raw;
     }
+    if (raw === 'clarendon') return 'obsidian';
+    if (raw === 'lexicon') return 'vellum';
+    if (raw === 'bodleian') return 'titanium';
   } catch {
     // ignore storage access issues
   }
-  return 'bodleian';
+  return 'titanium';
 }
 
 export function saveTheme(theme: ThemeId): void {

@@ -1,13 +1,14 @@
 import type { KeyboardEvent } from 'react';
 import {
   AlertTriangle,
+  BookOpen,
   CheckSquare,
+  ChevronDown,
   Cpu,
+  Feather,
   GitBranch,
   GraduationCap,
   Layers,
-  Menu,
-  PanelRight,
 } from 'lucide-react';
 import type { SuiteMeta } from '../types/philosophy';
 import type { TypographySettings, WorkspaceTab } from '../utils/storage';
@@ -18,6 +19,7 @@ interface TopBarProps {
   questionTotal: number;
   activeTab: WorkspaceTab;
   answeredCount: number;
+  sourceCount: number;
   typography: TypographySettings;
   onChangeTypography: (next: TypographySettings) => void;
   onSelectTab: (tab: WorkspaceTab) => void;
@@ -28,14 +30,15 @@ interface TopBarProps {
 const TABS: {
   id: WorkspaceTab;
   label: string;
+  shortLabel: string;
   Icon: typeof Layers;
 }[] = [
-  { id: 'concepts', label: 'Concepts & Ladder', Icon: Layers },
-  { id: 'chains', label: 'Chains & Args', Icon: GitBranch },
-  { id: 'operational', label: 'Deep-Dive', Icon: Cpu },
-  { id: 'patterns', label: 'Patterns & Traps', Icon: AlertTriangle },
-  { id: 'argue', label: 'Argue & Teach', Icon: GraduationCap },
-  { id: 'exam', label: 'Exam', Icon: CheckSquare },
+  { id: 'concepts', label: 'Concepts & Ladder', shortLabel: 'Concepts', Icon: Layers },
+  { id: 'chains', label: 'Chains & Args', shortLabel: 'Chains', Icon: GitBranch },
+  { id: 'operational', label: 'Deep-Dive', shortLabel: 'Deep-Dive', Icon: Cpu },
+  { id: 'patterns', label: 'Patterns & Traps', shortLabel: 'Patterns', Icon: AlertTriangle },
+  { id: 'argue', label: 'Argue & Teach', shortLabel: 'Teach', Icon: GraduationCap },
+  { id: 'exam', label: 'Exam', shortLabel: 'Exam', Icon: CheckSquare },
 ];
 
 export function TopBar({
@@ -43,6 +46,7 @@ export function TopBar({
   questionTotal,
   activeTab,
   answeredCount,
+  sourceCount,
   typography,
   onChangeTypography,
   onSelectTab,
@@ -62,66 +66,88 @@ export function TopBar({
 
   return (
     <header className="topbar">
-      <button
-        type="button"
-        className="topbar-icon-btn topbar-menu-toggle"
-        onClick={onOpenSuiteRail}
-        aria-label="Open suites directory"
-      >
-        <Menu size={16} strokeWidth={1.8} />
-      </button>
+      <div className="topbar-inner">
+        <div className="topbar-left">
+          <button
+            type="button"
+            className="topbar-brand-btn"
+            onClick={onOpenSuiteRail}
+            aria-label="Open domains library (Cmd+K)"
+            title="Switch philosophical domain (⌘K)"
+          >
+            <BookOpen size={15} strokeWidth={1.9} aria-hidden="true" />
+            <span className="topbar-brand-name">Sophos Codex</span>
+          </button>
 
-      <div
-        className="topbar-tabs"
-        role="tablist"
-        aria-label="Workbench sections"
-        onKeyDown={handleKeyDown}
-      >
-        {TABS.map(({ id, label, Icon }) => {
-          const isActive = activeTab === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              tabIndex={isActive ? 0 : -1}
-              className={`topbar-tab ${isActive ? 'is-active' : ''}`}
-              onClick={() => onSelectTab(id)}
-            >
-              <Icon size={13} strokeWidth={1.8} aria-hidden="true" />
-              <span>{label}</span>
-              {id === 'exam' && (
-                <span className="font-mono tabular topbar-exam-count">
-                  {answeredCount}/{questionTotal}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
+          <button
+            type="button"
+            className="topbar-domain-pill"
+            onClick={onOpenSuiteRail}
+            aria-label={`Current domain ${suiteMeta.title}, open domain switcher`}
+            title={`${suiteMeta.guideWords} · Press ⌘K to switch domain`}
+          >
+            <span className="font-mono tabular topbar-domain-code">
+              {suiteMeta.code}
+            </span>
+            <span className="topbar-domain-title">{suiteMeta.title}</span>
+            <ChevronDown size={13} strokeWidth={1.9} aria-hidden="true" />
+          </button>
+        </div>
 
-      <div className="topbar-right">
-        <span
-          className="topbar-guide-badge tabular"
-          title={`${suiteMeta.title} — ${suiteMeta.guideWords}`}
+        <div
+          className="topbar-tabs"
+          role="tablist"
+          aria-label="Workbench sections"
+          onKeyDown={handleKeyDown}
         >
-          {suiteMeta.code} · {suiteMeta.guideWords}
-        </span>
+          {TABS.map(({ id, label, shortLabel, Icon }) => {
+            const isActive = activeTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={label}
+                tabIndex={isActive ? 0 : -1}
+                className={`topbar-tab ${isActive ? 'is-active' : ''}`}
+                onClick={() => onSelectTab(id)}
+              >
+                <Icon size={13} strokeWidth={1.8} aria-hidden="true" />
+                <span className="topbar-tab-full">{label}</span>
+                <span className="topbar-tab-short">{shortLabel}</span>
+                {id === 'exam' && (
+                  <span className="font-mono tabular topbar-exam-count">
+                    {answeredCount}/{questionTotal}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-        <TypographyPopover
-          settings={typography}
-          onChange={onChangeTypography}
-        />
+        <div className="topbar-right">
+          <TypographyPopover
+            settings={typography}
+            onChange={onChangeTypography}
+          />
 
-        <button
-          type="button"
-          className="topbar-icon-btn topbar-scholia-toggle"
-          onClick={onOpenScholiaRail}
-          aria-label="Open scholia and lexicon panel"
-        >
-          <PanelRight size={16} strokeWidth={1.8} />
-        </button>
+          <button
+            type="button"
+            className="topbar-scholia-pill"
+            onClick={onOpenScholiaRail}
+            aria-label="Open scholia and lexicon drawer"
+            title="Primary sources, Greek/Sanskrit etymology & trap marginalia"
+          >
+            <Feather size={13} strokeWidth={1.9} aria-hidden="true" />
+            <span className="topbar-scholia-label">Scholia</span>
+            {sourceCount > 0 && (
+              <span className="font-mono tabular topbar-scholia-count">
+                {sourceCount}
+              </span>
+            )}
+          </button>
+        </div>
       </div>
     </header>
   );

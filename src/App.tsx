@@ -101,7 +101,7 @@ export function App() {
     const uiFont =
       typography.scope === 'global'
         ? proseFont
-        : "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        : "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif";
 
     root.style.setProperty('--reading-font', proseFont);
     root.style.setProperty('--heading-font', headingFont);
@@ -184,10 +184,14 @@ export function App() {
     };
   }, [activeSuiteId, reloadNonce, suiteCache]);
 
-  // Close mobile drawers on Escape
+  // Keyboard Cmd/Ctrl+K toggles Domain Library and Escape closes slide-over drawers
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setScholiaDrawerOpen(false);
+        setSuiteDrawerOpen((prev) => !prev);
+      } else if (e.key === 'Escape') {
         setSuiteDrawerOpen(false);
         setScholiaDrawerOpen(false);
       }
@@ -389,11 +393,18 @@ export function App() {
           questionTotal={activeSuite?.questions.length ?? activeMeta.questionCount}
           activeTab={activeTab}
           answeredCount={activeSummary.answeredCount}
+          sourceCount={activeSuite?.primarySources.length ?? 0}
           typography={typography}
           onChangeTypography={setTypography}
           onSelectTab={setActiveTab}
-          onOpenSuiteRail={() => setSuiteDrawerOpen(true)}
-          onOpenScholiaRail={() => setScholiaDrawerOpen(true)}
+          onOpenSuiteRail={() => {
+            setScholiaDrawerOpen(false);
+            setSuiteDrawerOpen(true);
+          }}
+          onOpenScholiaRail={() => {
+            setSuiteDrawerOpen(false);
+            setScholiaDrawerOpen(true);
+          }}
         />
 
         <main className="codex-workbench">

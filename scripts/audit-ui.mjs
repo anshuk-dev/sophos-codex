@@ -117,6 +117,26 @@ def click_topbar_tab(page, label, timeout=5000):
     return False
 
 
+def ensure_suite_rail_open(page):
+    is_open = page.evaluate("() => document.querySelector('aside.suite-rail')?.classList.contains('is-open') || false")
+    if not is_open:
+        trigger = page.locator("header.topbar button.topbar-domain-pill, header.topbar button.topbar-brand-btn").first
+        if trigger.count() > 0:
+            trigger.click()
+            page.wait_for_timeout(280)
+
+
+def ensure_suite_rail_closed(page):
+    is_open = page.evaluate("() => document.querySelector('aside.suite-rail')?.classList.contains('is-open') || false")
+    if is_open:
+        close_btn = page.locator("aside.suite-rail .drawer-close-btn").first
+        if close_btn.count() > 0 and close_btn.is_visible():
+            close_btn.click()
+        else:
+            page.keyboard.press("Escape")
+        page.wait_for_timeout(250)
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=CHROME_BIN, headless=True)
     context = browser.new_context(viewport={"width": 1440, "height": 900})
@@ -152,7 +172,8 @@ with sync_playwright() as p:
     topbar_eval = page.evaluate(r"""(expectedTabs) => {
         const tabs = Array.from(document.querySelectorAll('header.topbar [role="tab"], .topbar-tabs [role="tab"]'));
         const tabContainer = document.querySelector('header.topbar .topbar-tabs, .topbar-tabs');
-        const guideBadge = document.querySelector('header.topbar .topbar-guide-badge, .topbar-guide-badge');
+        const domainPill = document.querySelector('header.topbar .topbar-domain-pill');
+        const scholiaPill = document.querySelector('header.topbar .topbar-scholia-pill');
         const rects = tabs.map((el) => {
             const r = el.getBoundingClientRect();
             return {
@@ -170,8 +191,12 @@ with sync_playwright() as p:
         const singleRow = rects.length > 0 ? (Math.max(...tops) - Math.min(...tops) <= 14) : false;
         const noTabClipping = rects.length > 0 && rects.every((r) => !r.clipped && r.right <= window.innerWidth && r.left >= 0) &&
             (!tabContainer || tabContainer.scrollWidth <= tabContainer.clientWidth + 2);
-        const guideRect = guideBadge ? guideBadge.getBoundingClientRect() : null;
-        const guideVisible = Boolean(guideRect && guideRect.width > 0 && guideRect.height > 0 && guideRect.right <= window.innerWidth);
+        const domainRect = domainPill ? domainPill.getBoundingClientRect() : null;
+        const scholiaRect = scholiaPill ? scholiaPill.getBoundingClientRect() : null;
+        const guideVisible = Boolean(
+            domainRect && domainRect.width > 0 && domainRect.height > 0 && domainRect.right <= window.innerWidth &&
+            scholiaRect && scholiaRect.width > 0 && scholiaRect.height > 0 && scholiaRect.right <= window.innerWidth
+        );
         const labelsMatched = expectedTabs.every((lbl) => rects.some((r) => r.text.includes(lbl)));
         return {
             tabCount: tabs.length,
@@ -179,7 +204,7 @@ with sync_playwright() as p:
             singleRow,
             noTabClipping,
             guideVisible,
-            guideText: guideBadge ? (guideBadge.innerText || '').trim() : null,
+            guideText: domainPill ? (domainPill.innerText || '').trim() : null,
             tabs: rects,
         };
     }""", expected_tabs)
@@ -337,13 +362,19 @@ with sync_playwright() as p:
         ),
     }
 
-    # 1. Test all 3 mood themes
+    # 1. Test all 3 Cupertino appearance themes (opening Domains drawer first)
+    ensure_suite_rail_open(page)
+    drawer_shot = os.path.join(REVIEW_DIR, "drawer.png")
+    page.screenshot(path=drawer_shot, full_page=False)
+    results["screenshots"]["drawer"] = drawer_shot
+
     theme_specs = [
-        ("clarendon", ["Clarendon", "clarendon"]),
-        ("lexicon", ["Lexicon", "lexicon"]),
-        ("bodleian", ["Bodleian", "bodleian"]),
+        ("obsidian", ["Obsidian", "obsidian"]),
+        ("vellum", ["Vellum", "vellum"]),
+        ("titanium", ["Titanium", "titanium"]),
     ]
     for theme_id, labels in theme_specs:
+        ensure_suite_rail_open(page)
         clicked = click_matching(page, labels, scope_selector="aside.suite-rail")
         if not clicked:
             clicked = click_matching(page, labels)
@@ -355,6 +386,13 @@ with sync_playwright() as p:
         page.wait_for_timeout(200)
         attr = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
         bg = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
+        if theme_id == "obsidian":
+            ensure_suite_rail_closed(page)
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.wait_for_timeout(150)
+            obsidian_shot = os.path.join(REVIEW_DIR, "obsidian.png")
+            page.screenshot(path=obsidian_shot, full_page=False)
+            results["screenshots"]["obsidian"] = obsidian_shot
         results["themes"][theme_id] = {
             "clicked": clicked,
             "dataTheme": attr,
@@ -371,6 +409,7 @@ with sync_playwright() as p:
         ("Society, Applied & Emerging", ["Political Philosophy", "Emerging Fields", "Applied Philosophy"]),
     ]
     for group_name, candidates in suite_probes:
+        ensure_suite_rail_open(page)
         switched = False
         chosen = None
         for name in candidates:
@@ -397,12 +436,14 @@ with sync_playwright() as p:
         }
 
     # Switch back to Metaphysics for consistent 6-tab & Exam checks
+    ensure_suite_rail_open(page)
     meta_btn = page.locator("aside.suite-rail button:has-text('Metaphysics')").first
     if meta_btn.count() > 0:
         meta_btn.click()
     else:
         click_matching(page, ["Metaphysics"])
     wait_for_suite_ready(page, "Metaphysics")
+    ensure_suite_rail_closed(page)
     page.wait_for_timeout(250)
 
     # 3. Switch all 6 v2.0 workbench tabs
@@ -548,10 +589,16 @@ with sync_playwright() as p:
     }
 
     # 4b. RichText verification & Typography Control verification
+    ensure_suite_rail_open(page)
     page.locator("aside.suite-rail button:has-text('Logic & Hetuvidya')").first.click()
     wait_for_suite_ready(page, "Logic")
+    ensure_suite_rail_closed(page)
     click_topbar_tab(page, "Concepts & Ladder")
-    page.wait_for_timeout(350)
+    page.wait_for_timeout(300)
+    expand_all_btn = page.locator("main button:has-text('Expand All Analysis')").first
+    if expand_all_btn.count() > 0 and expand_all_btn.is_visible():
+        expand_all_btn.click()
+        page.wait_for_timeout(200)
     rich_stats = page.evaluate(r"""() => {
         const text = (document.querySelector('main') || document.body).innerText;
         const emCount = document.querySelectorAll('main em.rt-em').length;

@@ -43,7 +43,7 @@ A primary-source philosophical workbench covering **23 distinct domains** from f
 4. **Patterns, Bridges & Distractors:** 20+ recurring structural patterns, 12+ cross-suite bridges, and 26+ graded conceptual distractors (`Classic` / `Subtle` / `Lethal`) with primary-source disproofs and quick diagnostic tests.
 5. **Argue & Teach Studio:** 60-second novice explanations, expert defenses, 3-step Socratic question sequences, memorable analogies, common audience traps, and distilled wisdom anchors.
 6. **250-Question Exam & Distractor Engine:** Organized into 5 calibrated 50-question sets (`Set I`–`Set V` plus `All 250`), subfield & difficulty-tier filters, Untimed Study and Timed Exam modes, canonical justifications, teachable takeaways, and 3-way per-distractor failure analysis.
-7. **Three Switchable Reading Moods:** `Bodleian` (plum buckram & rag paper), `Clarendon` (Prussian navy & chalk paper), and `Lexicon` (archival stone & warm uncoated stock), persisted in `localStorage`.
+7. **Cupertino Studio UI & Three Switchable Appearance Themes:** Frosted command bar (`⌘K` domain library & Scholia slide-over drawers), 4-column Bento mastery progression with Space Black Expert spotlight, progressive-disclosure concept deep analysis, 11-font / 8-heading **Typography Studio**, and `Titanium` (satin light), `Obsidian` (Pro dark), and `Vellum` (warm archival) themes persisted in `localStorage`.
 
 ## Local Development & Verification
 

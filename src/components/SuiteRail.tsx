@@ -29,28 +29,28 @@ const THEME_OPTIONS: {
   accent: string;
 }[] = [
   {
-    id: 'bodleian',
-    label: 'Bodleian Evening',
-    shortLabel: 'Bodleian',
-    cloth: '#3A1829',
-    paper: '#F7F6F9',
-    accent: '#204B8D',
+    id: 'titanium',
+    label: 'Silver Titanium',
+    shortLabel: 'Titanium',
+    cloth: '#1D1D1F',
+    paper: '#F5F5F7',
+    accent: '#0071E3',
   },
   {
-    id: 'clarendon',
-    label: 'Clarendon Analytic',
-    shortLabel: 'Clarendon',
-    cloth: '#10233F',
-    paper: '#F7F8FA',
-    accent: '#B83B2A',
+    id: 'obsidian',
+    label: 'Obsidian Pro Dark',
+    shortLabel: 'Obsidian',
+    cloth: '#0B0B0D',
+    paper: '#1C1C1F',
+    accent: '#2997FF',
   },
   {
-    id: 'lexicon',
-    label: 'Lexicon Daylight',
-    shortLabel: 'Lexicon',
-    cloth: '#2A2520',
-    paper: '#F5F0E6',
-    accent: '#1F4F82',
+    id: 'vellum',
+    label: 'Warm Vellum',
+    shortLabel: 'Vellum',
+    cloth: '#1C1917',
+    paper: '#F6F3EC',
+    accent: '#0A66C2',
   },
 ];
 
@@ -92,6 +92,11 @@ export function SuiteRail({
     }, 0);
   }, [catalog, progressMap]);
 
+  const masteryPct =
+    totalCatalogQuestions > 0
+      ? Math.min(100, Math.round((totalAnswered / totalCatalogQuestions) * 100))
+      : 0;
+
   return (
     <aside
       className={`suite-rail ${isOpen ? 'is-open' : ''}`}
@@ -100,14 +105,14 @@ export function SuiteRail({
       <div className="suite-rail-header">
         <div className="suite-brand">
           <div className="suite-brand-title">
-            <BookOpen size={18} strokeWidth={1.8} aria-hidden="true" />
-            <span>Sophos Codex</span>
+            <BookOpen size={17} strokeWidth={1.9} aria-hidden="true" />
+            <span>23 Domains</span>
           </div>
           <button
             type="button"
             className="drawer-close-btn"
             onClick={onClose}
-            aria-label="Close suites navigation"
+            aria-label="Close domains library"
           >
             <X size={16} strokeWidth={1.8} />
           </button>
@@ -124,7 +129,7 @@ export function SuiteRail({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter 23 suites..."
+            placeholder="Search domains, concepts, codes..."
             aria-label="Filter philosophical suites"
             className="suite-search-input"
           />
@@ -207,8 +212,14 @@ export function SuiteRail({
             {totalAnswered}/{totalCatalogQuestions}
           </span>
         </div>
+        <div className="codex-progress-track" aria-hidden="true">
+          <div
+            className="codex-progress-fill"
+            style={{ width: `${masteryPct}%` }}
+          />
+        </div>
 
-        <span className="theme-switcher-label">Reading Mood</span>
+        <span className="theme-switcher-label">Appearance</span>
         <div
           className="theme-switcher"
           role="group"
@@ -228,11 +239,11 @@ export function SuiteRail({
                 <span className="theme-swatch-row" aria-hidden="true">
                   <span
                     className="theme-swatch"
-                    style={{ backgroundColor: opt.cloth }}
+                    style={{ backgroundColor: opt.paper }}
                   />
                   <span
                     className="theme-swatch"
-                    style={{ backgroundColor: opt.paper }}
+                    style={{ backgroundColor: opt.cloth }}
                   />
                   <span
                     className="theme-swatch"
