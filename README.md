@@ -7,6 +7,16 @@ A primary-source philosophical workbench covering **23 distinct domains** from f
 - **Live Web App (GitHub Pages):** https://anshuk-dev.github.io/sophos-codex/
 - **Repository:** https://github.com/anshuk-dev/sophos-codex
 
+## Connected Codex Ecosystem (16,000 Questions Across 3 Integrated Studios)
+
+| Codex Studio | Coverage | Live App URL | Repository |
+| :--- | :--- | :--- | :--- |
+| **Sophos Codex** | 23 Domains · 5,750 Questions (Western, Indian & Global Philosophy) | https://anshuk-dev.github.io/sophos-codex/ | https://github.com/anshuk-dev/sophos-codex |
+| **Bodhi Codex** | 23 Eras & Schools · 5,750 Questions (Buddhist Philosophy & Logic) | https://anshuk-dev.github.io/bodhi-codex/ | https://github.com/anshuk-dev/bodhi-codex |
+| **Noesis Codex** | 15 Suites · 4,500 Questions (Mind, Cognitive Science, Neuro & AI) | https://anshuk-dev.github.io/noesis-codex/ | https://github.com/anshuk-dev/noesis-codex |
+
+All three Codex studios link to each other directly via the **Codexes** top-bar switcher, **Suite Drawer**, and footer cards (preserving theme and desktop canvas width across portals), with **Desktop Canvas Width** (`Centered`, `Wide`, `Full Screen 100%`) and **Browser Fullscreen** controls in Display Settings (`Aa`).
+
 ## 23 Mastery Suites (5,750 Questions · 1,162 Concepts)
 
 | Code | Suite | Group | Guide Words | Questions |

@@ -39,7 +39,8 @@ export type ReadingSizeId =
   | 'xlarge';
 
 export type ReadingLeadingId = 'snug' | 'balanced' | 'airy';
-export type ReadingMeasureId = 'focused' | 'standard' | 'wide';
+export type ReadingMeasureId = 'focused' | 'standard' | 'wide' | 'full';
+export type DesktopWidthId = 'focused' | 'wide' | 'full';
 export type ReadingWeightId = 'regular' | 'medium' | 'semibold';
 export type ReadingTrackingId = 'tight' | 'normal' | 'open' | 'wide';
 export type ReadingAlignId = 'left' | 'justify';
@@ -54,6 +55,7 @@ export interface TypographySettings {
   tracking: ReadingTrackingId;
   leading: ReadingLeadingId;
   measure: ReadingMeasureId;
+  layoutWidth: DesktopWidthId;
   align: ReadingAlignId;
 }
 
@@ -66,6 +68,7 @@ export const DEFAULT_TYPOGRAPHY: TypographySettings = {
   tracking: 'normal',
   leading: 'balanced',
   measure: 'standard',
+  layoutWidth: 'full',
   align: 'left',
 };
 
@@ -124,6 +127,13 @@ export const READING_MEASURE_VALUES: Record<ReadingMeasureId, string> = {
   focused: '56ch',
   standard: '66ch',
   wide: '76ch',
+  full: 'none',
+};
+
+export const DESKTOP_WIDTH_VALUES: Record<DesktopWidthId, string> = {
+  focused: '1120px',
+  wide: '1440px',
+  full: '100%',
 };
 
 export type WorkspaceTab =
@@ -178,6 +188,11 @@ export const DEFAULT_SUITE_PROGRESS: SuiteProgress = {
 
 export function loadTheme(): ThemeId {
   try {
+    const params = new URLSearchParams(window.location.search);
+    const qTheme = params.get('theme');
+    if (qTheme === 'titanium' || qTheme === 'obsidian' || qTheme === 'vellum') {
+      return qTheme;
+    }
     const raw = localStorage.getItem(THEME_STORAGE_KEY);
     if (raw === 'titanium' || raw === 'obsidian' || raw === 'vellum') {
       return raw;
@@ -201,43 +216,59 @@ export function saveTheme(theme: ThemeId): void {
 
 export function loadTypography(): TypographySettings {
   try {
+    const params = new URLSearchParams(window.location.search);
+    const qWidth = params.get('width') as DesktopWidthId | null;
+    const qMeasure = params.get('measure') as ReadingMeasureId | null;
     const raw = localStorage.getItem(TYPOGRAPHY_STORAGE_KEY);
-    if (!raw) return DEFAULT_TYPOGRAPHY;
-    const parsed = JSON.parse(raw) as Partial<TypographySettings> | null;
-    if (!parsed || typeof parsed !== 'object') return DEFAULT_TYPOGRAPHY;
-    return {
-      font:
-        parsed.font && parsed.font in READING_FONT_VALUES
-          ? parsed.font
-          : DEFAULT_TYPOGRAPHY.font,
-      headingFont:
-        parsed.headingFont === 'match' ||
-        (parsed.headingFont && parsed.headingFont in HEADING_FONT_VALUES)
-          ? parsed.headingFont
-          : DEFAULT_TYPOGRAPHY.headingFont,
-      scope: parsed.scope === 'global' ? 'global' : 'prose',
-      size:
-        parsed.size && parsed.size in READING_SIZE_VALUES
-          ? parsed.size
-          : DEFAULT_TYPOGRAPHY.size,
-      weight:
-        parsed.weight && parsed.weight in READING_WEIGHT_VALUES
-          ? parsed.weight
-          : DEFAULT_TYPOGRAPHY.weight,
-      tracking:
-        parsed.tracking && parsed.tracking in READING_TRACKING_VALUES
-          ? parsed.tracking
-          : DEFAULT_TYPOGRAPHY.tracking,
-      leading:
-        parsed.leading && parsed.leading in READING_LEADING_VALUES
-          ? parsed.leading
-          : DEFAULT_TYPOGRAPHY.leading,
-      measure:
-        parsed.measure && parsed.measure in READING_MEASURE_VALUES
-          ? parsed.measure
-          : DEFAULT_TYPOGRAPHY.measure,
-      align: parsed.align === 'justify' ? 'justify' : 'left',
-    };
+    const parsed = raw ? (JSON.parse(raw) as Partial<TypographySettings> | null) : null;
+    const base: TypographySettings =
+      parsed && typeof parsed === 'object'
+        ? {
+            font:
+              parsed.font && parsed.font in READING_FONT_VALUES
+                ? parsed.font
+                : DEFAULT_TYPOGRAPHY.font,
+            headingFont:
+              parsed.headingFont === 'match' ||
+              (parsed.headingFont && parsed.headingFont in HEADING_FONT_VALUES)
+                ? parsed.headingFont
+                : DEFAULT_TYPOGRAPHY.headingFont,
+            scope: parsed.scope === 'global' ? 'global' : 'prose',
+            size:
+              parsed.size && parsed.size in READING_SIZE_VALUES
+                ? parsed.size
+                : DEFAULT_TYPOGRAPHY.size,
+            weight:
+              parsed.weight && parsed.weight in READING_WEIGHT_VALUES
+                ? parsed.weight
+                : DEFAULT_TYPOGRAPHY.weight,
+            tracking:
+              parsed.tracking && parsed.tracking in READING_TRACKING_VALUES
+                ? parsed.tracking
+                : DEFAULT_TYPOGRAPHY.tracking,
+            leading:
+              parsed.leading && parsed.leading in READING_LEADING_VALUES
+                ? parsed.leading
+                : DEFAULT_TYPOGRAPHY.leading,
+            measure:
+              parsed.measure && parsed.measure in READING_MEASURE_VALUES
+                ? parsed.measure
+                : DEFAULT_TYPOGRAPHY.measure,
+            layoutWidth:
+              parsed.layoutWidth && parsed.layoutWidth in DESKTOP_WIDTH_VALUES
+                ? parsed.layoutWidth
+                : DEFAULT_TYPOGRAPHY.layoutWidth,
+            align: parsed.align === 'justify' ? 'justify' : 'left',
+          }
+        : { ...DEFAULT_TYPOGRAPHY };
+
+    if (qWidth && qWidth in DESKTOP_WIDTH_VALUES) {
+      base.layoutWidth = qWidth;
+    }
+    if (qMeasure && qMeasure in READING_MEASURE_VALUES) {
+      base.measure = qMeasure;
+    }
+    return base;
   } catch {
     return DEFAULT_TYPOGRAPHY;
   }

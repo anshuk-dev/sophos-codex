@@ -6,6 +6,7 @@ import type {
   PhilosophySuite,
 } from './types/philosophy';
 import {
+  DESKTOP_WIDTH_VALUES,
   HEADING_FONT_VALUES,
   READING_FONT_VALUES,
   READING_LEADING_VALUES,
@@ -29,6 +30,7 @@ import {
   type TypographySettings,
   type WorkspaceTab,
 } from './utils/storage';
+import { CODEX_NETWORK, buildCodexHref } from './data/codexNetwork';
 import { SuiteRail } from './components/SuiteRail';
 import { TopBar } from './components/TopBar';
 import { ScholiaRail } from './components/ScholiaRail';
@@ -123,6 +125,10 @@ export function App() {
       '--reading-measure',
       READING_MEASURE_VALUES[typography.measure],
     );
+    root.style.setProperty(
+      '--workbench-max-width',
+      DESKTOP_WIDTH_VALUES[typography.layoutWidth],
+    );
     root.style.setProperty('--reading-align', typography.align);
 
     root.setAttribute('data-typo-font', typography.font);
@@ -133,6 +139,7 @@ export function App() {
     root.setAttribute('data-typo-tracking', typography.tracking);
     root.setAttribute('data-typo-leading', typography.leading);
     root.setAttribute('data-typo-measure', typography.measure);
+    root.setAttribute('data-layout-width', typography.layoutWidth);
     root.setAttribute('data-typo-align', typography.align);
     saveTypography(typography);
   }, [typography]);
@@ -376,11 +383,13 @@ export function App() {
       />
 
       <SuiteRail
+        currentCodexId="sophos"
         catalog={SUITE_CATALOG}
         activeSuiteId={activeSuiteId}
         progressMap={progressMap}
         loadedScores={loadedScores}
         theme={theme}
+        typography={typography}
         isOpen={suiteDrawerOpen}
         onSelectSuite={handleSelectSuite}
         onSelectTheme={setTheme}
@@ -389,11 +398,14 @@ export function App() {
 
       <div className="codex-main-column">
         <TopBar
+          currentCodexId="sophos"
           suiteMeta={activeMeta}
           questionTotal={activeSuite?.questions.length ?? activeMeta.questionCount}
           activeTab={activeTab}
           answeredCount={activeSummary.answeredCount}
           sourceCount={activeSuite?.primarySources.length ?? 0}
+          theme={theme}
+          onSelectTheme={setTheme}
           typography={typography}
           onChangeTypography={setTypography}
           onSelectTab={setActiveTab}
@@ -474,6 +486,38 @@ export function App() {
                   onActiveQuestionChange={setActiveQuestion}
                 />
               )}
+
+              <footer className="codex-ecosystem-footer" aria-label="Connected Codex Network">
+                <div className="codex-eco-header">
+                  <span className="codex-eco-eyebrow">Connected Codex Ecosystem</span>
+                  <span className="codex-eco-sub">Jump directly between all 3 integrated mastery studios with your display settings preserved</span>
+                </div>
+                <div className="codex-eco-grid">
+                  {CODEX_NETWORK.map((entry) => {
+                    const isCurrent = entry.id === 'sophos';
+                    const href = buildCodexHref(entry, theme, typography);
+                    return isCurrent ? (
+                      <div key={entry.id} className="codex-eco-card is-current">
+                        <div className="codex-eco-top">
+                          <span className="codex-eco-name">{entry.name}</span>
+                          <span className="codex-network-badge">Current Studio</span>
+                        </div>
+                        <div className="codex-eco-meta">{entry.coverage}</div>
+                        <div className="codex-eco-desc">{entry.tagline}</div>
+                      </div>
+                    ) : (
+                      <a key={entry.id} href={href} className="codex-eco-card">
+                        <div className="codex-eco-top">
+                          <span className="codex-eco-name">{entry.name}</span>
+                          <span className="codex-eco-open">Open Portal →</span>
+                        </div>
+                        <div className="codex-eco-meta">{entry.coverage}</div>
+                        <div className="codex-eco-desc">{entry.tagline}</div>
+                      </a>
+                    );
+                  })}
+                </div>
+              </footer>
             </>
           )}
         </main>

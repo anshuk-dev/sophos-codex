@@ -1,25 +1,35 @@
-import type { KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
   AlertTriangle,
   BookOpen,
   CheckSquare,
   ChevronDown,
+  Compass,
   Cpu,
+  ExternalLink,
   Feather,
   GitBranch,
   GraduationCap,
   Layers,
 } from 'lucide-react';
 import type { SuiteMeta } from '../types/philosophy';
-import type { TypographySettings, WorkspaceTab } from '../utils/storage';
+import type { ThemeId, TypographySettings, WorkspaceTab } from '../utils/storage';
+import {
+  CODEX_NETWORK,
+  buildCodexHref,
+  type CodexId,
+} from '../data/codexNetwork';
 import { TypographyPopover } from './TypographyPopover';
 
 interface TopBarProps {
+  currentCodexId?: CodexId;
   suiteMeta: SuiteMeta;
   questionTotal: number;
   activeTab: WorkspaceTab;
   answeredCount: number;
   sourceCount: number;
+  theme: ThemeId;
+  onSelectTheme: (theme: ThemeId) => void;
   typography: TypographySettings;
   onChangeTypography: (next: TypographySettings) => void;
   onSelectTab: (tab: WorkspaceTab) => void;
@@ -42,17 +52,41 @@ const TABS: {
 ];
 
 export function TopBar({
+  currentCodexId = 'sophos',
   suiteMeta,
   questionTotal,
   activeTab,
   answeredCount,
   sourceCount,
+  theme,
+  onSelectTheme,
   typography,
   onChangeTypography,
   onSelectTab,
   onOpenSuiteRail,
   onOpenScholiaRail,
 }: TopBarProps) {
+  const [networkOpen, setNetworkOpen] = useState(false);
+  const networkRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!networkOpen) return;
+    const handleKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') setNetworkOpen(false);
+    };
+    const handleOutside = (e: MouseEvent) => {
+      if (networkRef.current && !networkRef.current.contains(e.target as Node)) {
+        setNetworkOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    window.addEventListener('mousedown', handleOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      window.removeEventListener('mousedown', handleOutside);
+    };
+  }, [networkOpen]);
+
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const idx = TABS.findIndex((t) => t.id === activeTab);
     if (e.key === 'ArrowRight') {
@@ -127,9 +161,74 @@ export function TopBar({
         </div>
 
         <div className="topbar-right">
+          <div ref={networkRef} className="typo-wrap">
+            <button
+              type="button"
+              className={`topbar-network-btn ${networkOpen ? 'is-active' : ''}`}
+              onClick={() => setNetworkOpen((prev) => !prev)}
+              aria-expanded={networkOpen}
+              aria-haspopup="menu"
+              aria-label="Switch connected Codex portal"
+              title="Connected Codex Studios: Sophos · Bodhi · Noesis"
+            >
+              <Compass size={13} strokeWidth={1.9} aria-hidden="true" />
+              <span className="topbar-network-label">Codexes</span>
+            </button>
+
+            {networkOpen && (
+              <div
+                className="codex-network-popover"
+                role="menu"
+                aria-label="Connected Codex Studios"
+              >
+                <div className="codex-network-head">
+                  <span className="codex-network-title">Connected Codex Suite</span>
+                  <span className="codex-network-sub">3 Integrated Studios · 16,000 Questions</span>
+                </div>
+                <div className="codex-network-list">
+                  {CODEX_NETWORK.map((entry) => {
+                    const isCurrent = entry.id === currentCodexId;
+                    const href = buildCodexHref(entry, theme, typography);
+                    return isCurrent ? (
+                      <div
+                        key={entry.id}
+                        className="codex-network-item is-current"
+                        role="menuitem"
+                      >
+                        <div className="codex-network-item-top">
+                          <span className="codex-network-item-name">{entry.name}</span>
+                          <span className="codex-network-badge">Active</span>
+                        </div>
+                        <div className="codex-network-item-meta">{entry.coverage}</div>
+                        <div className="codex-network-item-desc">{entry.tagline}</div>
+                      </div>
+                    ) : (
+                      <a
+                        key={entry.id}
+                        href={href}
+                        className="codex-network-item"
+                        role="menuitem"
+                        onClick={() => setNetworkOpen(false)}
+                      >
+                        <div className="codex-network-item-top">
+                          <span className="codex-network-item-name">{entry.name}</span>
+                          <ExternalLink size={12} strokeWidth={1.9} aria-hidden="true" />
+                        </div>
+                        <div className="codex-network-item-meta">{entry.coverage}</div>
+                        <div className="codex-network-item-desc">{entry.tagline}</div>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
           <TypographyPopover
             settings={typography}
             onChange={onChangeTypography}
+            theme={theme}
+            onSelectTheme={onSelectTheme}
           />
 
           <button
@@ -137,7 +236,7 @@ export function TopBar({
             className="topbar-scholia-pill"
             onClick={onOpenScholiaRail}
             aria-label="Open scholia and lexicon drawer"
-            title="Primary sources, Greek/Sanskrit etymology & trap marginalia"
+            title="Primary sources, technical glossary & conceptual trap marginalia"
           >
             <Feather size={13} strokeWidth={1.9} aria-hidden="true" />
             <span className="topbar-scholia-label">Scholia</span>

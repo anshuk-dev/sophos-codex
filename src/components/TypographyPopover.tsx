@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { RotateCcw, Type, X } from 'lucide-react';
+import { Maximize2, Minimize2, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
 import {
   DEFAULT_TYPOGRAPHY,
+  DESKTOP_WIDTH_VALUES,
   HEADING_FONT_VALUES,
   READING_FONT_VALUES,
   READING_LEADING_VALUES,
@@ -9,6 +10,7 @@ import {
   READING_SIZE_VALUES,
   READING_TRACKING_VALUES,
   READING_WEIGHT_VALUES,
+  type DesktopWidthId,
   type HeadingFontId,
   type ReadingAlignId,
   type ReadingFontId,
@@ -17,6 +19,7 @@ import {
   type ReadingSizeId,
   type ReadingTrackingId,
   type ReadingWeightId,
+  type ThemeId,
   type TypographyScopeId,
   type TypographySettings,
 } from '../utils/storage';
@@ -25,9 +28,23 @@ import { RichText } from './RichText';
 interface TypographyPopoverProps {
   settings: TypographySettings;
   onChange: (next: TypographySettings) => void;
+  theme?: ThemeId;
+  onSelectTheme?: (theme: ThemeId) => void;
 }
 
 type FontCategory = 'all' | 'serif' | 'sans' | 'mono';
+
+const DESKTOP_WIDTH_OPTIONS: { id: DesktopWidthId; label: string; hint: string }[] = [
+  { id: 'focused', label: 'Centered', hint: '1120px' },
+  { id: 'wide', label: 'Wide', hint: '1440px' },
+  { id: 'full', label: 'Full Screen', hint: '100%' },
+];
+
+const THEME_QUICK_OPTIONS: { id: ThemeId; label: string }[] = [
+  { id: 'titanium', label: 'Titanium' },
+  { id: 'obsidian', label: 'Obsidian' },
+  { id: 'vellum', label: 'Vellum' },
+];
 
 const FONT_OPTIONS: {
   id: ReadingFontId;
@@ -95,6 +112,7 @@ const MEASURE_OPTIONS: { id: ReadingMeasureId; label: string }[] = [
   { id: 'focused', label: 'Focused' },
   { id: 'standard', label: 'Standard' },
   { id: 'wide', label: 'Wide' },
+  { id: 'full', label: 'Full' },
 ];
 
 const ALIGN_OPTIONS: { id: ReadingAlignId; label: string }[] = [
@@ -105,10 +123,21 @@ const ALIGN_OPTIONS: { id: ReadingAlignId; label: string }[] = [
 export function TypographyPopover({
   settings,
   onChange,
+  theme,
+  onSelectTheme,
 }: TypographyPopoverProps) {
   const [open, setOpen] = useState(false);
   const [fontCategory, setFontCategory] = useState<FontCategory>('all');
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(() =>
+    typeof document !== 'undefined' ? Boolean(document.fullscreenElement) : false,
+  );
   const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -128,6 +157,18 @@ export function TypographyPopover({
     };
   }, [open]);
 
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch {
+      // ignore browser fullscreen permission rejections
+    }
+  };
+
   const visibleFonts = useMemo(() => {
     if (fontCategory === 'all') return FONT_OPTIONS;
     return FONT_OPTIONS.filter((f) => f.category === fontCategory);
@@ -142,6 +183,7 @@ export function TypographyPopover({
     settings.tracking !== DEFAULT_TYPOGRAPHY.tracking ||
     settings.leading !== DEFAULT_TYPOGRAPHY.leading ||
     settings.measure !== DEFAULT_TYPOGRAPHY.measure ||
+    settings.layoutWidth !== DEFAULT_TYPOGRAPHY.layoutWidth ||
     settings.align !== DEFAULT_TYPOGRAPHY.align;
 
   const activeFontLabel =
@@ -156,9 +198,9 @@ export function TypographyPopover({
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label="Typography controls"
-        title={`Typography: ${activeFontLabel} · ${Math.round(Number(READING_SIZE_VALUES[settings.size]) * 100)}%`}
+        title={`Display & Typography: ${activeFontLabel} · ${DESKTOP_WIDTH_VALUES[settings.layoutWidth]}`}
       >
-        <Type size={13} strokeWidth={1.9} aria-hidden="true" />
+        <SlidersHorizontal size={13} strokeWidth={1.9} aria-hidden="true" />
         <span>Aa</span>
       </button>
 
@@ -170,7 +212,7 @@ export function TypographyPopover({
         >
           <div className="typo-popover-head">
             <div>
-              <span className="typo-popover-title">Typography Studio</span>
+              <span className="typo-popover-title">Display &amp; Typography Settings</span>
             </div>
             <div className="typo-popover-actions">
               {isModified && (
@@ -193,6 +235,72 @@ export function TypographyPopover({
               </button>
             </div>
           </div>
+
+          {/* 0. Desktop Canvas Width & Browser Fullscreen */}
+          <div className="typo-group">
+            <div className="typo-group-head">
+              <span className="typo-group-label">Desktop Canvas Mode</span>
+              <span className="typo-group-val font-mono tabular">
+                {DESKTOP_WIDTH_VALUES[settings.layoutWidth]}
+              </span>
+            </div>
+            <div className="typo-canvas-row">
+              <div
+                className="typo-segmented"
+                role="group"
+                aria-label="Desktop canvas width"
+                style={{ flex: 1 }}
+              >
+                {DESKTOP_WIDTH_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`typo-seg-btn ${settings.layoutWidth === opt.id ? 'is-active' : ''}`}
+                    onClick={() => onChange({ ...settings, layoutWidth: opt.id })}
+                    title={`${opt.label} (${opt.hint})`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className={`fullscreen-toggle-btn ${isFullscreen ? 'is-active' : ''}`}
+                onClick={toggleFullscreen}
+                title={isFullscreen ? 'Exit browser fullscreen' : 'Enter browser fullscreen (F11)'}
+                aria-pressed={isFullscreen}
+              >
+                {isFullscreen ? (
+                  <Minimize2 size={13} strokeWidth={1.9} aria-hidden="true" />
+                ) : (
+                  <Maximize2 size={13} strokeWidth={1.9} aria-hidden="true" />
+                )}
+                <span>{isFullscreen ? 'Exit' : 'Fullscreen'}</span>
+              </button>
+            </div>
+          </div>
+
+          {theme && onSelectTheme && (
+            <div className="typo-group">
+              <div className="typo-group-label">Appearance Mood</div>
+              <div
+                className="typo-segmented"
+                role="group"
+                aria-label="Appearance theme"
+              >
+                {THEME_QUICK_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`typo-seg-btn ${theme === opt.id ? 'is-active' : ''}`}
+                    onClick={() => onSelectTheme(opt.id)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="typo-preview-box">
             <div className="typo-preview-heading">Metaphysics · Essence</div>
@@ -406,55 +514,53 @@ export function TypographyPopover({
           </div>
 
           {/* 7. Line Rhythm & Column Measure */}
-          <div className="typo-split">
-            <div className="typo-group">
-              <div className="typo-group-head">
-                <span className="typo-group-label">Line Rhythm</span>
-                <span className="typo-group-val font-mono tabular">
-                  {READING_LEADING_VALUES[settings.leading]}
-                </span>
-              </div>
-              <div
-                className="typo-segmented"
-                role="group"
-                aria-label="Line spacing"
-              >
-                {LEADING_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    className={`typo-seg-btn ${settings.leading === opt.id ? 'is-active' : ''}`}
-                    onClick={() => onChange({ ...settings, leading: opt.id })}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
+          <div className="typo-group">
+            <div className="typo-group-head">
+              <span className="typo-group-label">Line Rhythm</span>
+              <span className="typo-group-val font-mono tabular">
+                {READING_LEADING_VALUES[settings.leading]}
+              </span>
             </div>
+            <div
+              className="typo-segmented"
+              role="group"
+              aria-label="Line spacing"
+            >
+              {LEADING_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`typo-seg-btn ${settings.leading === opt.id ? 'is-active' : ''}`}
+                  onClick={() => onChange({ ...settings, leading: opt.id })}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-            <div className="typo-group">
-              <div className="typo-group-head">
-                <span className="typo-group-label">Measure</span>
-                <span className="typo-group-val font-mono tabular">
-                  {READING_MEASURE_VALUES[settings.measure]}
-                </span>
-              </div>
-              <div
-                className="typo-segmented"
-                role="group"
-                aria-label="Reading column width"
-              >
-                {MEASURE_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    className={`typo-seg-btn ${settings.measure === opt.id ? 'is-active' : ''}`}
-                    onClick={() => onChange({ ...settings, measure: opt.id })}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
+          <div className="typo-group">
+            <div className="typo-group-head">
+              <span className="typo-group-label">Prose Column Width (Measure)</span>
+              <span className="typo-group-val font-mono tabular">
+                {settings.measure === 'full' ? '100%' : READING_MEASURE_VALUES[settings.measure]}
+              </span>
+            </div>
+            <div
+              className="typo-segmented"
+              role="group"
+              aria-label="Reading column width"
+            >
+              {MEASURE_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`typo-seg-btn ${settings.measure === opt.id ? 'is-active' : ''}`}
+                  onClick={() => onChange({ ...settings, measure: opt.id })}
+                >
+                  {opt.label}
+                </button>
+              ))}
             </div>
           </div>
         </div>

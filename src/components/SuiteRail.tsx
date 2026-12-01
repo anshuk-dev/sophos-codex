@@ -1,19 +1,27 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Search, X } from 'lucide-react';
+import { BookOpen, ExternalLink, Search, X } from 'lucide-react';
 import type { SuiteMeta } from '../types/philosophy';
 import {
   SUITE_GROUPS,
   getSuiteProgress,
   type ProgressMap,
   type ThemeId,
+  type TypographySettings,
 } from '../utils/storage';
+import {
+  CODEX_NETWORK,
+  buildCodexHref,
+  type CodexId,
+} from '../data/codexNetwork';
 
 interface SuiteRailProps {
+  currentCodexId?: CodexId;
   catalog: SuiteMeta[];
   activeSuiteId: string;
   progressMap: ProgressMap;
   loadedScores: Record<string, { correct: number; graded: number }>;
   theme: ThemeId;
+  typography?: TypographySettings;
   isOpen: boolean;
   onSelectSuite: (id: string) => void;
   onSelectTheme: (theme: ThemeId) => void;
@@ -55,11 +63,13 @@ const THEME_OPTIONS: {
 ];
 
 export function SuiteRail({
+  currentCodexId = 'sophos',
   catalog,
   activeSuiteId,
   progressMap,
   loadedScores,
   theme,
+  typography,
   isOpen,
   onSelectSuite,
   onSelectTheme,
@@ -118,6 +128,30 @@ export function SuiteRail({
           </button>
         </div>
 
+        <div className="codex-rail-network" aria-label="Connected Codex Portals">
+          {CODEX_NETWORK.map((entry) => {
+            const isCurrent = entry.id === currentCodexId;
+            const href = typography
+              ? buildCodexHref(entry, theme, typography)
+              : entry.url;
+            return isCurrent ? (
+              <span key={entry.id} className="codex-rail-pill is-active" title={entry.tagline}>
+                {entry.shortName}
+              </span>
+            ) : (
+              <a
+                key={entry.id}
+                href={href}
+                className="codex-rail-pill"
+                title={`Switch to ${entry.name} (${entry.coverage})`}
+              >
+                <span>{entry.shortName}</span>
+                <ExternalLink size={10} strokeWidth={2} aria-hidden="true" />
+              </a>
+            );
+          })}
+        </div>
+
         <div className="suite-search-wrap">
           <Search
             size={14}
@@ -129,7 +163,7 @@ export function SuiteRail({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search domains, concepts, codes..."
+            placeholder="Search suites, subfields, thinkers..."
             aria-label="Filter philosophical suites"
             className="suite-search-input"
           />
