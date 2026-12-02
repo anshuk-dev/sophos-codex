@@ -16,6 +16,7 @@ import type { SuiteMeta } from '../types/philosophy';
 import type { ThemeId, TypographySettings, WorkspaceTab } from '../utils/storage';
 import {
   CODEX_NETWORK,
+  COMPANION_LIBRARIES,
   buildCodexHref,
   type CodexId,
 } from '../data/codexNetwork';
@@ -169,7 +170,7 @@ export function TopBar({
               aria-expanded={networkOpen}
               aria-haspopup="menu"
               aria-label="Switch connected Codex portal"
-              title="Connected Codex Studios: Sophos · Bodhi · Noesis"
+              title="Connected Codex Studios & Libraries"
             >
               <Compass size={13} strokeWidth={1.9} aria-hidden="true" />
               <span className="topbar-network-label">Codexes</span>
@@ -182,9 +183,10 @@ export function TopBar({
                 aria-label="Connected Codex Studios"
               >
                 <div className="codex-network-head">
-                  <span className="codex-network-title">Connected Codex Suite</span>
-                  <span className="codex-network-sub">3 Integrated Studios · 16,000 Questions</span>
+                  <span className="codex-network-title">Connected Codex Ecosystem</span>
+                  <span className="codex-network-sub">4 Studios · 16,000 Qs + Master Booklist</span>
                 </div>
+                <div className="codex-network-group-label">Interactive Mastery &amp; Booklist Studios</div>
                 <div className="codex-network-list">
                   {CODEX_NETWORK.map((entry) => {
                     const isCurrent = entry.id === currentCodexId;
@@ -219,6 +221,27 @@ export function TopBar({
                       </a>
                     );
                   })}
+                </div>
+
+                <div className="codex-network-group-label">Neuroscience, Primary Books &amp; Q-Banks</div>
+                <div className="codex-network-list">
+                  {COMPANION_LIBRARIES.map((lib) => (
+                    <a
+                      key={lib.id}
+                      href={lib.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="codex-network-item"
+                      role="menuitem"
+                      onClick={() => setNetworkOpen(false)}
+                    >
+                      <div className="codex-network-item-top">
+                        <span className="codex-network-item-name">{lib.name}</span>
+                        <span className="codex-network-item-meta">{lib.access} ↗</span>
+                      </div>
+                      <div className="codex-network-item-desc">{lib.tagline}</div>
+                    </a>
+                  ))}
                 </div>
               </div>
             )}

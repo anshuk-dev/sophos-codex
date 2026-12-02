@@ -63,3 +63,14 @@ npm run validate   # Validates all 23 suites (5,750 Qs, 1,162 concepts, 518 patt
 npm run build      # TypeScript check + Vite production bundle
 npm run preview    # Serve production build locally
 ```
+
+## Connected Codex Network & Primary Booklists
+
+- **Sophos Codex** (Western & Global Philosophy): [https://anshuk-dev.github.io/sophos-codex/](https://anshuk-dev.github.io/sophos-codex/)
+- **Bodhi Codex** (Buddhist Philosophy & Abhidhamma): [https://anshuk-dev.github.io/bodhi-codex/](https://anshuk-dev.github.io/bodhi-codex/)
+- **Noesis Codex** (Mind, CogSci, Neurophilosophy & AI): [https://anshuk-dev.github.io/noesis-codex/](https://anshuk-dev.github.io/noesis-codex/)
+- **Master Booklist** (Neuroscience & All Philosophical Books, 809 Works): [https://anshuk-dev.github.io/codex-booklist/](https://anshuk-dev.github.io/codex-booklist/)
+- **Neuro Study Library** (Private Bilingual EN/HI Reader, 7 Textbooks): [https://neuro-study-private.savoryrain2.chatgpt.site/](https://neuro-study-private.savoryrain2.chatgpt.site/)
+- **Primary Books Reader** (Private 382-Monograph Repo): [https://github.com/anshuk-dev/books-reader](https://github.com/anshuk-dev/books-reader)
+- **Abhidhamma Reader** & **Tipitaka App**: [abhidhamma-reader](https://anshuk-dev.github.io/abhidhamma-reader/) · [tipitaka-app](https://tipitaka-app-7o5.pages.dev)
+- **Rapid Interview Q-Banks**: [Philosophy Q-Bank](https://anshuk-dev.github.io/philosophy-question-bank/) · [Mind, Neuro & AI Q-Bank](https://anshuk-dev.github.io/philosophy-mind-neuro-ai-bank/)

@@ -30,7 +30,7 @@ import {
   type TypographySettings,
   type WorkspaceTab,
 } from './utils/storage';
-import { CODEX_NETWORK, buildCodexHref } from './data/codexNetwork';
+import { CODEX_NETWORK, COMPANION_LIBRARIES, buildCodexHref } from './data/codexNetwork';
 import { SuiteRail } from './components/SuiteRail';
 import { TopBar } from './components/TopBar';
 import { ScholiaRail } from './components/ScholiaRail';
@@ -490,7 +490,7 @@ export function App() {
               <footer className="codex-ecosystem-footer" aria-label="Connected Codex Network">
                 <div className="codex-eco-header">
                   <span className="codex-eco-eyebrow">Connected Codex Ecosystem</span>
-                  <span className="codex-eco-sub">Jump directly between all 3 integrated mastery studios with your display settings preserved</span>
+                  <span className="codex-eco-sub">Jump directly between all 4 Codex studios &amp; primary libraries with your display settings preserved</span>
                 </div>
                 <div className="codex-eco-grid">
                   {CODEX_NETWORK.map((entry) => {
@@ -516,6 +516,25 @@ export function App() {
                       </a>
                     );
                   })}
+                </div>
+                <div className="codex-eco-libs-header">Neuroscience, Primary Books &amp; Connected Libraries</div>
+                <div className="codex-eco-libs-grid">
+                  {COMPANION_LIBRARIES.map((lib) => (
+                    <a
+                      key={lib.id}
+                      href={lib.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="codex-eco-card"
+                    >
+                      <div className="codex-eco-top">
+                        <span className="codex-eco-name">{lib.name}</span>
+                        <span className="codex-eco-open">{lib.access} ↗</span>
+                      </div>
+                      <div className="codex-eco-meta">{lib.coverage}</div>
+                      <div className="codex-eco-desc">{lib.tagline}</div>
+                    </a>
+                  ))}
                 </div>
               </footer>
             </>

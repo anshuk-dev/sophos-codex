@@ -10,6 +10,7 @@ import {
 } from '../utils/storage';
 import {
   CODEX_NETWORK,
+  COMPANION_LIBRARIES,
   buildCodexHref,
   type CodexId,
 } from '../data/codexNetwork';
@@ -150,6 +151,22 @@ export function SuiteRail({
               </a>
             );
           })}
+        </div>
+
+        <div className="codex-rail-companions" aria-label="Connected book & question libraries">
+          {COMPANION_LIBRARIES.slice(0, 4).map((lib) => (
+            <a
+              key={lib.id}
+              href={lib.url}
+              target="_blank"
+              rel="noreferrer"
+              className="codex-rail-companion-link"
+              title={`${lib.name} (${lib.access} · ${lib.coverage})`}
+            >
+              <span>{lib.shortName}</span>
+              <ExternalLink size={10} strokeWidth={2} aria-hidden="true" />
+            </a>
+          ))}
         </div>
 
         <div className="suite-search-wrap">
