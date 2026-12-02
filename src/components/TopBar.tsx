@@ -184,7 +184,7 @@ export function TopBar({
               >
                 <div className="codex-network-head">
                   <span className="codex-network-title">Connected Codex Ecosystem</span>
-                  <span className="codex-network-sub">4 Studios · 16,000 Qs + Master Booklist</span>
+                  <span className="codex-network-sub">4 Studios · 16,900 Qs + Master Booklist</span>
                 </div>
                 <div className="codex-network-group-label">Interactive Mastery &amp; Booklist Studios</div>
                 <div className="codex-network-list">
