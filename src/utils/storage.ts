@@ -6,9 +6,16 @@ import type {
   SuiteGroup,
 } from '../types/philosophy';
 
-import { isThemeId, normalizeThemeId, type ThemeId } from '../data/designMoods';
+import {
+  getMoodMeta,
+  isThemeId,
+  isUxId,
+  normalizeThemeId,
+  type ThemeId,
+  type UxArchitectureId,
+} from '../data/designMoods';
 
-export type { ThemeId };
+export type { ThemeId, UxArchitectureId };
 
 export type ReadingFontId =
   | 'newsreader'
@@ -169,6 +176,7 @@ export interface SuiteProgress {
 export type ProgressMap = Record<string, SuiteProgress>;
 
 const THEME_STORAGE_KEY = 'sophos-codex-theme';
+const UX_STORAGE_KEY = 'sophos-codex-ux';
 const TYPOGRAPHY_STORAGE_KEY = 'sophos-codex-typography-v1';
 const PROGRESS_STORAGE_KEY = 'sophos-codex-progress-v1';
 const ACTIVE_SUITE_KEY = 'sophos-codex-active-suite';
@@ -216,6 +224,31 @@ export function loadTheme(): ThemeId {
 export function saveTheme(theme: ThemeId): void {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // ignore
+  }
+}
+
+export function loadUxMode(defaultTheme: ThemeId): UxArchitectureId {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qUx = params.get('ux');
+    if (qUx && isUxId(qUx.toLowerCase())) {
+      return qUx.toLowerCase() as UxArchitectureId;
+    }
+    const raw = localStorage.getItem(UX_STORAGE_KEY);
+    if (raw && isUxId(raw.toLowerCase())) {
+      return raw.toLowerCase() as UxArchitectureId;
+    }
+  } catch {
+    // ignore storage access issues
+  }
+  return getMoodMeta(defaultTheme).uxId;
+}
+
+export function saveUxMode(ux: UxArchitectureId): void {
+  try {
+    localStorage.setItem(UX_STORAGE_KEY, ux);
   } catch {
     // ignore
   }

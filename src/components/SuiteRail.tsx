@@ -237,7 +237,7 @@ export function SuiteRail({
           />
         </div>
 
-        <span className="theme-switcher-label">Website Design Mood (10)</span>
+        <span className="theme-switcher-label">Website Design Mood ({DESIGN_MOODS.length})</span>
         <div
           className="theme-switcher"
           role="group"
