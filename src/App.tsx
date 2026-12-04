@@ -31,6 +31,7 @@ import {
   type WorkspaceTab,
 } from './utils/storage';
 import { CODEX_NETWORK, COMPANION_LIBRARIES, buildCodexHref } from './data/codexNetwork';
+import { getMoodMeta } from './data/designMoods';
 import { SuiteRail } from './components/SuiteRail';
 import { TopBar } from './components/TopBar';
 import { ScholiaRail } from './components/ScholiaRail';
@@ -86,9 +87,11 @@ export function App() {
   const [suiteDrawerOpen, setSuiteDrawerOpen] = useState(false);
   const [scholiaDrawerOpen, setScholiaDrawerOpen] = useState(false);
 
-  // Apply mood theme attribute to root html element
+  // Apply mood theme + distinct UI/UX layout architecture attribute to root html element
   useEffect(() => {
+    const moodMeta = getMoodMeta(theme);
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-ux', moodMeta.uxId);
     saveTheme(theme);
   }, [theme]);
 
