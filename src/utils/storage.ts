@@ -6,7 +6,9 @@ import type {
   SuiteGroup,
 } from '../types/philosophy';
 
-export type ThemeId = 'titanium' | 'obsidian' | 'vellum';
+import { isThemeId, normalizeThemeId, type ThemeId } from '../data/designMoods';
+
+export type { ThemeId };
 
 export type ReadingFontId =
   | 'newsreader'
@@ -16,6 +18,7 @@ export type ReadingFontId =
   | 'baskerville'
   | 'cormorant'
   | 'merriweather'
+  | 'source'
   | 'sans'
   | 'inter'
   | 'atkinson'
@@ -29,6 +32,9 @@ export type HeadingFontId =
   | 'baskerville'
   | 'garamond'
   | 'merriweather'
+  | 'bricolage'
+  | 'fraunces'
+  | 'instrument'
   | 'sans';
 
 export type ReadingSizeId =
@@ -80,6 +86,7 @@ export const READING_FONT_VALUES: Record<ReadingFontId, string> = {
   baskerville: "'Libre Baskerville', Georgia, serif",
   cormorant: "'Cormorant Garamond', Georgia, serif",
   merriweather: "'Merriweather', Georgia, serif",
+  source: "'Source Serif 4', 'Newsreader', Georgia, serif",
   sans: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   inter: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   atkinson: "'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif",
@@ -93,6 +100,9 @@ export const HEADING_FONT_VALUES: Record<Exclude<HeadingFontId, 'match'>, string
   baskerville: "'Libre Baskerville', Georgia, serif",
   garamond: "'EB Garamond', Georgia, serif",
   merriweather: "'Merriweather', Georgia, serif",
+  bricolage: "'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif",
+  fraunces: "'Fraunces', 'Newsreader', Georgia, serif",
+  instrument: "'Instrument Serif', 'Newsreader', Georgia, serif",
   sans: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
 };
 
@@ -190,16 +200,13 @@ export function loadTheme(): ThemeId {
   try {
     const params = new URLSearchParams(window.location.search);
     const qTheme = params.get('theme');
-    if (qTheme === 'titanium' || qTheme === 'obsidian' || qTheme === 'vellum') {
-      return qTheme;
+    if (qTheme && isThemeId(qTheme.toLowerCase())) {
+      return normalizeThemeId(qTheme);
     }
     const raw = localStorage.getItem(THEME_STORAGE_KEY);
-    if (raw === 'titanium' || raw === 'obsidian' || raw === 'vellum') {
-      return raw;
+    if (raw) {
+      return normalizeThemeId(raw);
     }
-    if (raw === 'clarendon') return 'obsidian';
-    if (raw === 'lexicon') return 'vellum';
-    if (raw === 'bodleian') return 'titanium';
   } catch {
     // ignore storage access issues
   }

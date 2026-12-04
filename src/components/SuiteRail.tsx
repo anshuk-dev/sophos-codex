@@ -8,6 +8,7 @@ import {
   type ThemeId,
   type TypographySettings,
 } from '../utils/storage';
+import { DESIGN_MOODS } from '../data/designMoods';
 import {
   CODEX_NETWORK,
   COMPANION_LIBRARIES,
@@ -28,40 +29,6 @@ interface SuiteRailProps {
   onSelectTheme: (theme: ThemeId) => void;
   onClose: () => void;
 }
-
-const THEME_OPTIONS: {
-  id: ThemeId;
-  label: string;
-  shortLabel: string;
-  cloth: string;
-  paper: string;
-  accent: string;
-}[] = [
-  {
-    id: 'titanium',
-    label: 'Silver Titanium',
-    shortLabel: 'Titanium',
-    cloth: '#1D1D1F',
-    paper: '#F5F5F7',
-    accent: '#0071E3',
-  },
-  {
-    id: 'obsidian',
-    label: 'Obsidian Pro Dark',
-    shortLabel: 'Obsidian',
-    cloth: '#0B0B0D',
-    paper: '#1C1C1F',
-    accent: '#2997FF',
-  },
-  {
-    id: 'vellum',
-    label: 'Warm Vellum',
-    shortLabel: 'Vellum',
-    cloth: '#1C1917',
-    paper: '#F6F3EC',
-    accent: '#0A66C2',
-  },
-];
 
 export function SuiteRail({
   currentCodexId = 'sophos',
@@ -270,13 +237,13 @@ export function SuiteRail({
           />
         </div>
 
-        <span className="theme-switcher-label">Appearance</span>
+        <span className="theme-switcher-label">Website Design Mood (10)</span>
         <div
           className="theme-switcher"
           role="group"
-          aria-label="Color mood theme"
+          aria-label="Website design mood"
         >
-          {THEME_OPTIONS.map((opt) => {
+          {DESIGN_MOODS.map((opt) => {
             const active = theme === opt.id;
             return (
               <button
@@ -284,21 +251,21 @@ export function SuiteRail({
                 type="button"
                 className={`theme-btn ${active ? 'is-active' : ''}`}
                 onClick={() => onSelectTheme(opt.id)}
-                title={opt.label}
+                title={`${opt.name} — ${opt.vibe}`}
                 aria-pressed={active}
               >
                 <span className="theme-swatch-row" aria-hidden="true">
                   <span
                     className="theme-swatch"
-                    style={{ backgroundColor: opt.paper }}
+                    style={{ backgroundColor: opt.swatches.surface }}
                   />
                   <span
                     className="theme-swatch"
-                    style={{ backgroundColor: opt.cloth }}
+                    style={{ backgroundColor: opt.swatches.ink }}
                   />
                   <span
                     className="theme-swatch"
-                    style={{ backgroundColor: opt.accent }}
+                    style={{ backgroundColor: opt.swatches.accent }}
                   />
                 </span>
                 <span>{opt.shortLabel}</span>

@@ -103,7 +103,7 @@ export function App() {
     const uiFont =
       typography.scope === 'global'
         ? proseFont
-        : "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif";
+        : 'var(--mood-ui-font, var(--font-sans))';
 
     root.style.setProperty('--reading-font', proseFont);
     root.style.setProperty('--heading-font', headingFont);
